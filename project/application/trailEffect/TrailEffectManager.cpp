@@ -3,6 +3,7 @@
 #include "CameraManager.h"
 #include "Camera.h"
 #include "TextureManager.h"
+#include <stdexcept>
 
 std::unique_ptr <TrailEffectManager> TrailEffectManager::instance = nullptr;
 // 最大頂点数（想定される全トレイルの頂点数の合計の最大値）
@@ -30,11 +31,14 @@ void TrailEffectManager::Initialize() {
     resDesc.SampleDesc.Count = 1;
     resDesc.Layout = D3D12_TEXTURE_LAYOUT_ROW_MAJOR;
 
-    DirectXCommon::GetInstance()->GetDevice()->CreateCommittedResource(
+    HRESULT hr = DirectXCommon::GetInstance()->GetDevice()->CreateCommittedResource(
         &heapProps, D3D12_HEAP_FLAG_NONE, &resDesc,
         D3D12_RESOURCE_STATE_GENERIC_READ, nullptr,
         IID_PPV_ARGS(&m_VertexBuffer)
     );
+    if (FAILED(hr) || !m_VertexBuffer) {
+        throw std::runtime_error(std::format("Trail vertex buffer creation failed (HRESULT=0x{:08X})", static_cast<uint32_t>(hr)));
+    }
 
     // 頂点バッファビュー(VBV)の作成
     m_VertexBufferView.BufferLocation = m_VertexBuffer->GetGPUVirtualAddress();
@@ -56,11 +60,13 @@ void TrailEffectManager::Initialize() {
     cbDesc.SampleDesc.Count = 1;
     cbDesc.Layout = D3D12_TEXTURE_LAYOUT_ROW_MAJOR;
 
-    HRESULT hr = DirectXCommon::GetInstance()->GetDevice()->CreateCommittedResource(
+    hr = DirectXCommon::GetInstance()->GetDevice()->CreateCommittedResource(
         &cbHeapProps, D3D12_HEAP_FLAG_NONE, &cbDesc,
         D3D12_RESOURCE_STATE_GENERIC_READ, nullptr,
         IID_PPV_ARGS(&m_CameraBuffer));
-    assert(SUCCEEDED(hr));
+    if (FAILED(hr) || !m_CameraBuffer) {
+        throw std::runtime_error(std::format("Trail camera buffer creation failed (HRESULT=0x{:08X})", static_cast<uint32_t>(hr)));
+    }
 }
 
 void TrailEffectManager::AddTrail(std::shared_ptr<TrailEffect> trail) {
@@ -83,9 +89,7 @@ void TrailEffectManager::UpdateAll(float deltaTime) {
 void TrailEffectManager::RenderAll() { // 引数はなしにしてある想定です
     if (m_ActiveTrails.empty()) return;
 
-    // バッファをMap
-    TrailVertex* mappedData = nullptr;
-    m_VertexBuffer->Map(0, nullptr, reinterpret_cast<void**>(&mappedData));
+    if (!m_VertexBuffer || !m_CameraBuffer) return;
 
     std::vector<TrailVertex> allVertices;
     allVertices.reserve(MAX_TOTAL_VERTICES);
@@ -100,6 +104,7 @@ void TrailEffectManager::RenderAll() { // 引数はなしにしてある想定�
 
     // 全トレイルから頂点データを集める
     Camera* activeCamera = CameraManager::GetInstance()->GetActiveCamera();
+    if (!activeCamera) return;
     for (const auto& trail : m_ActiveTrails) {
         size_t currentSize = allVertices.size();
 
@@ -113,12 +118,29 @@ void TrailEffectManager::RenderAll() { // 引数はなしにしてある想定�
 
     // コピーして Unmap
     size_t copyCount = std::min<size_t>(allVertices.size(), MAX_TOTAL_VERTICES);
-    if (copyCount > 0) {
-        memcpy(mappedData, allVertices.data(), copyCount * sizeof(TrailVertex));
+    if (copyCount == 0) return;
+
+    TrailVertex* mappedData = nullptr;
+    HRESULT hr = m_VertexBuffer->Map(0, nullptr, reinterpret_cast<void**>(&mappedData));
+    if (FAILED(hr) || !mappedData) {
+        const HRESULT deviceReason = DirectXCommon::GetInstance()->GetDevice()->GetDeviceRemovedReason();
+        Logger::Log(std::format("Trail vertex buffer Map failed (HRESULT=0x{:08X}, device=0x{:08X}).\n",
+            static_cast<uint32_t>(hr), static_cast<uint32_t>(deviceReason)));
+        return;
     }
+    memcpy(mappedData, allVertices.data(), copyCount * sizeof(TrailVertex));
     m_VertexBuffer->Unmap(0, nullptr);
 
-    if (copyCount == 0) return;
+    Matrix4x4* mappedMatrix = nullptr;
+    hr = m_CameraBuffer->Map(0, nullptr, reinterpret_cast<void**>(&mappedMatrix));
+    if (FAILED(hr) || !mappedMatrix) {
+        const HRESULT deviceReason = DirectXCommon::GetInstance()->GetDevice()->GetDeviceRemovedReason();
+        Logger::Log(std::format("Trail camera buffer Map failed (HRESULT=0x{:08X}, device=0x{:08X}).\n",
+            static_cast<uint32_t>(hr), static_cast<uint32_t>(deviceReason)));
+        return;
+    }
+    *mappedMatrix = activeCamera->GetViewProjectionMatrix();
+    m_CameraBuffer->Unmap(0, nullptr);
 
     ID3D12GraphicsCommandList* cmdList = DirectXCommon::GetInstance()->GetCommandList();
 
@@ -126,11 +148,6 @@ void TrailEffectManager::RenderAll() { // 引数はなしにしてある想定�
     cmdList->SetPipelineState(graphicsPipelineState.Get());
     cmdList->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLESTRIP);
 
-
-    Matrix4x4* mappedMatrix = nullptr;
-    m_CameraBuffer->Map(0, nullptr, reinterpret_cast<void**>(&mappedMatrix));
-    *mappedMatrix = activeCamera->GetViewProjectionMatrix(); // 行列をコピー
-    m_CameraBuffer->Unmap(0, nullptr);
 
     // 書き込んだバッファのアドレスを RootParameter[0] にセットする
     cmdList->SetGraphicsRootConstantBufferView(0, m_CameraBuffer->GetGPUVirtualAddress());
@@ -140,6 +157,10 @@ void TrailEffectManager::RenderAll() { // 引数はなしにしてある想定�
 
     // 先ほど保存したテクスチャ名をセット
     for (const auto& info : drawInfos) {
+        if (info.StartVertex >= copyCount) break;
+        const UINT available = static_cast<UINT>(copyCount - info.StartVertex);
+        const UINT vertexCount = (std::min)(info.VertexCount, available);
+        if (vertexCount < 3) continue;
 
         // TextureManagerから、該当するテクスチャのGPUハンドル(SRV)を取得する
         D3D12_GPU_DESCRIPTOR_HANDLE textureHandle =
@@ -149,7 +170,7 @@ void TrailEffectManager::RenderAll() { // 引数はなしにしてある想定�
         cmdList->SetGraphicsRootDescriptorTable(1, textureHandle);
 
         // 描画
-        cmdList->DrawInstanced(info.VertexCount, 1, info.StartVertex, 0);
+        cmdList->DrawInstanced(vertexCount, 1, info.StartVertex, 0);
     }
 }
 

@@ -13,6 +13,7 @@
 #include "GameObject.h"
 #include "RectTransformComponent.h"
 #include "SpriteRendererComponent.h"
+#include "EasingComponent.h"
 
 // プレイヤーの操作入力値 (-1.0 ～ 1.0)
 struct PlayerInput {
@@ -61,7 +62,7 @@ private:
 
 	Vector3 translate_ = { 0.0f, 0.0f, 0.0f };
 	Vector3 rotate_ = { 0.0f, 0.0f, 0.0f };
-	Vector3 scale_ = { 1.0f, 1.0f, 1.0f };
+	Vector3 scale_ = { 3.0f, 3.0f, 3.0f };
 
     // 操作入力値
     PlayerInput playerInput{};

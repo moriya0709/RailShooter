@@ -112,6 +112,12 @@ float EasingComponent::GetProgress(size_t index) const {
 	return index < progress_.size() ? progress_[index] : 0.0f;
 }
 
+bool EasingComponent::SetSettings(size_t index, const EasingData& data) {
+	if (index >= settings_.size()) return false;
+	settings_[index] = data;
+	return true;
+}
+
 void EasingComponent::AddSettings(const EasingData& data) {
 	settings_.push_back(data);
 	progress_.push_back(0.0f);
@@ -258,7 +264,10 @@ bool DrawBezierEditor(EasingData& settings) {
 	const ImVec2 size((std::max)(160.0f, ImGui::GetContentRegionAvail().x), 160.0f);
 	const ImVec2 origin = ImGui::GetCursorScreenPos();
 	ImGui::InvisibleButton("Bezier Curve", size);
-	const bool hovered = ImGui::IsItemHovered();
+	const bool active = ImGui::IsItemActive();
+	const bool clicked = ImGui::IsItemClicked();
+	const ImGuiID dragId = ImGui::GetID("Bezier dragged control");
+	ImGuiStorage* storage = ImGui::GetStateStorage();
 	const ImVec2 mouse = ImGui::GetIO().MousePos;
 
 	ImDrawList* drawList = ImGui::GetWindowDrawList();
@@ -281,15 +290,17 @@ bool DrawBezierEditor(EasingData& settings) {
 	drawList->AddCircleFilled(control1, 6.0f, IM_COL32(100, 230, 140, 255));
 	drawList->AddCircleFilled(control2, 6.0f, IM_COL32(100, 230, 140, 255));
 
-	if (hovered && ImGui::IsMouseDown(ImGuiMouseButton_Left)) {
+	if (clicked) {
 		const float distance1 = (mouse.x - control1.x) * (mouse.x - control1.x) + (mouse.y - control1.y) * (mouse.y - control1.y);
 		const float distance2 = (mouse.x - control2.x) * (mouse.x - control2.x) + (mouse.y - control2.y) * (mouse.y - control2.y);
-		if ((std::min)(distance1, distance2) <= 196.0f) {
-			Vector2& control = distance1 <= distance2 ? settings.controlPoint1 : settings.controlPoint2;
-			const Vector2 next = ToCurvePoint(origin, size, mouse);
-			changed |= next.x != control.x || next.y != control.y;
-			control = next;
-		}
+		storage->SetInt(dragId, (std::min)(distance1, distance2) <= 196.0f ? (distance1 <= distance2 ? 1 : 2) : 0);
+	}
+	const int draggedControl = storage->GetInt(dragId, 0);
+	if (active && draggedControl != 0) {
+		Vector2& control = draggedControl == 1 ? settings.controlPoint1 : settings.controlPoint2;
+		const Vector2 next = ToCurvePoint(origin, size, mouse);
+		changed |= next.x != control.x || next.y != control.y;
+		control = next;
 	}
 	return changed;
 }
@@ -307,36 +318,37 @@ bool DrawEasingComponentInspector(EasingComponent& component) {
 	for (size_t index = 0; index < component.GetSettings().size(); ++index) {
 		ImGui::PushID(static_cast<int>(index));
 		EasingData settings = component.GetSettings()[index];
+		bool settingChanged = false;
 		const std::string label = "Easing " + std::to_string(index + 1);
 		if (ImGui::CollapsingHeader(label.c_str(), ImGuiTreeNodeFlags_DefaultOpen)) {
-			changed |= ImGui::Checkbox("Position", &settings.animatePosition);
-			changed |= ImGui::Checkbox("Rotation", &settings.animateRotation);
-			changed |= ImGui::Checkbox("Scale", &settings.animateScale);
-			changed |= ImGui::Checkbox("Color", &settings.animateColor);
+			settingChanged |= ImGui::Checkbox("Position", &settings.animatePosition);
+			settingChanged |= ImGui::Checkbox("Rotation", &settings.animateRotation);
+			settingChanged |= ImGui::Checkbox("Scale", &settings.animateScale);
+			settingChanged |= ImGui::Checkbox("Color", &settings.animateColor);
 			if (settings.animatePosition) {
-				changed |= ImGui::DragFloat3("Start Position", &settings.startPosition.x, 0.1f);
-				changed |= ImGui::DragFloat3("Goal Position", &settings.goalPosition.x, 0.1f);
+				settingChanged |= ImGui::DragFloat3("Start Position", &settings.startPosition.x, 0.1f);
+				settingChanged |= ImGui::DragFloat3("Goal Position", &settings.goalPosition.x, 0.1f);
 			}
 			if (settings.animateRotation) {
-				changed |= ImGui::DragFloat3("Start Rotation", &settings.startRotation.x, 0.01f);
-				changed |= ImGui::DragFloat3("Goal Rotation", &settings.goalRotation.x, 0.01f);
+				settingChanged |= ImGui::DragFloat3("Start Rotation", &settings.startRotation.x, 0.01f);
+				settingChanged |= ImGui::DragFloat3("Goal Rotation", &settings.goalRotation.x, 0.01f);
 			}
 			if (settings.animateScale) {
-				changed |= ImGui::DragFloat3("Start Scale", &settings.startScale.x, 0.01f);
-				changed |= ImGui::DragFloat3("Goal Scale", &settings.goalScale.x, 0.01f);
+				settingChanged |= ImGui::DragFloat3("Start Scale", &settings.startScale.x, 0.01f);
+				settingChanged |= ImGui::DragFloat3("Goal Scale", &settings.goalScale.x, 0.01f);
 			}
 			if (settings.animateColor) {
-				changed |= ImGui::ColorEdit4("Start Color", &settings.startColor.x);
-				changed |= ImGui::ColorEdit4("Goal Color", &settings.goalColor.x);
+				settingChanged |= ImGui::ColorEdit4("Start Color", &settings.startColor.x);
+				settingChanged |= ImGui::ColorEdit4("Goal Color", &settings.goalColor.x);
 			}
 
-			changed |= ImGui::DragFloat("Duration (sec)", &settings.duration, 0.01f, 0.01f, 3600.0f);
-			changed |= ImGui::Checkbox("Use Game Time", &settings.useGameTime);
+			settingChanged |= ImGui::DragFloat("Duration (sec)", &settings.duration, 0.01f, 0.01f, 3600.0f);
+			settingChanged |= ImGui::Checkbox("Use Game Time", &settings.useGameTime);
 			if (ImGui::IsItemHovered()) {
 				ImGui::SetTooltip("On: affected by the scene time scale. Off: uses unscaled real time.");
 			}
-			changed |= ImGui::Checkbox("Loop", &settings.loop);
-			changed |= ImGui::Checkbox("Play On Start", &settings.playOnStart);
+			settingChanged |= ImGui::Checkbox("Loop", &settings.loop);
+			settingChanged |= ImGui::Checkbox("Play On Start", &settings.playOnStart);
 			if (ImGui::Button("Restart")) component.Restart(index);
 			ImGui::SameLine();
 			if (ImGui::Button(component.IsPlaying(index) ? "Pause" : "Play")) component.SetPlaying(index, !component.IsPlaying(index));
@@ -350,9 +362,13 @@ bool DrawEasingComponentInspector(EasingComponent& component) {
 			ImGui::Text("Progress: %.0f%%", component.GetProgress(index) * 100.0f);
 			ImGui::Separator();
 			ImGui::TextUnformatted("Bezier Curve");
-			changed |= DrawBezierEditor(settings);
-			changed |= ImGui::DragFloat2("Control Point 1", &settings.controlPoint1.x, 0.01f, -1.0f, 2.0f);
-			changed |= ImGui::DragFloat2("Control Point 2", &settings.controlPoint2.x, 0.01f, -1.0f, 2.0f);
+			settingChanged |= DrawBezierEditor(settings);
+			settingChanged |= ImGui::DragFloat2("Control Point 1", &settings.controlPoint1.x, 0.01f, -1.0f, 2.0f);
+			settingChanged |= ImGui::DragFloat2("Control Point 2", &settings.controlPoint2.x, 0.01f, -1.0f, 2.0f);
+		}
+		if (settingChanged) {
+			component.SetSettings(index, settings);
+			changed = true;
 		}
 		ImGui::PopID();
 	}

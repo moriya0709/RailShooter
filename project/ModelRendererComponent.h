@@ -3,6 +3,8 @@
 #include "Model.h"
 #include "CommonStructs.h"
 
+#include <cstdint>
+
 class Model;
 class Camera;
 class DirectXCommon;
@@ -61,12 +63,22 @@ public:
 	bool IsMotionBlurEnabled() const { return motionBlurEnabled_; }
 
 private:
-	// バッファリソース
-	Microsoft::WRL::ComPtr<ID3D12Resource> transformationMatrixResource;
-	Microsoft::WRL::ComPtr<ID3D12Resource> outlineResource;
-	Microsoft::WRL::ComPtr<ID3D12Resource> viewResource;
-	Microsoft::WRL::ComPtr<ID3D12Resource> motionBlurResource;
-	Microsoft::WRL::ComPtr<ID3D12Resource> colorOverrideResource;
+	// 5 個の小さな committed resource を避けるため、256 バイト境界の
+	// 定数データを 1 個のアップロードバッファにまとめる。
+	static constexpr UINT64 kConstantBufferAlignment = D3D12_CONSTANT_BUFFER_DATA_PLACEMENT_ALIGNMENT;
+	static constexpr UINT64 kTransformationMatrixOffset = 0;
+	static constexpr UINT64 kOutlineOffset = kTransformationMatrixOffset + kConstantBufferAlignment;
+	static constexpr UINT64 kViewOffset = kOutlineOffset + kConstantBufferAlignment;
+	static constexpr UINT64 kMotionBlurOffset = kViewOffset + kConstantBufferAlignment;
+	static constexpr UINT64 kColorOverrideOffset = kMotionBlurOffset + kConstantBufferAlignment;
+	static constexpr UINT64 kRendererDataBufferSize = kColorOverrideOffset + kConstantBufferAlignment;
+	static_assert(sizeof(TransformationMatrix) <= kConstantBufferAlignment);
+	static_assert(sizeof(Outline) <= kConstantBufferAlignment);
+	static_assert(sizeof(ViewData) <= kConstantBufferAlignment);
+	static_assert(sizeof(MotionBlur) <= kConstantBufferAlignment);
+	static_assert(sizeof(ModelColorOverride) <= kConstantBufferAlignment);
+
+	Microsoft::WRL::ComPtr<ID3D12Resource> rendererDataResource;
 
 	// バッファリソース内のデータを指すポインタ
 	TransformationMatrix* transformationMatrixData = nullptr;

@@ -155,6 +155,22 @@ void Player::UpdateReticle() {
 		reticleSprite[i]->Update();
 	}
 
+	// 赤ロックオン時
+	auto rockOnObject = GameObject::FindByName("RockOn_Reticle");
+	if (lockOnTimer >= requiredLockOnTime && lockedTarget != nullptr) {
+		if (rockOnObject) {
+			rockOnObject->SetActive(true);
+			auto rockOnTransform = rockOnObject->GetComponent<RectTransformComponent>();
+			rockOnTransform->SetPosition(reticleTransform[2]->GetPosition());
+		}
+	} else {
+		if (rockOnObject) {
+			rockOnObject->SetActive(false);
+			auto rockOnEasing = rockOnObject->GetComponent<EasingComponent>();
+			rockOnEasing->Play(0);
+		}
+	}
+
 	// 矢印はロックオン完了前だけ、レティクル範囲外の最寄りの敵を指す。
 	const Vector2 center = { 960.0f, 540.0f };
 	const float arrowRadius = 400.0f;

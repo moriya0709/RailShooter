@@ -11,6 +11,7 @@
 #include "ShadowMap.h"
 
 #include <algorithm>
+#include <cstddef>
 #include <filesystem>
 
 void ModelRendererComponent::Initialize() {
@@ -21,31 +22,42 @@ void ModelRendererComponent::Initialize() {
 
 
 	// *座標変換行列* //
-	transformationMatrixResource = dxCommon_->CreateBufferResource(sizeof(TransformationMatrix));
-	// 書き込む為のアドレスを取得
-	transformationMatrixResource->Map(0, nullptr, reinterpret_cast<void**>(&transformationMatrixData));
+	// 5 個の小さな committed resource を作ると、大量配置時に確保失敗しやすい。
+	// 各定数を 256 バイト境界に置いた 1 個の upload buffer にまとめる。
+	rendererDataResource = dxCommon_->CreateBufferResource(kRendererDataBufferSize);
+	if (!rendererDataResource) {
+		Logger::Log("ModelRendererComponent: failed to create the per-renderer constant buffer.\n");
+		SetEnabled(false);
+		return;
+	}
+
+	std::byte* mappedData = nullptr;
+	const HRESULT hr = rendererDataResource->Map(0, nullptr, reinterpret_cast<void**>(&mappedData));
+	if (FAILED(hr) || !mappedData) {
+		Logger::Log(std::format("ModelRendererComponent: failed to map the per-renderer constant buffer (HRESULT=0x{:08X}).\n", static_cast<uint32_t>(hr)));
+		rendererDataResource.Reset();
+		SetEnabled(false);
+		return;
+	}
+	transformationMatrixData = reinterpret_cast<TransformationMatrix*>(mappedData + kTransformationMatrixOffset);
+	outlineData = reinterpret_cast<Outline*>(mappedData + kOutlineOffset);
+	viewData = reinterpret_cast<ViewData*>(mappedData + kViewOffset);
+	motionBlurData = reinterpret_cast<MotionBlur*>(mappedData + kMotionBlurOffset);
+	colorOverrideData = reinterpret_cast<ModelColorOverride*>(mappedData + kColorOverrideOffset);
 	// 単位行列を書き込んでおく
 	transformationMatrixData->WVP = MakeIdentity4x4();
 	transformationMatrixData->World = MakeIdentity4x4();
 
 	// アウトライン
-	outlineResource = dxCommon_->CreateBufferResource(sizeof(Outline));
-	outlineResource->Map(0, nullptr, reinterpret_cast<void**>(&outlineData));
 	outlineData->thickness = outlineThickness_;
 	outlineData->color = outlineColor_;
 
 	// カメラ
-	viewResource = dxCommon_->CreateBufferResource(sizeof(ViewData));
-	viewResource->Map(0, nullptr, reinterpret_cast<void**>(&viewData));
 
 	// モーションブラー
-	motionBlurResource = dxCommon_->CreateBufferResource(sizeof(MotionBlur));
-	motionBlurResource->Map(0, nullptr, reinterpret_cast<void**>(&motionBlurData));
 	motionBlurData->isMotionBlur = motionBlurEnabled_ ? 1 : 0;
 
 	// Per-renderer data keeps color changes isolated from other instances of the same Model.
-	colorOverrideResource = dxCommon_->CreateBufferResource(sizeof(ModelColorOverride));
-	colorOverrideResource->Map(0, nullptr, reinterpret_cast<void**>(&colorOverrideData));
 	UpdateColorOverrideData();
 
 	// *Transform* //
@@ -97,17 +109,18 @@ void ModelRendererComponent::Draw() {
 	);
 
 	// wvp用とWorld用のCBufferの場所を設定
-	dxCommon_->GetCommandList()->SetGraphicsRootConstantBufferView(1, transformationMatrixResource->GetGPUVirtualAddress());
+	const D3D12_GPU_VIRTUAL_ADDRESS rendererDataAddress = rendererDataResource->GetGPUVirtualAddress();
+	dxCommon_->GetCommandList()->SetGraphicsRootConstantBufferView(1, rendererDataAddress + kTransformationMatrixOffset);
 	// アウトライン
-	dxCommon_->GetCommandList()->SetGraphicsRootConstantBufferView(3, outlineResource->GetGPUVirtualAddress());
+	dxCommon_->GetCommandList()->SetGraphicsRootConstantBufferView(3, rendererDataAddress + kOutlineOffset);
 	// カメラ(ビュー)情報
-	dxCommon_->GetCommandList()->SetGraphicsRootConstantBufferView(8, viewResource->GetGPUVirtualAddress());
+	dxCommon_->GetCommandList()->SetGraphicsRootConstantBufferView(8, rendererDataAddress + kViewOffset);
 	// モーションブラー
-	dxCommon_->GetCommandList()->SetGraphicsRootConstantBufferView(9, motionBlurResource->GetGPUVirtualAddress());
+	dxCommon_->GetCommandList()->SetGraphicsRootConstantBufferView(9, rendererDataAddress + kMotionBlurOffset);
 	// Pixel shader b8. The animated root signature reserves 15 for its palette SRV.
 	const UINT colorOverrideRootParameter = model_->IsSkinning() ? 16u : 15u;
 	dxCommon_->GetCommandList()->SetGraphicsRootConstantBufferView(
-		colorOverrideRootParameter, colorOverrideResource->GetGPUVirtualAddress());
+		colorOverrideRootParameter, rendererDataAddress + kColorOverrideOffset);
 
 	if (model_->IsSkinning()) {
 		dxCommon_->GetCommandList()->SetGraphicsRootShaderResourceView(
@@ -133,7 +146,7 @@ void ModelRendererComponent::DrawShadow() {
 	transformationMatrixData->LightWVP = Multiply(
 		transformationMatrixData->World, ShadowMap::GetInstance()->GetLightVP());
 	dxCommon_->GetCommandList()->SetGraphicsRootConstantBufferView(
-		0, transformationMatrixResource->GetGPUVirtualAddress());
+		0, rendererDataResource->GetGPUVirtualAddress() + kTransformationMatrixOffset);
 	model_->DrawShadow();
 }
 
@@ -143,8 +156,9 @@ void ModelRendererComponent::DrawOutline() {
 	}
 
 	// SetOutlinePipelineState() はシーン側で一度だけ設定済み。
-	dxCommon_->GetCommandList()->SetGraphicsRootConstantBufferView(1, transformationMatrixResource->GetGPUVirtualAddress());
-	dxCommon_->GetCommandList()->SetGraphicsRootConstantBufferView(3, outlineResource->GetGPUVirtualAddress());
+	const D3D12_GPU_VIRTUAL_ADDRESS rendererDataAddress = rendererDataResource->GetGPUVirtualAddress();
+	dxCommon_->GetCommandList()->SetGraphicsRootConstantBufferView(1, rendererDataAddress + kTransformationMatrixOffset);
+	dxCommon_->GetCommandList()->SetGraphicsRootConstantBufferView(3, rendererDataAddress + kOutlineOffset);
 	model_->Draw(activeTextureOverridePath_, false);
 }
 
@@ -163,7 +177,7 @@ void ModelRendererComponent::DrawPostEffectMask() {
 
 	// マスク用 PS は位置だけを使うが、同じ VS / WVP を使い通常描画と深度値を一致させる。
 	dxCommon_->GetCommandList()->SetGraphicsRootConstantBufferView(
-		1, transformationMatrixResource->GetGPUVirtualAddress());
+		1, rendererDataResource->GetGPUVirtualAddress() + kTransformationMatrixOffset);
 	model_->Draw({}, false);
 }
 

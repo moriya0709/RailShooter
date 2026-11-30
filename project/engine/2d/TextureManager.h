@@ -34,6 +34,7 @@ public:
 	// CPUで生成したRGBA8画像を登録する。既存キーの場合はSRVを再利用する。
 	void LoadTextureFromRGBA8(const std::string& key, uint32_t width, uint32_t height,
 		const std::vector<uint8_t>& pixels, bool isSRGB = true);
+	bool HasTexture(const std::string& key) const;
 	// SRVインデックスの取得
 	uint32_t GetSrvIndex(const std::string& filePath);
 	// テクスチャ番号からGPUハンドルを取得

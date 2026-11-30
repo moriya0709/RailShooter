@@ -160,11 +160,16 @@ void EnsurePbrFallbackTextures() {
 	TextureManager* textureManager = TextureManager::GetInstance();
 	// ベースカラーは白にして、テクスチャ無しのマテリアルでも Kd をそのまま表示する。
 	// 法線は (0.5, 0.5, 1.0)、粗さは 1、メタリックと発光は 0 が標準の無効値。
-	textureManager->LoadTextureFromRGBA8("__pbr_white", 1, 1, { 255, 255, 255, 255 }, true);
-	textureManager->LoadTextureFromRGBA8("__pbr_flat_normal", 1, 1, { 128, 128, 255, 255 }, false);
-	textureManager->LoadTextureFromRGBA8("__pbr_roughness", 1, 1, { 255, 255, 255, 255 }, false);
-	textureManager->LoadTextureFromRGBA8("__pbr_metallic", 1, 1, { 0, 0, 0, 255 }, false);
-	textureManager->LoadTextureFromRGBA8("__pbr_black", 1, 1, { 0, 0, 0, 255 }, false);
+	if (!textureManager->HasTexture("__pbr_white"))
+		textureManager->LoadTextureFromRGBA8("__pbr_white", 1, 1, { 255, 255, 255, 255 }, true);
+	if (!textureManager->HasTexture("__pbr_flat_normal"))
+		textureManager->LoadTextureFromRGBA8("__pbr_flat_normal", 1, 1, { 128, 128, 255, 255 }, false);
+	if (!textureManager->HasTexture("__pbr_roughness"))
+		textureManager->LoadTextureFromRGBA8("__pbr_roughness", 1, 1, { 255, 255, 255, 255 }, false);
+	if (!textureManager->HasTexture("__pbr_metallic"))
+		textureManager->LoadTextureFromRGBA8("__pbr_metallic", 1, 1, { 0, 0, 0, 255 }, false);
+	if (!textureManager->HasTexture("__pbr_black"))
+		textureManager->LoadTextureFromRGBA8("__pbr_black", 1, 1, { 0, 0, 0, 255 }, false);
 }
 
 }
@@ -591,8 +596,11 @@ ModelData Model::LoadModelFile(const std::string& directoryPath, const std::stri
 	// 不足する法線の生成を依頼する（既存の法線はそのまま利用される）。
 	unsigned int pFlags = aiProcess_FlipWindingOrder | aiProcess_CalcTangentSpace |
 		aiProcess_Triangulate | aiProcess_GenSmoothNormals;
-	if (isOBJ) {
-		pFlags |= aiProcess_FlipUVs; // OBJの時だけUVを上下反転
+	if (isOBJ || isGLTF) {
+		// Assimp の UV 座標を DirectX の画像座標（左上が原点）に合わせる。
+		// glTF インポーターも Assimp 標準の UV 座標系へ変換するため、
+		// OBJ と同様に反転しないと画像が上下逆になる。
+		pFlags |= aiProcess_FlipUVs;
 	}
 
 	// ファイルを読み込む

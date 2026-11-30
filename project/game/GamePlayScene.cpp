@@ -3118,11 +3118,6 @@ void GamePlayScene::Draw2D() {
 	// 2Dオブジェクトの描画準備
 	SpriteCommon::GetInstance()->SetCommonPipelineState();
 
-	// プレイヤーレティクル
-	if (!isStartAction) {
-		playerObject->Draw();
-	}
-
 	// スプライト描画
 	for (const auto& levelObject : levelObjects) {
 		if (auto* spriteRenderer = levelObject->GetComponent<SpriteRendererComponent>()) {

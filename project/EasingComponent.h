@@ -31,6 +31,7 @@ public:
 	float GetProgress(size_t index) const;
 
 	const std::vector<EasingData>& GetSettings() const { return settings_; }
+	bool SetSettings(size_t index, const EasingData& data);
 	void AddSettings(const EasingData& data);
 	bool RemoveSettings(size_t index);
 

@@ -1,6 +1,7 @@
 ﻿#include "DirectXCommon.h"
 
 #include "TextureManager.h"
+#include <stdexcept>
 
 #pragma comment(lib,"d3d12.lib")
 #pragma comment(lib,"dxgi.lib")
@@ -12,7 +13,7 @@
 
 using namespace Microsoft::WRL;
 
-const uint32_t DirectXCommon::kMaxSRVCount = 512;
+const uint32_t DirectXCommon::kMaxSRVCount = 4096;
 std::unique_ptr <DirectXCommon> DirectXCommon::instance = nullptr;
 
 void DirectXCommon::Initialize(WindowAPI* windowAPI) {
@@ -548,8 +549,14 @@ Microsoft::WRL::ComPtr<IDxcBlob> DirectXCommon::CompileShader(const std::wstring
 
 // バッファリソースの生成
 Microsoft::WRL::ComPtr<ID3D12Resource> DirectXCommon::CreateBufferResource(size_t sizeInBytes) {
+	if (!device) {
+		Logger::Log("CreateBufferResource was called before the Direct3D device was initialized.\n");
+		assert(false);
+		return nullptr;
+	}
+
 	// 256バイト単位に切り上げ
-	const UINT alignment = D3D12_CONSTANT_BUFFER_DATA_PLACEMENT_ALIGNMENT; // 256
+	const size_t alignment = D3D12_CONSTANT_BUFFER_DATA_PLACEMENT_ALIGNMENT; // 256
 	sizeInBytes = (sizeInBytes + alignment - 1) & ~(alignment - 1);
 
 	D3D12_HEAP_PROPERTIES uploadHeapProperties = {};
@@ -574,7 +581,12 @@ Microsoft::WRL::ComPtr<ID3D12Resource> DirectXCommon::CreateBufferResource(size_
 		nullptr,
 		IID_PPV_ARGS(&resource)
 	);
-	assert(SUCCEEDED(hr));
+	if (FAILED(hr) || !resource) {
+		Logger::Log(std::format("CreateBufferResource failed (size={} bytes, HRESULT=0x{:08X}).\n",
+			sizeInBytes, static_cast<uint32_t>(hr)));
+		assert(false);
+		return nullptr;
+	}
 	return resource;
 }
 
@@ -605,17 +617,32 @@ Microsoft::WRL::ComPtr<ID3D12Resource> DirectXCommon::CreateTextureResource(cons
 		D3D12_RESOURCE_STATE_COPY_DEST, // 初回のResourceState。Textureは基本読むだけ
 		nullptr, // Clear最適値。使わないのでnullptr
 		IID_PPV_ARGS(&resource)); // 作成するResourceのポインタへのポインタ
-	assert(SUCCEEDED(hr));
+	if (FAILED(hr) || !resource) {
+		const auto message = std::format("CreateTextureResource failed ({}x{}, format={}, mips={}, HRESULT=0x{:08X}, device=0x{:08X}).",
+			metadata.width, metadata.height, static_cast<unsigned>(metadata.format), metadata.mipLevels,
+			static_cast<uint32_t>(hr), static_cast<uint32_t>(device->GetDeviceRemovedReason()));
+		Logger::Log(message + "\n");
+		throw std::runtime_error(message);
+	}
 	return resource;
 }
 
 // テクスチャデータの転送
 [[nodiscard]]
 Microsoft::WRL::ComPtr<ID3D12Resource> DirectXCommon::UploadTextureData(const Microsoft::WRL::ComPtr<ID3D12Resource>& texture, const DirectX::ScratchImage& mipImages) {
+	if (!texture || !device || !commandList) {
+		throw std::runtime_error("UploadTextureData requires a valid texture, device and command list");
+	}
 	std::vector<D3D12_SUBRESOURCE_DATA> subresources;
-	DirectX::PrepareUpload(device.Get(), mipImages.GetImages(), mipImages.GetImageCount(), mipImages.GetMetadata(), subresources);
+	const HRESULT hr = DirectX::PrepareUpload(device.Get(), mipImages.GetImages(), mipImages.GetImageCount(), mipImages.GetMetadata(), subresources);
+	if (FAILED(hr) || subresources.empty()) {
+		throw std::runtime_error(std::format("PrepareUpload failed: HRESULT=0x{:08X}", static_cast<uint32_t>(hr)));
+	}
 	uint64_t intermediateSize = GetRequiredIntermediateSize(texture.Get(), 0, UINT(subresources.size()));
 	Microsoft::WRL::ComPtr<ID3D12Resource> intermediateResource = CreateBufferResource(intermediateSize);
+	if (!intermediateResource) {
+		throw std::runtime_error("Failed to create the texture upload buffer");
+	}
 	UpdateSubresources(commandList.Get(), texture.Get(), intermediateResource.Get(), 0, 0, UINT(subresources.size()), subresources.data());
 	// Tetureへの転送後は利用できるよう、D3D12_RESOURCE_STATE_COPY_DESTからD3D12_RESOURCE_STATE_GENERIC_READへResourceStateを変更する
 	D3D12_RESOURCE_BARRIER barrier{};

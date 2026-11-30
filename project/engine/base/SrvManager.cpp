@@ -1,7 +1,8 @@
 ﻿#include "SrvManager.h"
 #include "DirectXCommon.h"
+#include <stdexcept>
 
-const uint32_t SrvManager::kMaxSRVConst = 512;
+const uint32_t SrvManager::kMaxSRVConst = DirectXCommon::kMaxSRVCount;
 
 void SrvManager::Initialize(DirectXCommon* dxCommon) {
 	// 引数で受け取ってメンバ変数に記録する
@@ -17,7 +18,9 @@ void SrvManager::Initialize(DirectXCommon* dxCommon) {
 }
 
 uint32_t SrvManager::Allocate(uint32_t num) {
-	assert(useIndex + num <= kMaxSRVConst);
+	if (num > kMaxSRVConst - useIndex) {
+		throw std::runtime_error("SRV descriptor heap capacity exceeded");
+	}
 
 	int index = useIndex;
 	// まとめて確保した分、インデックスを進める
@@ -93,7 +96,7 @@ void SrvManager::SetGraphicsRootDescriptorTable(UINT RootParameterIndex, uint32_
 }
 
 bool SrvManager::CanAllocate() const {
-	if (useIndex <= kMaxSRVConst) {
+	if (useIndex < kMaxSRVConst) {
 		return true;
 	} else {
 		return false;

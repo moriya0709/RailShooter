@@ -5,6 +5,7 @@
 #include <cctype>
 #include <cstring>
 #include <filesystem>
+#include <stdexcept>
 
 namespace {
 std::string NormalizeTextureKey(const std::string& key) {
@@ -69,7 +70,29 @@ void TextureManager::LoadTexture(const std::string& filePath, bool isSRGB) {
 		hr = DirectX::LoadFromWICFile(filePathW.c_str(), flags, nullptr, image);
 	}
 
-	assert(SUCCEEDED(hr));
+	if (FAILED(hr)) {
+		throw std::runtime_error(std::format("Failed to load texture '{}': HRESULT=0x{:08X}", key, static_cast<uint32_t>(hr)));
+	}
+	// 都市モデルは数百枚の大きな写真を同時に使用するため、読み込み時の
+	// GPU バッファと転送用メモリが枯渇しないよう最大寸法を制限する。
+	std::string lowerKey = key;
+	std::transform(lowerKey.begin(), lowerKey.end(), lowerKey.begin(),
+		[](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+	const auto& imageMetadata = image.GetMetadata();
+	constexpr size_t kCityTextureMaxDimension = 512;
+	const size_t maxDimension = (std::max)(imageMetadata.width, imageMetadata.height);
+	if (lowerKey.starts_with("resource/city/") && !DirectX::IsCompressed(imageMetadata.format) &&
+		imageMetadata.arraySize == 1 && maxDimension > kCityTextureMaxDimension) {
+		const size_t width = (std::max)(size_t{1}, imageMetadata.width * kCityTextureMaxDimension / maxDimension);
+		const size_t height = (std::max)(size_t{1}, imageMetadata.height * kCityTextureMaxDimension / maxDimension);
+		DirectX::ScratchImage resized;
+		const auto filter = isSRGB ? DirectX::TEX_FILTER_SRGB : DirectX::TEX_FILTER_DEFAULT;
+		hr = DirectX::Resize(image.GetImages(), image.GetImageCount(), imageMetadata, width, height, filter, resized);
+		if (FAILED(hr)) {
+			throw std::runtime_error(std::format("Failed to resize city texture '{}': HRESULT=0x{:08X}", key, static_cast<uint32_t>(hr)));
+		}
+		image = std::move(resized);
+	}
 	CreateTextureData(key, image, isSRGB);
 
 }
@@ -77,13 +100,16 @@ void TextureManager::LoadTexture(const std::string& filePath, bool isSRGB) {
 void TextureManager::LoadTextureFromRGBA8(const std::string& key, uint32_t width, uint32_t height,
 	const std::vector<uint8_t>& pixels, bool isSRGB) {
 	const std::string normalizedKey = NormalizeTextureKey(key);
-	assert(width > 0 && height > 0);
-	assert(pixels.size() == static_cast<size_t>(width) * height * 4);
+	if (width == 0 || height == 0 || pixels.size() != static_cast<size_t>(width) * height * 4) {
+		throw std::runtime_error(std::format("Invalid RGBA texture dimensions or pixel data: '{}' ({}x{})", normalizedKey, width, height));
+	}
 
 	DirectX::ScratchImage image{};
 	const DXGI_FORMAT format = isSRGB ? DXGI_FORMAT_R8G8B8A8_UNORM_SRGB : DXGI_FORMAT_R8G8B8A8_UNORM;
 	const HRESULT hr = image.Initialize2D(format, width, height, 1, 1);
-	assert(SUCCEEDED(hr));
+	if (FAILED(hr)) {
+		throw std::runtime_error(std::format("Failed to initialize texture '{}': HRESULT=0x{:08X}", normalizedKey, static_cast<uint32_t>(hr)));
+	}
 	const DirectX::Image* destination = image.GetImage(0, 0, 0);
 	assert(destination != nullptr);
 	std::memcpy(destination->pixels, pixels.data(), pixels.size());
@@ -92,6 +118,15 @@ void TextureManager::LoadTextureFromRGBA8(const std::string& key, uint32_t width
 
 void TextureManager::ReleaseDeferredResources() {
 	deferredReleaseResources_.clear();
+	// この関数はフレームの GPU 完了を待った後に呼ばれる。
+	// アップロード用バッファは転送後に不要なので保持し続けない。
+	for (auto& [key, texture] : textureDatas) {
+		texture.intermediateResource.Reset();
+	}
+}
+
+bool TextureManager::HasTexture(const std::string& key) const {
+	return textureDatas.contains(NormalizeTextureKey(key));
 }
 
 void TextureManager::CreateTextureData(const std::string& key, DirectX::ScratchImage& image, bool isSRGB) {
@@ -106,9 +141,23 @@ void TextureManager::CreateTextureData(const std::string& key, DirectX::ScratchI
 		const DirectX::TEX_FILTER_FLAGS filter = isSRGB ? DirectX::TEX_FILTER_SRGB : DirectX::TEX_FILTER_DEFAULT;
 		hr = DirectX::GenerateMipMaps(image.GetImages(), image.GetImageCount(), image.GetMetadata(), filter, 4, mipImages);
 	}
-	assert(SUCCEEDED(hr));
+	if (FAILED(hr)) {
+		Logger::Log(std::format("Mip generation failed for '{}' ({}x{}, HRESULT=0x{:08X}); using the original image.\n", key, metadata.width, metadata.height, static_cast<uint32_t>(hr)));
+		mipImages = std::move(image);
+	}
+	if (mipImages.GetImageCount() == 0 || mipImages.GetMetadata().width == 0 || mipImages.GetMetadata().height == 0) {
+		throw std::runtime_error(std::format("Texture '{}' contains no image data", key));
+	}
 
 	TextureData textureData{};
+	textureData.metadata = mipImages.GetMetadata();
+	try {
+		textureData.resource = dxCommon_->CreateTextureResource(textureData.metadata);
+	} catch (const std::exception& error) {
+		Logger::Log(std::format("Texture '{}' creation failed: {}\n", key, error.what()));
+		throw;
+	}
+	textureData.intermediateResource = dxCommon_->UploadTextureData(textureData.resource, mipImages);
 	const auto existing = textureDatas.find(key);
 	if (existing != textureDatas.end()) {
 		// 同一フレーム内の差し替えでは、旧リソースを使うコピー／描画コマンドが
@@ -126,8 +175,6 @@ void TextureManager::CreateTextureData(const std::string& key, DirectX::ScratchI
 		textureData.srvHandleGPU = srvManager_->GetGPUDescriptorHandle(textureData.srvIndex);
 	}
 
-	textureData.metadata = mipImages.GetMetadata();
-	textureData.resource = dxCommon_->CreateTextureResource(textureData.metadata);
 	D3D12_SHADER_RESOURCE_VIEW_DESC srvDesc{};
 	srvDesc.Format = textureData.metadata.format;
 	srvDesc.Shader4ComponentMapping = D3D12_DEFAULT_SHADER_4_COMPONENT_MAPPING;
@@ -141,7 +188,6 @@ void TextureManager::CreateTextureData(const std::string& key, DirectX::ScratchI
 		srvDesc.Texture2D.MipLevels = UINT(textureData.metadata.mipLevels);
 	}
 	dxCommon_->GetDevice()->CreateShaderResourceView(textureData.resource.Get(), &srvDesc, textureData.srvHandleCPU);
-	textureData.intermediateResource = dxCommon_->UploadTextureData(textureData.resource, mipImages);
 	textureDatas.insert_or_assign(key, std::move(textureData));
 }
 

@@ -47,7 +47,6 @@ public:
 	void Finalize() override;
 
 private:
-	
 
 	Transform cameraTransform{
 	   { 1.0f, 1.0f, 1.0f }, // scale

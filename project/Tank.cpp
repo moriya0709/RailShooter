@@ -238,7 +238,7 @@ void Tank::Update(Vector3 playerPosition, float currentPlayerProgress) {
 	}
 
 	// 弾の生成
-	if (isShot) {
+	if (shotCoolTime <= 0.0f) {
 		// ターゲットまでの距離を計算
 		Vector3 toTarget = {
 			aimTarget.x - transform.translate.x,
@@ -270,7 +270,11 @@ void Tank::Update(Vector3 playerPosition, float currentPlayerProgress) {
 		// 弾の生成
 		auto bulletObject = std::make_unique<GameObject>("EnemyBullet");
 		auto bullet = bulletObject->AddComponent<TankBullet>();
-		bullet->Initialize(transform.translate, spreadTarget);
+		
+		Vector3 spawnPosition = transform.translate;
+		spawnPosition.y += 2.5f; // 上にずらす
+		bullet->Initialize(spawnPosition, spreadTarget);
+
 		bulletObject->Initialize();
 		bullets_.push_back(bullet);
 		bulletObjects_.push_back(std::move(bulletObject));

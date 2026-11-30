@@ -206,6 +206,15 @@ private:
 	float glitchWaveSpeed = 5.0f;      // アニメーションの波の速さ (目安: 5.0f 程度)
 	float glitchWaveThreshold = 0.0f;  // エフェクトが止まる境界値 (0.0fにすると常に止まらない)
 
+	// カラーグレーディング
+	bool isColorGrading = false;         // ON/OFF
+	float cgExposure = 0.0f;           // 露出 (デフォルト: 0.0f / -2.0f ～ 2.0f)
+	float cgContrast = 1.0f;           // コントラスト (デフォルト: 1.0f / 0.0f ～ 2.0f)
+	float cgSaturation = 1.0f;         // 彩度 (デフォルト: 1.0f / 0.0f ～ 2.0f)
+	float cgTemperature = 0.0f;        // 色温度 (デフォルト: 0.0f / -1.0f ～ 1.0f)
+	float cgTint = 0.0f;               // 色合い (デフォルト: 0.0f / -1.0f ～ 1.0f)
+	Vector3 cgColorFilter = { 1.0f, 1.0f, 1.0f };;      // カラーフィルター (デフォルト: 1.0f, 1.0f, 1.0f)
+	
 	// レイマーチング
 	//float rayMarchingTime = 0.0f; ;
 	Vector3 rayMarchingSunDir = { 0.0f, -0.17f, -1.0f };

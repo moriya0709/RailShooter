@@ -456,6 +456,7 @@
     <None Include="Resource\shaders\Particle.hlsli" />
     <None Include="Resource\shaders\postEffect\Bloom.hlsli" />
     <None Include="Resource\shaders\postEffect\BoxFilter.hlsli" />
+    <None Include="Resource\shaders\postEffect\ColorGrading.hlsli" />
     <None Include="Resource\shaders\postEffect\CommonFunctions.hlsli" />
     <None Include="Resource\shaders\postEffect\ConcentrationLines.hlsli" />
     <None Include="Resource\shaders\postEffect\Dissolve.hlsli" />

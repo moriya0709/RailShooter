@@ -166,6 +166,18 @@ struct EffectData {
 	float glitchWaveSpeed;      // アニメーションの波の速さ (目安: 5.0f 程度)
 	float glitchWaveThreshold;  // エフェクトが止まる境界値 (0.0fにすると常に止まらない)
 	
+	// カラーグレーディング
+	int isColorGrading;         // ON/OFF
+	float cgExposure;           // 露出 (デフォルト: 0.0f / -2.0f ～ 2.0f)
+	float cgContrast;           // コントラスト (デフォルト: 1.0f / 0.0f ～ 2.0f)
+	float cgSaturation;         // 彩度 (デフォルト: 1.0f / 0.0f ～ 2.0f)
+
+	float cgTemperature;        // 色温度 (デフォルト: 0.0f / -1.0f ～ 1.0f)
+	float cgTint;               // 色合い (デフォルト: 0.0f / -1.0f ～ 1.0f)
+	Vector2 pad18;
+
+	Vector3 cgColorFilter;      // カラーフィルター (デフォルト: 1.0f, 1.0f, 1.0f)
+	float pad19;
 };
 
 // 各パスのレンダーターゲットとSRVインデックスをまとめる構造体
@@ -299,6 +311,15 @@ public:
 	void SetGlitchIntensity(float intensity) { effectData->glitchIntensity = intensity; }
 	void SetGlitchWaveSpeed(float speed) { effectData->glitchWaveSpeed = speed; }
 	void SetGlitchWaveThreshold(float threshold) { effectData->glitchWaveThreshold = threshold; }
+	// カラーグレーディング
+	void SetColorGrading(bool isColorGrading) { effectData->isColorGrading = isColorGrading; }
+	void SetCGExposure(float exposure) { effectData->cgExposure = exposure; }
+	void SetCGContrast(float contrast) { effectData->cgContrast = contrast; }
+	void SetCGSaturation(float saturation) { effectData->cgSaturation = saturation; }
+	void SetCGTemperature(float temperature) { effectData->cgTemperature = temperature; }
+	void SetCGTint(float tint) { effectData->cgTint = tint; }
+	void SetCGColorFilter(const Vector3& filter) { effectData->cgColorFilter = filter; }
+
 
 	// エフェクトの強さ
 	void SetIntensity(float intensity) { effectData->intensity = intensity; }

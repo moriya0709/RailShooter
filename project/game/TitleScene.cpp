@@ -483,6 +483,14 @@ void TitleScene::Update(float deltaTime, [[maybe_unused]] float unscaledDeltaTim
 	PostEffect::GetInstance()->SetGlitchIntensity(glitchIntensity);
 	PostEffect::GetInstance()->SetGlitchWaveSpeed(glitchWaveSpeed);
 	PostEffect::GetInstance()->SetGlitchWaveThreshold(glitchWaveThreshold);
+	// カラーグレーディング
+	PostEffect::GetInstance()->SetColorGrading(isColorGrading);
+	PostEffect::GetInstance()->SetCGExposure(cgExposure);
+	PostEffect::GetInstance()->SetCGContrast(cgContrast);
+	PostEffect::GetInstance()->SetCGSaturation(cgSaturation);
+	PostEffect::GetInstance()->SetCGTemperature(cgTemperature);
+	PostEffect::GetInstance()->SetCGTint(cgTint);
+	PostEffect::GetInstance()->SetCGColorFilter(cgColorFilter);
 
 
 
@@ -735,7 +743,7 @@ void TitleScene::Update(float deltaTime, [[maybe_unused]] float unscaledDeltaTim
 			ImGui::TreePop();
 		}
 		// ピンチエフェクト
-		if (ImGui::TreeNode("isPinch")) {
+		if (ImGui::TreeNode("Pinch")) {
 			ImGui::Checkbox("OnOff", &isPinch);
 			if (isPinch) {
 				ImGui::DragFloat("pinchStrength", &pinchStrength, 0.001f, -10.0f, 10.0f);
@@ -745,7 +753,7 @@ void TitleScene::Update(float deltaTime, [[maybe_unused]] float unscaledDeltaTim
 			ImGui::TreePop();
 		}
 		// アウトライン
-		if (ImGui::TreeNode("isOutline")) {
+		if (ImGui::TreeNode("Outline")) {
 			ImGui::Checkbox("OnOff", &isOutline);
 			if (isOutline) {
 				ImGui::DragFloat("outlineThreshold", &outlineThreshold, 0.01f, 0.0f, 1.0f);
@@ -754,12 +762,12 @@ void TitleScene::Update(float deltaTime, [[maybe_unused]] float unscaledDeltaTim
 			ImGui::TreePop();
 		}
 		// 平滑化
-		if (ImGui::TreeNode("isBoxFilter")) {
+		if (ImGui::TreeNode("BoxFilter")) {
 			ImGui::Checkbox("OnOff", &isBoxFilter);
 			ImGui::TreePop();
 		}
 		// ディゾルブ
-		if (ImGui::TreeNode("isDissolve")) {
+		if (ImGui::TreeNode("Dissolve")) {
 			ImGui::Checkbox("OnOff", &isDissolve);
 			if (isDissolve) {
 				ImGui::DragFloat("dissolveThreshold", &dissolveThreshold, 0.01f, 0.0f, 1.0f);
@@ -771,12 +779,12 @@ void TitleScene::Update(float deltaTime, [[maybe_unused]] float unscaledDeltaTim
 			ImGui::TreePop();
 		}
 		// ランダムノイズ
-		if (ImGui::TreeNode("isRandomNoise")) {
+		if (ImGui::TreeNode("RandomNoise")) {
 			ImGui::Checkbox("OnOff", &isRandomNoise);
 			ImGui::TreePop();
 		}
 		// アイブリンク
-		if (ImGui::TreeNode("isEyeBlink")) {
+		if (ImGui::TreeNode("EyeBlink")) {
 			ImGui::Checkbox("OnOff", &isEyeBlink);
 			if (isEyeBlink) {
 				ImGui::DragFloat("eyeBlinkProgress", &eyeBlinkProgress, 0.01f, 0.0f, 1.0f);
@@ -784,7 +792,7 @@ void TitleScene::Update(float deltaTime, [[maybe_unused]] float unscaledDeltaTim
 			ImGui::TreePop();
 		}
 		// モニターオフ
-		if (ImGui::TreeNode("isMonitorOff")) {
+		if (ImGui::TreeNode("MonitorOff")) {
 			ImGui::Checkbox("OnOff", &isMonitorOff);
 			if (isMonitorOff) {
 				ImGui::DragFloat("monitorOffProgress", &monitorOffProgress, 0.01f, 0.0f, 1.0f);
@@ -793,12 +801,25 @@ void TitleScene::Update(float deltaTime, [[maybe_unused]] float unscaledDeltaTim
 			ImGui::TreePop();
 		}
 		// グリッチノイズ
-		if (ImGui::TreeNode("isGlitch")) {
+		if (ImGui::TreeNode("Glitch")) {
 			ImGui::Checkbox("OnOff", &isGlitch);
 			if (isGlitch) {
 				ImGui::DragFloat("glitchIntensity", &glitchIntensity, 0.01f, 0.0f, 1.0f);
 				ImGui::DragFloat("glitchWaveSpeed", &glitchWaveSpeed, 0.01f, 0.0f, 10.0f);
 				ImGui::DragFloat("glitchWaveThreshold", &glitchWaveThreshold, 0.01f, 0.0f, 1.0f);
+			}
+			ImGui::TreePop();
+		}
+		// カラーグレーディング
+		if (ImGui::TreeNode("ColorGrading")) {
+			ImGui::Checkbox("OnOff", &isColorGrading);
+			if (isColorGrading) {
+				ImGui::DragFloat("cgExposure", &cgExposure, 0.01f, -2.0f, 2.0f);
+				ImGui::DragFloat("cgContrast", &cgContrast, 0.01f, 0.0f, 2.0f);
+				ImGui::DragFloat("cgSaturation", &cgSaturation, 0.01f, 0.0f, 2.0f);
+				ImGui::DragFloat("cgTemperature", &cgTemperature, 0.01f, -1.0f, 1.0f);
+				ImGui::DragFloat("cgTint", &cgTint, 0.01f, -1.0f, 1.0f);
+				ImGui::ColorEdit3("cgColorFilter", &cgColorFilter.x);
 			}
 			ImGui::TreePop();
 		}

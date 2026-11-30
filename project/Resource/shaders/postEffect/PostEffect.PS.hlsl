@@ -19,8 +19,7 @@
 #include "EyeBlink.hlsli"
 #include "MonitorOff.hlsli"
 #include "Glitch.hlsli"
-
-//* 上記のファイルで何故か日本語が使えない *//
+#include "ColorGrading.hlsli"
 
 Texture2D<float4> gCurrentTexture : register(t0);
 Texture2D<float4> gBloom1Texture : register(t1); // 1/2ぼかし
@@ -183,6 +182,18 @@ struct EffectData
     float glitchWaveSpeed; // アニメーションの波の速さ (目安: 5.0f 程度)
     float glitchWaveThreshold; // エフェクトが止まる境界値 (0.0fにすると常に止まらない)
 
+    // カラーグレーディング
+    int isColorGrading;
+    float cgExposure;
+    float cgContrast;
+    float cgSaturation;
+
+    float cgTemperature;
+    float cgTint;
+    float2 pad18;
+
+    float3 cgColorFilter;
+    float pad19;
 };
 ConstantBuffer<EffectData> gEffectData : register(b0);
 
@@ -381,6 +392,20 @@ float4 main(VSOutput input) : SV_TARGET
             // Reinhard (指数トーンマッピング)
             float exposure = 1.0f;
             color.rgb = 1.0f - exp(-color.rgb * exposure);
+        }
+        
+        // カラーグレーディング
+        if (gEffectData.isColorGrading)
+        {
+            color.rgb = ApplyColorGrading(
+                color.rgb,
+                gEffectData.cgExposure,
+                gEffectData.cgContrast,
+                gEffectData.cgSaturation,
+                gEffectData.cgTemperature,
+                gEffectData.cgTint,
+                gEffectData.cgColorFilter
+            );
         }
 
         // マスク外は HDR シーンの元の色を同じトーンマッピングで出力し、

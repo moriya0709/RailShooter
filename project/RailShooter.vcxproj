@@ -459,6 +459,7 @@
     <None Include="Resource\shaders\postEffect\ColorGrading.hlsli" />
     <None Include="Resource\shaders\postEffect\CommonFunctions.hlsli" />
     <None Include="Resource\shaders\postEffect\ConcentrationLines.hlsli" />
+    <None Include="Resource\shaders\postEffect\CRT.hlsli" />
     <None Include="Resource\shaders\postEffect\Dissolve.hlsli" />
     <None Include="Resource\shaders\postEffect\DistanceFog.hlsli" />
     <None Include="Resource\shaders\postEffect\DoF.hlsli" />

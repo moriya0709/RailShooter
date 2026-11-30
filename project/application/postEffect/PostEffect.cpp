@@ -245,6 +245,13 @@ void PostEffect::Initialize(DirectXCommon* dxCommon, WindowAPI* windowAPI, SrvMa
 	effectData->cgTemperature = 0.0f;
 	effectData->cgTint = 0.0f;
 	effectData->cgColorFilter = { 1.0f, 1.0f, 1.0f };
+	// CRTエフェクト
+	effectData->isCRT = false;
+	effectData->crtCurvature = 0.2f;
+	effectData->crtScanlineIntensity = 0.3f;
+	effectData->crtScanlineCount = 360.0f;
+	effectData->crtRGBShift = 0.002f;
+	effectData->crtVignette = 0.25f;
 
 	effectData->intensity = 1.0f;
 

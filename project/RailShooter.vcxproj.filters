@@ -602,6 +602,9 @@
     <None Include="Resource\shaders\postEffect\ColorGrading.hlsli">
       <Filter>シェーダー ファイル\postEffect</Filter>
     </None>
+    <None Include="Resource\shaders\postEffect\CRT.hlsli">
+      <Filter>シェーダー ファイル\postEffect</Filter>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="ヘッダー ファイル">

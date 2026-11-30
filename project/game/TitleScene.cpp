@@ -491,6 +491,13 @@ void TitleScene::Update(float deltaTime, [[maybe_unused]] float unscaledDeltaTim
 	PostEffect::GetInstance()->SetCGTemperature(cgTemperature);
 	PostEffect::GetInstance()->SetCGTint(cgTint);
 	PostEffect::GetInstance()->SetCGColorFilter(cgColorFilter);
+	// CRTエフェクト
+	PostEffect::GetInstance()->SetCRT(isCRT);
+	PostEffect::GetInstance()->SetCRTCurvature(crtCurvature);
+	PostEffect::GetInstance()->SetCRTScanlineIntensity(crtScanlineIntensity);
+	PostEffect::GetInstance()->SetCRTScanlineCount(crtScanlineCount);
+	PostEffect::GetInstance()->SetCRTRGBShift(crtRGBShift);
+	PostEffect::GetInstance()->SetCRTVignette(crtVignette);
 
 
 
@@ -820,6 +827,18 @@ void TitleScene::Update(float deltaTime, [[maybe_unused]] float unscaledDeltaTim
 				ImGui::DragFloat("cgTemperature", &cgTemperature, 0.01f, -1.0f, 1.0f);
 				ImGui::DragFloat("cgTint", &cgTint, 0.01f, -1.0f, 1.0f);
 				ImGui::ColorEdit3("cgColorFilter", &cgColorFilter.x);
+			}
+			ImGui::TreePop();
+		}
+		// CRT
+		if (ImGui::TreeNode("CRT")) {
+			ImGui::Checkbox("OnOff", &isCRT);
+			if (isCRT) {
+				ImGui::DragFloat("crtCurvature", &crtCurvature, 0.01f, 0.0f, 1.0f);
+				ImGui::DragFloat("crtScanlineIntensity", &crtScanlineIntensity, 0.01f, 0.0f, 1.0f);
+				ImGui::DragFloat("crtScanlineCount", &crtScanlineCount, 0.01f, 0.0f, 500.0f);
+				ImGui::DragFloat("crtRGBShift", &crtRGBShift, 0.001f, 0.0f, 1.0f);
+				ImGui::DragFloat("crtVignette", &crtVignette, 0.01f, 0.0f, 1.0f);
 			}
 			ImGui::TreePop();
 		}

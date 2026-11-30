@@ -213,8 +213,16 @@ private:
 	float cgSaturation = 1.0f;         // 彩度 (デフォルト: 1.0f / 0.0f ～ 2.0f)
 	float cgTemperature = 0.0f;        // 色温度 (デフォルト: 0.0f / -1.0f ～ 1.0f)
 	float cgTint = 0.0f;               // 色合い (デフォルト: 0.0f / -1.0f ～ 1.0f)
-	Vector3 cgColorFilter = { 1.0f, 1.0f, 1.0f };;      // カラーフィルター (デフォルト: 1.0f, 1.0f, 1.0f)
+	Vector3 cgColorFilter = { 0.6f, 1.0f, 0.6f };;      // カラーフィルター (デフォルト: 1.0f, 1.0f, 1.0f)
 	
+	// CRTエフェクト
+	bool isCRT = false;                  // ON/OFF
+	float crtCurvature = 0.2f;         // 画面の湾曲の強さ (目安: 0.15f ～ 0.35f)
+	float crtScanlineIntensity = 0.3f; // 走査線の濃さ (0.0f ～ 1.0f / 目安: 0.3f)
+	float crtScanlineCount = 360.0f;     // 走査線の本数 (目安: 240.0f ～ 480.0f)
+	float crtRGBShift = 0.002f;          // RGBの色ズレ幅 (目安: 0.002f)
+	float crtVignette = 0.25f;          // 四隅の暗がり (目安: 0.25f)
+
 	// レイマーチング
 	//float rayMarchingTime = 0.0f; ;
 	Vector3 rayMarchingSunDir = { 0.0f, -0.17f, -1.0f };

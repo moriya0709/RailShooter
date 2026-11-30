@@ -20,6 +20,7 @@
 #include "MonitorOff.hlsli"
 #include "Glitch.hlsli"
 #include "ColorGrading.hlsli"
+#include "CRT.hlsli"
 
 Texture2D<float4> gCurrentTexture : register(t0);
 Texture2D<float4> gBloom1Texture : register(t1); // 1/2ぼかし
@@ -194,6 +195,16 @@ struct EffectData
 
     float3 cgColorFilter;
     float pad19;
+    
+    // CRTエフェクト
+    int isCRT;
+    float crtCurvature;
+    float crtScanlineIntensity;
+    float crtScanlineCount;
+
+    float crtRGBShift;
+    float crtVignette;
+    float2 pad20;
 };
 ConstantBuffer<EffectData> gEffectData : register(b0);
 
@@ -253,6 +264,16 @@ float4 main(VSOutput input) : SV_TARGET
     // 通常描画＆最終合成
     if (gPassId == 0)
     {
+        // CRT: UV湾曲とRGB色ズレ（他のエフェクトより先にUVを歪める）
+        if (gEffectData.isCRT)
+        {
+            input.uv = CRTDistortUV(input.uv, gEffectData.crtCurvature);
+            float r = gCurrentTexture.Sample(gSampler, input.uv + float2(gEffectData.crtRGBShift, 0.0f)).r;
+            float g = gCurrentTexture.Sample(gSampler, input.uv).g;
+            float b = gCurrentTexture.Sample(gSampler, input.uv - float2(gEffectData.crtRGBShift, 0.0f)).b;
+            color.rgb = float3(r, g, b);
+        }
+        
         // グリッチノイズ
         if (gEffectData.isGlitch)
         {
@@ -420,6 +441,19 @@ float4 main(VSOutput input) : SV_TARGET
             originalColor.rgb = 1.0f - exp(-originalColor.rgb);
         }
         color = lerp(originalColor, color, gObjectMaskTexture.Sample(gSampler, input.uv));
+   
+        // CRT: 走査線・ちらつき・四隅の暗がり・画面外マスク
+        if (gEffectData.isCRT)
+        {
+            color.rgb = ApplyCRTPost(
+                color.rgb,
+                input.uv,
+                gEffectData.crtScanlineIntensity,
+                gEffectData.crtScanlineCount,
+                gEffectData.crtVignette,
+                gEffectData.time
+            );
+        }
     }
 
     return color;

@@ -1130,6 +1130,22 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 	PostEffect::GetInstance()->SetMonitorOff(isMonitorOff);
 	PostEffect::GetInstance()->SetMonitorOffProgress(monitorOffProgress);
 	PostEffect::GetInstance()->SetMonitorOffCenter(monitorOffCenter);
+	// カラーグレーディング
+	PostEffect::GetInstance()->SetColorGrading(isColorGrading);
+	PostEffect::GetInstance()->SetCGExposure(cgExposure);
+	PostEffect::GetInstance()->SetCGContrast(cgContrast);
+	PostEffect::GetInstance()->SetCGSaturation(cgSaturation);
+	PostEffect::GetInstance()->SetCGTemperature(cgTemperature);
+	PostEffect::GetInstance()->SetCGTint(cgTint);
+	PostEffect::GetInstance()->SetCGColorFilter(cgColorFilter);
+	// CRTエフェクト
+	PostEffect::GetInstance()->SetCRT(isCRT);
+	PostEffect::GetInstance()->SetCRTCurvature(crtCurvature);
+	PostEffect::GetInstance()->SetCRTScanlineIntensity(crtScanlineIntensity);
+	PostEffect::GetInstance()->SetCRTScanlineCount(crtScanlineCount);
+	PostEffect::GetInstance()->SetCRTRGBShift(crtRGBShift);
+	PostEffect::GetInstance()->SetCRTVignette(crtVignette);
+	
 	// エフェクトの強さ
 	PostEffect::GetInstance()->SetIntensity(intensity);
 
@@ -1437,6 +1453,31 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 			if (isMonitorOff) {
 				ImGui::DragFloat("monitorOffProgress", &monitorOffProgress, 0.01f, 0.0f, 1.0f);
 				ImGui::DragFloat2("monitorOffCenter", &monitorOffCenter.x, 0.01f, 0.0f, 1.0f);
+			}
+			ImGui::TreePop();
+		}
+		// カラーグレーディング
+		if (ImGui::TreeNode("ColorGrading")) {
+			ImGui::Checkbox("OnOff", &isColorGrading);
+			if (isColorGrading) {
+				ImGui::DragFloat("cgExposure", &cgExposure, 0.01f, -2.0f, 2.0f);
+				ImGui::DragFloat("cgContrast", &cgContrast, 0.01f, 0.0f, 2.0f);
+				ImGui::DragFloat("cgSaturation", &cgSaturation, 0.01f, 0.0f, 2.0f);
+				ImGui::DragFloat("cgTemperature", &cgTemperature, 0.01f, -1.0f, 1.0f);
+				ImGui::DragFloat("cgTint", &cgTint, 0.01f, -1.0f, 1.0f);
+				ImGui::ColorEdit3("cgColorFilter", &cgColorFilter.x);
+			}
+			ImGui::TreePop();
+		}
+		// CRT
+		if (ImGui::TreeNode("CRT")) {
+			ImGui::Checkbox("OnOff", &isCRT);
+			if (isCRT) {
+				ImGui::DragFloat("crtCurvature", &crtCurvature, 0.01f, 0.0f, 1.0f);
+				ImGui::DragFloat("crtScanlineIntensity", &crtScanlineIntensity, 0.01f, 0.0f, 1.0f);
+				ImGui::DragFloat("crtScanlineCount", &crtScanlineCount, 0.01f, 0.0f, 500.0f);
+				ImGui::DragFloat("crtRGBShift", &crtRGBShift, 0.001f, 0.0f, 1.0f);
+				ImGui::DragFloat("crtVignette", &crtVignette, 0.01f, 0.0f, 1.0f);
 			}
 			ImGui::TreePop();
 		}

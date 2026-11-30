@@ -237,7 +237,22 @@ void PostEffect::Initialize(DirectXCommon* dxCommon, WindowAPI* windowAPI, SrvMa
 	effectData->glitchIntensity = 1.0f; // グリッチノイズの強さ
 	effectData->glitchWaveSpeed = 5.0f; // アニメーションの波の速さ
 	effectData->glitchWaveThreshold = 0.0f; // エフェクトが止まる境界値
-	
+	// カラーグレーディング
+	effectData->isColorGrading = false;
+	effectData->cgExposure = 0.0f;
+	effectData->cgContrast = 1.0f;
+	effectData->cgSaturation = 1.0f;
+	effectData->cgTemperature = 0.0f;
+	effectData->cgTint = 0.0f;
+	effectData->cgColorFilter = { 1.0f, 1.0f, 1.0f };
+	// CRTエフェクト
+	effectData->isCRT = false;
+	effectData->crtCurvature = 0.2f;
+	effectData->crtScanlineIntensity = 0.3f;
+	effectData->crtScanlineCount = 360.0f;
+	effectData->crtRGBShift = 0.002f;
+	effectData->crtVignette = 0.25f;
+
 	effectData->intensity = 1.0f;
 
 }

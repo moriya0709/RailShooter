@@ -41,6 +41,12 @@ void Player::Initialize() {
 		arrowTransform = arrowObject->GetComponent<RectTransformComponent>();
 	}
 
+	// コックピット
+	cockpitObject = GameObject::FindByName("cockpit");
+	if (cockpitObject) {
+		cockpitModel = cockpitObject->GetComponent<TransformComponent>();
+	}
+
 	// 初期状態を Normal に設定
 	currentState = Normal;
 	// 体力
@@ -145,7 +151,7 @@ void Player::UpdateReticle() {
 		}
 		reticleSprite[i]->SetColor(lockOnTimer >= requiredLockOnTime && lockedTarget != nullptr
 			? Vector4{ 1.0f, 0.0f, 0.0f, 1.0f }
-			: Vector4{ 0.5f, 0.5f, 1.0f, 1.0f });
+			: Vector4{ 0.25f, 0.549f, 0.439f, 1.0f });
 		reticleTransform[2]->SetPosition({ reticlePosition.x, reticlePosition.y });
 		reticleTransform[i]->SetRotation(reticleRotation[i].z);
 		reticleTransform[2]->SetScale({
@@ -663,6 +669,24 @@ void Player::UpdateNormal(float deltaTime) {
 		auto* bullet = bulletObject->GetComponent<PlayerBullet>();
 		return bullet && bullet->IsDead();
 	});
+
+	// コックピット
+	if (cockpitObject && cockpitModel) {
+		cockpitTranslate_ = translate_;
+
+		float cockpitRotT = 1.0f - std::exp(-cockpitRotFollowSpeed_ * deltaTime);
+
+		// ローカル回転（傾き）を遅れて追従させる
+		Vector3 targetLocalRot = { currentPitch, currentYaw, currentRoll };
+		cockpitLocalRotate_ = Lerp(cockpitLocalRotate_, targetLocalRot, cockpitRotT);
+		cockpitRotate_.x = baseRot.x + cockpitLocalRotate_.x;
+		cockpitRotate_.y = baseRot.y + cockpitLocalRotate_.y;
+		cockpitRotate_.z = baseRot.z + cockpitLocalRotate_.z;
+
+		cockpitModel->SetTranslate(cockpitTranslate_);
+		cockpitModel->SetRotate(Vector3(cockpitRotate_.x - 0.2f, cockpitRotate_.y, cockpitRotate_.z));
+	}
+
 	if (GetGameObject()) {
 		GetGameObject()->GetTransformComponent()->SetTranslate(translate_);
 		GetGameObject()->GetTransformComponent()->SetRotate(rotate_);

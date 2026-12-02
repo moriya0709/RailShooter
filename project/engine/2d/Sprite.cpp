@@ -1,11 +1,12 @@
 ﻿#include "Sprite.h"
 #include "DirectXCommon.h"
 #include "TextureManager.h"
+#include <exception>
 
 void Sprite::Initialize(std::string textureFilePath) {
 	// 引数で受け取ってメンバ変数に記録する
 	dxCommon_ = DirectXCommon::GetInstance();
-	textureFilePath_ = textureFilePath;
+	textureFilePath_.clear();
 
 	// *頂点データ* //
 	
@@ -74,12 +75,10 @@ void Sprite::Initialize(std::string textureFilePath) {
 
 	// *テクスチャ* //
 
-	// 読み込み
-	TextureManager::GetInstance()->LoadTexture(textureFilePath_);
-	// 番号取得
-	textureIndex = TextureManager::GetInstance()->GetSrvIndex(textureFilePath_);
-	// テクスチャサイズ調整
-	AdjustTextureSize();
+	// 指定先が無効でもエディタやレベル読み込みを中断しないよう、既定画像へフォールバックする。
+	if (!ChangeTexture(textureFilePath)) {
+		ChangeTexture("Resource/title/title.png");
+	}
 	
 }
 
@@ -197,14 +196,21 @@ void Sprite::SetUVTransform(const Vector2& scale, float rotation, const Vector2&
 }
 
 // テクスチャ変更
-void Sprite::ChangeTexture(const std::string& textureFilePath) {
-	textureFilePath_ = textureFilePath;
-	TextureManager::GetInstance()->LoadTexture(textureFilePath);
+bool Sprite::ChangeTexture(const std::string& textureFilePath) {
+	if (textureFilePath.empty()) {
+		return false;
+	}
 
-	// indexを差し替える
-	textureIndex =
-		TextureManager::GetInstance()->GetSrvIndex(textureFilePath);
-	AdjustTextureSize();
+	try {
+		TextureManager::GetInstance()->LoadTexture(textureFilePath);
+		textureFilePath_ = textureFilePath;
+		textureIndex = TextureManager::GetInstance()->GetSrvIndex(textureFilePath_);
+		AdjustTextureSize();
+		return true;
+	} catch (const std::exception& error) {
+		OutputDebugStringA(("Sprite texture load skipped: [" + textureFilePath + "] (" + error.what() + ")\n").c_str());
+		return false;
+	}
 }
 
 // テクスチャサイズ調整

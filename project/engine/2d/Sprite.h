@@ -63,8 +63,8 @@ public:
 	const std::array<Vector2, kMeshVertexCount>& GetMeshOffsets() const { return meshOffsets_; }
 	void SetMeshDeformationEnabled(bool enabled) { meshDeformationEnabled_ = enabled; }
 
-	// テクスチャ変更
-	void ChangeTexture(const std::string& textureFilePath);
+	// テクスチャ変更。読み込みに失敗した場合は現在の有効なテクスチャを維持する。
+	bool ChangeTexture(const std::string& textureFilePath);
 
 private:
 	// 座標変換行列データ

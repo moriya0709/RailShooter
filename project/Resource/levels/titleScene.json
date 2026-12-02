@@ -11,9 +11,9 @@
             "name": "MainCamera",
             "transform": {
                 "rotation": [
-                    0.04000002518296242,
                     0.0,
-                    -0.06500005722045898
+                    0.0,
+                    0.0
                 ],
                 "scaling": [
                     1.0,
@@ -21,9 +21,9 @@
                     1.0
                 ],
                 "translation": [
-                    -2.0777390003204346,
-                    -65.8203353881836,
-                    -1.1240978240966797
+                    0.0,
+                    -60.0,
+                    1.0
                 ]
             },
             "type": "EMPTY"
@@ -45,6 +45,7 @@
                 "color_override_enabled": true,
                 "color_override_unlit": true,
                 "enable_post_effect": false,
+                "motion_blur_enabled": false,
                 "outline_color": [
                     1.0,
                     0.0,
@@ -143,6 +144,7 @@
                 "color_override_enabled": true,
                 "color_override_unlit": true,
                 "enable_post_effect": false,
+                "motion_blur_enabled": false,
                 "outline_color": [
                     1.0,
                     0.0,
@@ -776,9 +778,11 @@
     "rail_camera_groups": [
         {
             "direction_mode": 0,
+            "enable_enemy_spawning": true,
             "name": "",
             "preset_sequence": [],
             "rail_speed": 1.0,
+            "target_object_name": "",
             "target_position": [
                 0.0,
                 0.0,

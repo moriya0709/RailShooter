@@ -200,11 +200,27 @@ void MachineGun::Update(Vector3 playerPosition, float currentPlayerProgress) {
 		};
 	}
 
-	const Vector3 aimTarget = {
-		playerPosition.x + playerVelocity.x * leadTime_,
-		playerPosition.y + playerVelocity.y * leadTime_,
-		playerPosition.z + playerVelocity.z * leadTime_
-	};
+	// 弾が届くまでの時間だけプレイヤーの移動を予測する。
+	// 予測位置までの距離をもう一度使うことで、横方向の移動による距離の増減も反映する。
+	Vector3 aimTarget = playerPosition;
+	for (int iteration = 0; iteration < 2; ++iteration) {
+		const Vector3 toAimTarget = {
+			aimTarget.x - transform.translate.x,
+			aimTarget.y - transform.translate.y,
+			aimTarget.z - transform.translate.z
+		};
+		const float targetDistance = std::sqrt(
+			toAimTarget.x * toAimTarget.x +
+			toAimTarget.y * toAimTarget.y +
+			toAimTarget.z * toAimTarget.z);
+		const float travelTime = targetDistance / MachineGunBullet::kSpeedPerSecond;
+
+		aimTarget = {
+			playerPosition.x + playerVelocity.x * travelTime,
+			playerPosition.y + playerVelocity.y * travelTime,
+			playerPosition.z + playerVelocity.z * travelTime
+		};
+	}
 	const Vector3 fireTarget = missileTarget_ && !missileTarget_->IsDead()
 		? missileTarget_->GetTranslate()
 		: aimTarget;

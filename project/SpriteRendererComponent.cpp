@@ -44,7 +44,7 @@ void SpriteRendererComponent::DrawSprite() {
 void SpriteRendererComponent::SetTexture(const std::string& texturePath) {
 	texturePath_ = texturePath;
 	if (sprite_) {
-		// 生成済みの場合だけ GPU 側の SRV を即座に更新する。
+		// 無効な入力でも編集値は残し、描画には直前の有効なテクスチャを使い続ける。
 		sprite_->ChangeTexture(texturePath_);
 	}
 }

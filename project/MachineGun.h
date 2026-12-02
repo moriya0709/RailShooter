@@ -119,7 +119,6 @@ private:
 	// プレイヤーの進行先読み
 	Vector3 previousPlayerPosition_{};
 	bool hasPreviousPlayerPosition_ = false;
-	float leadTime_ = 0.5f; // 秒数先をターゲットに
 	PlayerBullet* missileTarget_ = nullptr;
 
 	// 当たったか

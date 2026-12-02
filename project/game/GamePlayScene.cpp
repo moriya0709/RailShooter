@@ -370,14 +370,6 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 	player->UpdateLockOn(enemyTargets);
 	player->UpdateReticle();
 
-	// コックピット
-	auto* cockpit = GameObject::FindByName("cockpit");
-	if (cockpit) {
-		auto* cockpitModel = cockpit ? cockpit->GetComponent<TransformComponent>() : nullptr;
-		cockpitModel->SetTranslate(player->GetTranslate());
-		cockpitModel->SetRotate(player->GetRotate());
-	}
-
 	// 当たり判定
 	LevelEditorCommon::UpdateEnemyCollisions(*player, enemies, levelObjects);
 
@@ -723,7 +715,6 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 				isRadialBlur = true;
 			}
 			fadeTime = 30.0f;
-			cockpit->SetEnablePostEffect(true);
 		}
 
 		const std::string& groupName = level->GetLevelData()->activeRailCameraGroup;
@@ -778,8 +769,6 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 			isGlitch = false;
 			PostEffect::GetInstance()->SetGlitch(isGlitch);
 			fadeTime = 30.0f;
-			cockpit->SetEnablePostEffect(true);
-
 
 			// HUDを表示
 			reticle_1->SetActive(true);

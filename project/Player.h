@@ -14,6 +14,7 @@
 #include "RectTransformComponent.h"
 #include "SpriteRendererComponent.h"
 #include "EasingComponent.h"
+#include "TransformComponent.h"
 
 // プレイヤーの操作入力値 (-1.0 ～ 1.0)
 struct PlayerInput {
@@ -138,6 +139,16 @@ private:
     Enemy* indicatorTarget = nullptr;
     GameObject* arrowObject = nullptr;
     RectTransformComponent* arrowTransform = nullptr;
+
+    // コックピット
+    GameObject* cockpitObject = nullptr;
+    TransformComponent* cockpitModel = nullptr;
+    Vector3 cockpitTranslate_ = { 0.0f, 0.0f, 0.0f };
+    Vector3 cockpitRotate_ = { 0.0f, 0.0f, 0.0f };
+    Vector3 cockpitLocalOffset_ = { 0.0f, 0.0f, 0.0f };
+    Vector3 cockpitLocalRotate_ = { 0.0f, 0.0f, 0.0f };
+    float cockpitPosFollowSpeed_ = 10.0f; // 位置の追従速度（小さいほど遅れる）
+    float cockpitRotFollowSpeed_ = 8.0f;  // 回転の追従速度（小さいほど遅れる）
 
     // 当たったか
     bool isHit = false;

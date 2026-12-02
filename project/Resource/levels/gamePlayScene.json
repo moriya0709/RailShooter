@@ -26,9 +26,9 @@
             "name": "MainCamera",
             "transform": {
                 "rotation": [
-                    0.14351224899291992,
-                    -0.3110210597515106,
-                    -1.2597752809524536
+                    0.11490621417760849,
+                    -0.37048855423927307,
+                    -1.200304388999939
                 ],
                 "scaling": [
                     1.0,
@@ -36,9 +36,9 @@
                     1.0
                 ],
                 "translation": [
-                    269.47601318359375,
-                    -238.9212188720703,
-                    141.13177490234375
+                    339.8320617675781,
+                    -239.0319061279297,
+                    141.11692810058594
                 ]
             },
             "type": "EMPTY"
@@ -460,7 +460,7 @@
                     960.0,
                     540.0
                 ],
-                "rotation": 0.6886528730392456,
+                "rotation": 0.9945612549781799,
                 "scale": [
                     1.0,
                     1.0
@@ -589,7 +589,7 @@
                     960.0,
                     540.0
                 ],
-                "rotation": 0.13773056864738464,
+                "rotation": 0.19891224801540375,
                 "scale": [
                     0.8000000715255737,
                     0.8000000715255737
@@ -718,7 +718,7 @@
                     960.0,
                     540.0
                 ],
-                "rotation": 0.41319170594215393,
+                "rotation": 0.59673672914505,
                 "scale": [
                     1.0,
                     1.0
@@ -772,7 +772,7 @@
             "type": "EMPTY"
         },
         {
-            "active": false,
+            "active": true,
             "components": [
                 "ModelRenderer"
             ],
@@ -787,7 +787,7 @@
                 ],
                 "color_override_enabled": false,
                 "color_override_unlit": false,
-                "enable_post_effect": false,
+                "enable_post_effect": true,
                 "motion_blur_enabled": false,
                 "outline_color": [
                     1.0,
@@ -802,9 +802,9 @@
             "name": "cockpit",
             "transform": {
                 "rotation": [
-                    -0.2621117830276489,
-                    0.13773056864738464,
-                    -1.7085269689559937
+                    -0.30976396799087524,
+                    0.19850312173366547,
+                    -1.7692960500717163
                 ],
                 "scaling": [
                     1.0,
@@ -812,9 +812,9 @@
                     1.0
                 ],
                 "translation": [
-                    269.47601318359375,
-                    -238.96487426757813,
-                    141.1205291748047
+                    339.8320617675781,
+                    -238.98016357421875,
+                    141.11862182617188
                 ]
             },
             "type": "EMPTY"
@@ -2806,7 +2806,7 @@
             "type": "EMPTY"
         },
         {
-            "active": true,
+            "active": false,
             "components": [
                 "EnemySpawner",
                 "ModelRenderer"
@@ -2858,7 +2858,7 @@
                                 ]
                             },
                             "name": "Body",
-                            "templateName": "Tank_Body"
+                            "templateName": "MachineGun_Body"
                         },
                         {
                             "localTransform": {
@@ -2879,7 +2879,7 @@
                                 ]
                             },
                             "name": "Rack",
-                            "templateName": "Tank_Rack"
+                            "templateName": "MachineGun_Rack"
                         },
                         {
                             "localTransform": {
@@ -2900,44 +2900,18 @@
                                 ]
                             },
                             "name": "Barrel",
-                            "templateName": "Tank_Barrel"
+                            "templateName": "MachineGun_Barrel"
                         }
                     ],
                     "movePattern": "",
                     "offset": [
-                        -148.5,
-                        -33.599998474121094,
-                        0.0
-                    ],
-                    "pathSpeed": 0.125,
-                    "spawnTime": 0.0,
-                    "type": "Tank"
-                },
-                {
-                    "controlPoints": [],
-                    "enemyTemplate": "FighterJet",
-                    "movePattern": "",
-                    "offset": [
-                        -119.5,
+                        -218.6999969482422,
                         0.0,
-                        0.0
+                        53.20000076293945
                     ],
                     "pathSpeed": 0.125,
                     "spawnTime": 0.0,
-                    "type": "FighterJet"
-                },
-                {
-                    "controlPoints": [],
-                    "enemyTemplate": "FighterJet",
-                    "movePattern": "",
-                    "offset": [
-                        -66.0,
-                        -6.300000190734863,
-                        -13.399999618530273
-                    ],
-                    "pathSpeed": 0.125,
-                    "spawnTime": 0.0,
-                    "type": "FighterJet"
+                    "type": "MachineGun"
                 }
             ],
             "spawnDistance": 0.0,
@@ -3031,9 +3005,9 @@
                 "bold": true,
                 "character_spacing": 0.0,
                 "color": [
-                    0.0,
-                    1.0,
-                    0.0,
+                    0.6274510025978088,
+                    0.9098039269447327,
+                    0.7529411911964417,
                     0.7843137383460999
                 ],
                 "emissive_color": [
@@ -3164,9 +3138,9 @@
                 "bold": true,
                 "character_spacing": 0.0,
                 "color": [
-                    0.0,
-                    1.0,
-                    0.0,
+                    0.6274510025978088,
+                    0.9098039269447327,
+                    0.7529411911964417,
                     0.7843137383460999
                 ],
                 "emissive_color": [
@@ -4114,9 +4088,9 @@
                 "bold": true,
                 "character_spacing": 0.0,
                 "color": [
-                    0.0,
-                    1.0,
-                    0.0,
+                    0.6274510025978088,
+                    0.9098039269447327,
+                    0.7529411911964417,
                     0.7843137383460999
                 ],
                 "emissive_color": [
@@ -8132,9 +8106,9 @@
             "sprite_file_name": "Resource/reticle/scale.png",
             "sprite_renderer": {
                 "color": [
-                    0.49803921580314636,
-                    0.49803921580314636,
-                    1.0,
+                    0.250980406999588,
+                    0.5490196347236633,
+                    0.43921568989753723,
                     1.0
                 ],
                 "emissive_color": [
@@ -8198,9 +8172,9 @@
             "sprite_file_name": "Resource/reticle/scale.png",
             "sprite_renderer": {
                 "color": [
-                    0.49803921580314636,
-                    0.49803921580314636,
-                    1.0,
+                    0.250980406999588,
+                    0.5490196347236633,
+                    0.43921568989753723,
                     1.0
                 ],
                 "emissive_color": [
@@ -8264,9 +8238,9 @@
             "sprite_file_name": "Resource/reticle/scale.png",
             "sprite_renderer": {
                 "color": [
-                    0.49803921580314636,
-                    0.49803921580314636,
-                    1.0,
+                    0.250980406999588,
+                    0.5490196347236633,
+                    0.43921568989753723,
                     1.0
                 ],
                 "emissive_color": [
@@ -8381,13 +8355,13 @@
             "name": "arrow",
             "rect_transform": {
                 "position": [
-                    837.5602416992188,
-                    159.2001953125
+                    1233.4033203125,
+                    248.02294921875
                 ],
-                "rotation": -1.8818894624710083,
+                "rotation": -0.8182379603385925,
                 "scale": [
-                    0.9967533349990845,
-                    0.9967533349990845
+                    0.9772703647613525,
+                    0.9772703647613525
                 ]
             },
             "sprite_file_name": "Resource/arrow/arrow.png",
@@ -8469,7 +8443,7 @@
             "transform": {
                 "rotation": [
                     0.0,
-                    0.15475472807884216,
+                    0.6456651091575623,
                     3.1415927410125732
                 ],
                 "scaling": [
@@ -8478,9 +8452,9 @@
                     0.30000001192092896
                 ],
                 "translation": [
-                    377.6390075683594,
-                    -252.4099884033203,
-                    134.8209991455078
+                    324.1390075683594,
+                    -239.00999450683594,
+                    141.12100219726563
                 ]
             },
             "type": "EMPTY"
@@ -8727,9 +8701,9 @@
                     3.0
                 ],
                 "translation": [
-                    166.13900756835938,
-                    -239.00999450683594,
-                    102.82099914550781
+                    224.9390106201172,
+                    -185.80999755859375,
+                    141.12100219726563
                 ]
             },
             "type": "EMPTY"
@@ -9792,8 +9766,8 @@
             "name": "RockOn_Reticle",
             "rect_transform": {
                 "position": [
-                    34013.76171875,
-                    7007.8955078125
+                    1367.3260498046875,
+                    294.4786376953125
                 ],
                 "rotation": 0.0,
                 "scale": [
@@ -10035,6 +10009,204 @@
                 ]
             },
             "type": "EMPTY"
+        },
+        {
+            "active": true,
+            "components": [
+                "RectTransform",
+                "SpriteRenderer"
+            ],
+            "group": "PlayerHUD",
+            "name": "scaleLine_1",
+            "rect_transform": {
+                "position": [
+                    960.0,
+                    90.0
+                ],
+                "rotation": 0.0,
+                "scale": [
+                    1.0,
+                    1.0
+                ]
+            },
+            "sprite_file_name": "Resource/reticle/scaleLine.png",
+            "sprite_renderer": {
+                "color": [
+                    0.250980406999588,
+                    0.5490196347236633,
+                    0.43921568989753723,
+                    1.0
+                ],
+                "emissive_color": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "emissive_intensity": 0.0,
+                "size": [
+                    700.0,
+                    700.0
+                ],
+                "uv_offset": [
+                    0.0,
+                    0.0
+                ],
+                "uv_rotation": 0.0,
+                "uv_scale": [
+                    1.0,
+                    1.0
+                ]
+            },
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    1.0,
+                    0.0,
+                    0.0
+                ]
+            },
+            "type": "EMPTY"
+        },
+        {
+            "active": true,
+            "components": [
+                "RectTransform",
+                "SpriteRenderer"
+            ],
+            "group": "PlayerHUD",
+            "name": "scaleLine_2",
+            "rect_transform": {
+                "position": [
+                    1700.0,
+                    540.0
+                ],
+                "rotation": 1.5700000524520874,
+                "scale": [
+                    1.0,
+                    1.0
+                ]
+            },
+            "sprite_file_name": "Resource/reticle/scaleLine.png",
+            "sprite_renderer": {
+                "color": [
+                    0.250980406999588,
+                    0.5490196347236633,
+                    0.43921568989753723,
+                    1.0
+                ],
+                "emissive_color": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "emissive_intensity": 0.0,
+                "size": [
+                    700.0,
+                    700.0
+                ],
+                "uv_offset": [
+                    0.0,
+                    0.0
+                ],
+                "uv_rotation": 0.0,
+                "uv_scale": [
+                    1.0,
+                    1.0
+                ]
+            },
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    2.0,
+                    0.0,
+                    0.0
+                ]
+            },
+            "type": "EMPTY"
+        },
+        {
+            "active": true,
+            "components": [
+                "RectTransform",
+                "SpriteRenderer"
+            ],
+            "group": "PlayerHUD",
+            "name": "scaleLine_3",
+            "rect_transform": {
+                "position": [
+                    220.0,
+                    540.0
+                ],
+                "rotation": -1.5700000524520874,
+                "scale": [
+                    1.0,
+                    1.0
+                ]
+            },
+            "sprite_file_name": "Resource/reticle/scaleLine.png",
+            "sprite_renderer": {
+                "color": [
+                    0.250980406999588,
+                    0.5490196347236633,
+                    0.43921568989753723,
+                    1.0
+                ],
+                "emissive_color": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "emissive_intensity": 0.0,
+                "size": [
+                    700.0,
+                    700.0
+                ],
+                "uv_offset": [
+                    0.0,
+                    0.0
+                ],
+                "uv_rotation": 0.0,
+                "uv_scale": [
+                    1.0,
+                    1.0
+                ]
+            },
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    3.0,
+                    0.0,
+                    0.0
+                ]
+            },
+            "type": "EMPTY"
         }
     ],
     "rail_camera_groups": [
@@ -10084,9 +10256,9 @@
             "rail_speed": 1.0,
             "target_object_name": "",
             "target_position": [
-                0.0,
-                0.0,
-                0.0
+                224.93899536132813,
+                141.12100219726563,
+                -185.80999755859375
             ]
         },
         {

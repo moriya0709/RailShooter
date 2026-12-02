@@ -90,6 +90,19 @@ std::string ResolveModelTexturePath(const std::string& directoryPath, const std:
 	std::error_code error;
 	const fs::path modelDirectory(directoryPath);
 	const fs::path texturePath(sourcePath);
+	// city の写真は事前変換したミップ付き BC1 DDS を優先する。
+	// 元の glTF は Textures/ を参照するが、実際の保存先は Texture/。
+	std::string cityDirectory = modelDirectory.lexically_normal().generic_string();
+	std::transform(cityDirectory.begin(), cityDirectory.end(), cityDirectory.begin(),
+		[](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+	if (cityDirectory == "resource/city" && texturePath.extension() == ".jpg") {
+		fs::path ddsPath = modelDirectory / "TextureDDS" / texturePath.filename();
+		ddsPath.replace_extension(".dds");
+		if (fs::is_regular_file(ddsPath, error) && !error) {
+			return ddsPath.generic_string();
+		}
+		error.clear();
+	}
 
 	const auto isUsableFile = [&error](const fs::path& path) {
 		error.clear();

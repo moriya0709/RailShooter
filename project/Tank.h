@@ -118,7 +118,6 @@ private:
 	// プレイヤーの進行先読み
 	Vector3 previousPlayerPosition_{};
 	bool hasPreviousPlayerPosition_ = false;
-	float leadTime_ = 0.1f; // 秒数先をターゲットに
 
 	// 当たったか
 	bool isHit = false;

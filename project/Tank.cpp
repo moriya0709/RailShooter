@@ -181,11 +181,21 @@ void Tank::Update(Vector3 playerPosition, float currentPlayerProgress) {
 		};
 	}
 
-	const Vector3 aimTarget = {
-		playerPosition.x + playerVelocity.x * leadTime_,
-		playerPosition.y + playerVelocity.y * leadTime_,
-		playerPosition.z + playerVelocity.z * leadTime_
-	};
+	// 実際の発射位置から予測位置までの飛行時間を、2回の反復で求める。
+	Vector3 spawnPosition = transform.translate;
+	spawnPosition.y += 2.5f;
+	Vector3 aimTarget = playerPosition;
+	for (int iteration = 0; iteration < 2; ++iteration) {
+		const Vector3 toTarget = aimTarget - spawnPosition;
+		const float targetDistance = std::sqrt(
+			toTarget.x * toTarget.x + toTarget.y * toTarget.y + toTarget.z * toTarget.z);
+		const float travelTime = targetDistance / TankBullet::kSpeedPerSecond;
+		aimTarget = {
+			playerPosition.x + playerVelocity.x * travelTime,
+			playerPosition.y + playerVelocity.y * travelTime,
+			playerPosition.z + playerVelocity.z * travelTime
+		};
+	}
 
 	// 砲台の向き
 	Vector3 dirToPlayer = {
@@ -271,8 +281,6 @@ void Tank::Update(Vector3 playerPosition, float currentPlayerProgress) {
 		auto bulletObject = std::make_unique<GameObject>("EnemyBullet");
 		auto bullet = bulletObject->AddComponent<TankBullet>();
 		
-		Vector3 spawnPosition = transform.translate;
-		spawnPosition.y += 2.5f; // 上にずらす
 		bullet->Initialize(spawnPosition, spreadTarget);
 
 		bulletObject->Initialize();

@@ -15,6 +15,7 @@ public:
 
     // ライトの位置と注視点から行列を計算
     void Update();
+    void IncludeBounds(const Vector3& min, const Vector3& max, const Matrix4x4& world);
 
     // シャドウマップ描画前処理（DSVとしてセット）
     void PreDrawShadow();
@@ -45,6 +46,9 @@ private:
     uint32_t height_ = 1080;
 
     Matrix4x4 lightViewProj_;
+    Vector3 boundsMin_{};
+    Vector3 boundsMax_{};
+    bool hasBounds_ = false;
 
     // ルートシグネイチャ
     Microsoft::WRL::ComPtr <ID3D12RootSignature> rootSignature = nullptr;
@@ -59,6 +63,9 @@ private:
     Microsoft::WRL::ComPtr <ID3D12PipelineState> graphicsPipelineState = nullptr;	// 通常
     Microsoft::WRL::ComPtr <ID3D12PipelineState> transparentGraphicsPipelineState = nullptr;
     Microsoft::WRL::ComPtr <ID3D12PipelineState> postEffectMaskPipelineState = nullptr;
+
+    // 奥行き
+    float farClip = 1000.0f;
 
     // シングルトンインスタンス
     static std::unique_ptr <ShadowMap> instance;

@@ -4,8 +4,25 @@
 #include "Camera.h"
 #include "LightManager.h"
 #include "SrvManager.h"
+#include <algorithm>
+#include <cmath>
 
 std::unique_ptr <ShadowMap> ShadowMap::instance = nullptr;
+
+void ShadowMap::IncludeBounds(const Vector3& min, const Vector3& max, const Matrix4x4& world) {
+    for (int i = 0; i < 8; ++i) {
+        Vector3 corner = { (i & 1) ? max.x : min.x, (i & 2) ? max.y : min.y, (i & 4) ? max.z : min.z };
+        corner = VectorTransform(corner, world);
+        if (!hasBounds_) {
+            boundsMin_ = boundsMax_ = corner;
+            hasBounds_ = true;
+        } else {
+            boundsMin_.x = (std::min)(boundsMin_.x, corner.x); boundsMax_.x = (std::max)(boundsMax_.x, corner.x);
+            boundsMin_.y = (std::min)(boundsMin_.y, corner.y); boundsMax_.y = (std::max)(boundsMax_.y, corner.y);
+            boundsMin_.z = (std::min)(boundsMin_.z, corner.z); boundsMax_.z = (std::max)(boundsMax_.z, corner.z);
+        }
+    }
+}
 
 void ShadowMap::Initialize(SrvManager* srvManager) {
     assert(srvManager);
@@ -64,13 +81,26 @@ void ShadowMap::Update() {
     // カメラの現在地（または注視点）を影の中心（ターゲット）にする
     // ※ Camera クラスに GetTarget() などがあればそちらの方がより正確です
     Vector3 lightTarget = camera->GetTranslate();
+    if (hasBounds_) {
+        lightTarget = { (boundsMin_.x + boundsMax_.x) * 0.5f,
+                        (boundsMin_.y + boundsMax_.y) * 0.5f,
+                        (boundsMin_.z + boundsMax_.z) * 0.5f };
+    }
 
     // 平行光源の向きを取得
     Vector3 lightDir = LightManager::GetInstance()->GetDirectionalLightData()->direction;
     lightDir = Normalize(lightDir);
 
-    // カメラ付近を常に影の投影範囲の中心に置く。
-    constexpr float kLightDistance = 100.0f;
+    // モデル全体を包む球の外から照らし、光の向きにかかわらず範囲に収める。
+    float radius = 0.0f;
+    if (hasBounds_) {
+        const float x = (boundsMax_.x - boundsMin_.x) * 0.5f;
+        const float y = (boundsMax_.y - boundsMin_.y) * 0.5f;
+        const float z = (boundsMax_.z - boundsMin_.z) * 0.5f;
+        radius = std::sqrt(x * x + y * y + z * z);
+    }
+    const float extent = (std::max)(70.0f, radius + 10.0f);
+    const float kLightDistance = extent + 10.0f;
     Vector3 lightPos = {
         lightTarget.x - lightDir.x * kLightDistance,
         lightTarget.y - lightDir.y * kLightDistance,
@@ -87,14 +117,15 @@ void ShadowMap::Update() {
     Matrix4x4 viewMat = MakeLookAtMatrix(lightPos, lightTarget, up);
 
     // --------------------------------------------------------
-    // 2. ライトの正射影行列 (OrthographicMatrix) の作成 (元コードのまま)
+    // 2. モデル範囲を覆うライトの正射影行列
     // --------------------------------------------------------
-    Matrix4x4 projMat = MakeOrthographicMatrix(-70.0f, 70.0f, 70.0f, -70.0f, 0.1f, 250.0f);
+    Matrix4x4 projMat = MakeOrthographicMatrix(-extent, extent, extent, -extent, 0.1f, (std::max)(farClip, kLightDistance + extent + 10.0f));
 
     // --------------------------------------------------------
     // 3. View * Projection の合成 (元コードのまま)
     // --------------------------------------------------------
     lightViewProj_ = viewMat * projMat;
+    hasBounds_ = false;
 }
 
 void ShadowMap::PreDrawShadow() {

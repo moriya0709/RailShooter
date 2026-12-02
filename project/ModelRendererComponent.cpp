@@ -87,6 +87,9 @@ void ModelRendererComponent::Update() {
 		currentWVP_ = Multiply(worldMatrix, camera_->GetViewProjectionMatrix());
 		transformationMatrixData->WVP = currentWVP_;
 		UpdateLodModel();
+		if (model_) {
+			ShadowMap::GetInstance()->IncludeBounds(model_->GetBoundsMin(), model_->GetBoundsMax(), worldMatrix);
+		}
 	}
 }
 
@@ -138,7 +141,7 @@ void ModelRendererComponent::Draw() {
 }
 
 void ModelRendererComponent::DrawShadow() {
-	if (!model_ || IsCulledByDistance()) {
+	if (!model_) {
 		return;
 	}
 

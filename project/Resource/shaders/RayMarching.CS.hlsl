@@ -363,7 +363,7 @@ float GetObjectShadowVisibility(float3 worldPos)
     // クリップ空間 XY (-1 ~ 1) を UV (0 ~ 1) に変換（Y軸反転）
     float2 shadowUV = lightNdc.xy * float2(0.5, -0.5) + 0.5;
 
-    // シャドウマップの投影範囲（±70m、奥行き0.1~250m）の外側は遮蔽なしとする
+    // シャドウマップの投影範囲外は遮蔽なしとする
     if (shadowUV.x < 0.0 || shadowUV.x > 1.0 ||
         shadowUV.y < 0.0 || shadowUV.y > 1.0 ||
         lightNdc.z < 0.0 || lightNdc.z > 1.0)

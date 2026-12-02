@@ -71,6 +71,8 @@ public:
 
 	// getter
 	ModelData GetModelData() const { return modelData; }
+	const Vector3& GetBoundsMin() const { return boundsMin_; }
+	const Vector3& GetBoundsMax() const { return boundsMax_; }
 	bool IsSkinning() const {
 		return !modelData.skinClusterData.empty();
 	}
@@ -83,6 +85,8 @@ public:
 private:
 	// Objファイルのデータ
 	ModelData modelData;
+	Vector3 boundsMin_{};
+	Vector3 boundsMax_{};
 
 	// バッファリソース
 	Microsoft::WRL::ComPtr<ID3D12Resource> vertexResource;

@@ -183,6 +183,18 @@ void Model::Initialize(ModelCommon* modelCommon, DirectXCommon* dxCommon, SrvMan
 
 	// モデル読み込み
 	modelData = LoadModelFile(directoryPath, filename);
+	if (!modelData.vertices.empty()) {
+		const auto& p = modelData.vertices.front().position;
+		boundsMin_ = boundsMax_ = { p.x, p.y, p.z };
+		for (const auto& vertex : modelData.vertices) {
+			boundsMin_.x = (std::min)(boundsMin_.x, vertex.position.x);
+			boundsMin_.y = (std::min)(boundsMin_.y, vertex.position.y);
+			boundsMin_.z = (std::min)(boundsMin_.z, vertex.position.z);
+			boundsMax_.x = (std::max)(boundsMax_.x, vertex.position.x);
+			boundsMax_.y = (std::max)(boundsMax_.y, vertex.position.y);
+			boundsMax_.z = (std::max)(boundsMax_.z, vertex.position.z);
+		}
+	}
 	EnsurePbrFallbackTextures();
 	// スケルトン生成
 	skeleton = CreateSkeleton(modelData.rootNode);

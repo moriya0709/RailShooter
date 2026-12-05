@@ -23,11 +23,19 @@ public:
 		}
 		// エディタ上でスポナーを動かした場合も、出現直前に位置を同期する。
 		spawner_.SetTransform(GetGameObject()->GetTransformComponent()->GetTransform());
+#if defined(_DEBUG) || defined(USE_IMGUI)
+		spawner_.SetDiagnosticName(GetGameObject()->GetName());
+#endif
 		return spawner_.Update(deltaTime, playerPosition);
 	}
 
 	const std::vector<SpawnData>& GetSpawnList() const { return spawnList_; }
 	float GetSpawnDistance() const { return spawnDistance_; }
+#if defined(_DEBUG) || defined(USE_IMGUI)
+	bool IsDiagnosticTriggered() const { return spawner_.IsDiagnosticTriggered(); }
+	size_t GetDiagnosticIndex() const { return spawner_.GetDiagnosticIndex(); }
+	size_t GetDiagnosticCount() const { return spawner_.GetDiagnosticCount(); }
+#endif
 	void SetSpawnList(const std::vector<SpawnData>& spawnList) {
 		spawnList_ = spawnList;
 		Reinitialize();

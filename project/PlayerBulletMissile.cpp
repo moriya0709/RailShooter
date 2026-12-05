@@ -71,7 +71,7 @@ void PlayerBulletMissile::Update() {
 		float length = std::sqrt(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
 
 		if (length > 0.001f) {
-			// ★ 修正1: 敵に近づいたら螺旋の半径を絞って確実に命中させる
+			// 敵に近づいたら螺旋の半径を絞って確実に命中させる
 			if (length < 15.0f) {
 				currentRadius = spiralRadius * (length / 15.0f); // 距離に応じて半径を0に近づける
 			}
@@ -188,12 +188,6 @@ OBB PlayerBulletMissile::GetOBB() {
 	obb.axes[2] = { rotMat.m[2][0], rotMat.m[2][1], rotMat.m[2][2] }; // Z軸
 
 	return obb;
-}
-
-void PlayerBulletMissile::RemoveTarget(const Enemy* enemy) {
-	if (target_ == enemy) {
-		target_ = nullptr;
-	}
 }
 
 void PlayerBulletMissile::SetInitAngle(bool isRight) {

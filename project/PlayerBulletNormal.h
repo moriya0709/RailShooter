@@ -11,7 +11,10 @@ class Enemy;
 
 class PlayerBulletNormal : public PlayerBullet {
 public:
-	void Initialize(const Vector3 position, Enemy* target, const Vector3& inheritedVelocity) override;
+	// 未ロックオン時（カメラ正面へ発射）
+	void Initialize(const Vector3& position, const Vector3& inheritedVelocity);
+	// ロックオン時（先読み座標へ発射）
+	void Initialize(const Vector3& position, const Vector3& targetPosition, const Vector3& inheritedVelocity);
 	void Update() override;
 
 	Vector3 GetTranslate() const override { return transform.translate; }
@@ -20,18 +23,18 @@ public:
 	// 拡散角度の設定
 	void SetSpreadAngle(float angleDeg) { spreadAngleDeg_ = angleDeg; }
 
-	// PATH移動の速度倍率
-	void SetPathSpeed(float speed) { pathSpeed = speed; }
-
 	// OBBを取得
 	OBB GetOBB() override;
 
 	// ダメージ量を取得
 	int GetDamage() const override { return damage; }
-	// 削除される敵のポインタを受け取り、もし自分のターゲットなら破棄する
-	void RemoveTarget(const Enemy* enemy) override;
+	// 弾の速度（1秒あたりの移動距離）を取得
+	float GetSpeedperSecond() const { return speed * 60.0f; }
 
 private:
+	// 共通の初期化処理（進行方向を受け取って拡散・速度・トレイルを設定）
+	void InitializeWithDirection(const Vector3& position, const Vector3& forward, const Vector3& inheritedVelocity);
+
 	Transform transform = {
 	{0.0f, 0.0f, 0.0f }, // translate
 	{ 0.0f, 0.0f, 0.0f }, // rotate
@@ -46,10 +49,7 @@ private:
 	float speed = 3.0f; // 弾の移動速度
 	float deathTimer = 0.0f; // 消滅までの時間
 	static constexpr float kLifeTime = 5.0f; // 弾の寿命（秒）
-	Enemy* target_ = nullptr;	// ロックオン対象の敵
 	int damage = 1; // 弾のダメージ量
-	float homingPower = 0.01f; // 誘導の強さ（0.01f ～ 0.1f 程度がおすすめ。高すぎると往復します）
-	float pathSpeed = 0.2f; // PATH進行速度の倍率
 	float spreadAngleDeg_ = 1.0f; // 拡散角度
 
 	std::shared_ptr<TrailEffect> trailEffect;

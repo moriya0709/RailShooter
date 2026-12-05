@@ -32,6 +32,14 @@
 #include <filesystem>
 #include <iterator>
 #include <cmath>
+#if defined(_DEBUG) || defined(USE_IMGUI)
+#include <cstdio>
+#include <unordered_map>
+namespace {
+	std::unordered_map<const GameObject*, std::string> spawnDiagnosticOwners;
+	float spawnDiagnosticStatusTimer = 0.0f;
+}
+#endif
 
 #ifdef USE_IMGUI
 namespace {
@@ -345,6 +353,24 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 #ifdef USE_IMGUI
 	canUpdateSpawners = canUpdateSpawners && !isDebugCamera;
 #endif
+#if defined(_DEBUG) || defined(USE_IMGUI)
+	spawnDiagnosticStatusTimer -= unscaledDeltaTime;
+	if (spawnDiagnosticStatusTimer <= 0.0f) {
+		for (const auto& object : levelObjects) {
+			if (object->GetName() != "Spawner_3" && object->GetName() != "Spawner_4") continue;
+			const auto* spawner = object->GetComponent<EnemySpawnerComponent>();
+			char message[384];
+			std::snprintf(message, sizeof(message),
+				"[SpawnDiag] %s status canUpdate=%d objectActive=%d component=%d enabled=%d triggered=%d index=%zu count=%zu railT=%.3f liveEnemies=%zu\n",
+				object->GetName().c_str(), canUpdateSpawners, object->IsActive(), spawner != nullptr,
+				spawner && spawner->IsEnabled(), spawner && spawner->IsDiagnosticTriggered(),
+				spawner ? spawner->GetDiagnosticIndex() : size_t{0}, spawner ? spawner->GetDiagnosticCount() : size_t{0},
+				railCamera->GetRailT(), enemies.size());
+			OutputDebugStringA(message);
+		}
+		spawnDiagnosticStatusTimer = 1.0f;
+	}
+#endif
 	if (canUpdateSpawners) {
 		// レールカメラ上のプレイヤー座標（またはカメラ座標）を基準にする
 		Vector3 targetPos = player->GetTranslate();
@@ -357,6 +383,11 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 
 			// 返ってきた敵をシーンの敵リストに移動
 			for (auto& newEnemy : spawnedEnemies) {
+#if defined(_DEBUG) || defined(USE_IMGUI)
+				if (levelObject->GetName() == "Spawner_3" || levelObject->GetName() == "Spawner_4") {
+					spawnDiagnosticOwners[newEnemy.get()] = levelObject->GetName();
+				}
+#endif
 				enemies.push_back(std::move(newEnemy));
 			}
 		}
@@ -853,7 +884,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 	// 終点でセレクト
 	if (activeRailGroupName_ == "StageRailCamera") {
 		if (railCamera->IsRailFinished()) {
-			SceneManager::GetInstance()->ChangeScene("SELECT");
+			// SceneManager::GetInstance()->ChangeScene("SELECT");
 		}
 	}
 
@@ -880,7 +911,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 					auto* scaleObject1 = GameObject::FindByName("scale_1");
 					auto* scaleObject2 = GameObject::FindByName("scale_2");
 					auto* scaleObject3 = GameObject::FindByName("scale_3");
-
+					
 					deactivate(reticle_1);
 					deactivate(reticle_2);
 					deactivate(reticle_3);
@@ -977,6 +1008,16 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 	for (auto it = enemies.begin(); it != enemies.end();) {
 		auto* enemy = (*it)->GetComponent<Enemy>();
 		if (enemy && enemy->IsDead()) {
+#if defined(_DEBUG) || defined(USE_IMGUI)
+			if (const auto found = spawnDiagnosticOwners.find(it->get()); found != spawnDiagnosticOwners.end()) {
+				const Vector3 position = enemy->GetTransform().translate;
+				char message[256];
+				std::snprintf(message, sizeof(message), "[SpawnDiag] %s removed object=%p defeated=%d railT=%.3f position=(%.1f,%.1f,%.1f)\n",
+					found->second.c_str(), static_cast<void*>(it->get()), enemy->IsDefeated(), railCamera->GetRailT(), position.x, position.y, position.z);
+				OutputDebugStringA(message);
+				spawnDiagnosticOwners.erase(found);
+			}
+#endif
 			// 削除(erase)する直前に、プレイヤーと弾へ通知してポインタを外させる
 			player->RemoveBulletTarget(enemy);
 
@@ -3274,6 +3315,11 @@ void GamePlayScene::Finalize() {
 }
 
 void GamePlayScene::ResetEnemySpawning() {
+#if defined(_DEBUG) || defined(USE_IMGUI)
+	OutputDebugStringA("[SpawnDiag] reset all spawners and remove existing enemies\n");
+	spawnDiagnosticOwners.clear();
+	spawnDiagnosticStatusTimer = 0.0f;
+#endif
 	for (const auto& levelObject : levelObjects) {
 		if (auto* spawner = levelObject->GetComponent<EnemySpawnerComponent>()) {
 			spawner->ResetSpawnState();

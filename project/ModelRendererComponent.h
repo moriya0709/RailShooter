@@ -13,6 +13,8 @@ class ModelRendererComponent : public Component {
 public:
 	void Initialize() override;
 	void Update() override;
+	// 移動後の Transform から描画用行列を作成する。
+	int GetUpdateOrder() const override { return 50; }
 	void Draw() override;
 	void DrawShadow() override;
 	void DrawPostEffectMask() override;

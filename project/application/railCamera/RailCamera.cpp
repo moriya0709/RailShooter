@@ -62,6 +62,7 @@ void RailCamera::StartRail(float startDistance) {
 	}
 
 	railT = startDistance;
+	startProgress_ = startDistance;
 	isRail = true;
 	++startRevision_;
 }

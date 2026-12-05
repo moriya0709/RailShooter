@@ -17,7 +17,7 @@ enum LaunchDirection {
 
 class PlayerBulletMissile : public PlayerBullet {
 public:
-	void Initialize(const Vector3 position, Enemy* target, const Vector3& inheritedVelocity) override;
+	void Initialize(const Vector3 position, Enemy* target, const Vector3& inheritedVelocity);
 	void Update() override;
 
 	Vector3 GetTranslate() const override { return transform.translate; }
@@ -29,9 +29,12 @@ public:
 
 	// ダメージ量を取得
 	int GetDamage() const override { return damage; }
-	// 削除される敵のポインタを受け取り、もし自分のターゲットなら破棄する
-	void RemoveTarget(const Enemy* enemy) override;
-
+	void RemoveTarget(const Enemy* enemy) override {
+		if (target_ == enemy) {
+			target_ = nullptr;
+		}
+	}
+	
 	// 左右の発射位置（初期角度）を設定する関数
 	void SetInitAngle(bool isRight);
 	// 螺旋の回転方向を設定する（true: 時計回り / false: 反時計回り）

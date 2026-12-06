@@ -36,8 +36,9 @@ namespace {
 void MachineGun::Initialize() {
 	// 部位パーツ
 	if (GetGameObject()) {
+		// 本体はルート GameObject。内部のワールド座標を描画にも反映する。
+		GetGameObject()->GetTransformComponent()->SetTransform(transform);
 		if (auto* visualParts = GetGameObject()->GetComponent<SpawnedVisualPartsComponent>()) {
-			isBodyPart_ = visualParts->GetPartLocalTransform("Body", transform);
 			isRackPart_ = visualParts->GetPartLocalTransform("Rack", rackTransform);
 			isBarrelPart_ = visualParts->GetPartLocalTransform("Barrel", barrelTransform);
 		}
@@ -254,10 +255,8 @@ void MachineGun::Update(Vector3 playerPosition, float currentPlayerProgress) {
 
 	// 座標更新
 	if (GetGameObject()) {
+		GetGameObject()->GetTransformComponent()->SetTransform(transform);
 		if (auto* visualParts = GetGameObject()->GetComponent<SpawnedVisualPartsComponent>()) {
-			if (isBodyPart_) {
-				visualParts->SetPartLocalTransform("Body", transform);
-			}
 			if (isRackPart_) {
 				visualParts->SetPartLocalTransform("Rack", rackTransform);
 			}

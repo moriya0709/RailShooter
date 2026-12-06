@@ -12,8 +12,7 @@
         "Enemy",
         "Score",
         "カーブ",
-        "Clear",
-        "直進"
+        "Clear"
     ],
     "name": "scene",
     "objects": [
@@ -26,9 +25,9 @@
             "name": "MainCamera",
             "transform": {
                 "rotation": [
-                    0.11490621417760849,
-                    -0.37048855423927307,
-                    -1.200304388999939
+                    0.3262287676334381,
+                    -0.07330919057130814,
+                    -1.2356040477752686
                 ],
                 "scaling": [
                     1.0,
@@ -36,9 +35,9 @@
                     1.0
                 ],
                 "translation": [
-                    339.8320617675781,
-                    -239.0319061279297,
-                    141.11692810058594
+                    1097.958740234375,
+                    -470.8964538574219,
+                    370.6560363769531
                 ]
             },
             "type": "EMPTY"
@@ -124,7 +123,7 @@
                 "rotation": [
                     0.0,
                     0.0,
-                    -1.5707963705062866
+                    -3.1415927410125732
                 ],
                 "scaling": [
                     1.0,
@@ -132,9 +131,9 @@
                     1.0
                 ],
                 "translation": [
-                    443.6391906738281,
-                    -239.0100860595703,
-                    141.12100219726563
+                    259.0685119628906,
+                    794.463623046875,
+                    344.2161865234375
                 ]
             },
             "type": "EMPTY"
@@ -460,7 +459,7 @@
                     960.0,
                     540.0
                 ],
-                "rotation": 0.9945612549781799,
+                "rotation": 1.0445808172225952,
                 "scale": [
                     1.0,
                     1.0
@@ -589,7 +588,7 @@
                     960.0,
                     540.0
                 ],
-                "rotation": 0.19891224801540375,
+                "rotation": 0.20891617238521576,
                 "scale": [
                     0.8000000715255737,
                     0.8000000715255737
@@ -718,7 +717,7 @@
                     960.0,
                     540.0
                 ],
-                "rotation": 0.59673672914505,
+                "rotation": 0.6267485022544861,
                 "scale": [
                     1.0,
                     1.0
@@ -802,9 +801,9 @@
             "name": "cockpit",
             "transform": {
                 "rotation": [
-                    -0.30976396799087524,
-                    0.19850312173366547,
-                    -1.7692960500717163
+                    -0.20873898267745972,
+                    0.20127353072166443,
+                    -1.510186791419983
                 ],
                 "scaling": [
                     1.0,
@@ -812,9 +811,9 @@
                     1.0
                 ],
                 "translation": [
-                    339.8320617675781,
-                    -238.98016357421875,
-                    141.11862182617188
+                    1098.022705078125,
+                    -470.6711120605469,
+                    370.6300964355469
                 ]
             },
             "type": "EMPTY"
@@ -2678,8 +2677,8 @@
             "model_renderer": {
                 "color_override": [
                     1.0,
-                    0.0,
-                    0.0,
+                    1.0,
+                    1.0,
                     1.0
                 ],
                 "color_override_enabled": false,
@@ -2693,8 +2692,8 @@
                     1.0
                 ],
                 "outline_enabled": false,
-                "outline_thickness": 0.009999999776482582,
-                "toon_shading": true
+                "outline_thickness": 0.0,
+                "toon_shading": false
             },
             "name": "FighterJet",
             "particles": [
@@ -2799,14 +2798,14 @@
                 ],
                 "translation": [
                     0.0,
-                    -140240.46875,
+                    -140264.703125,
                     0.0
                 ]
             },
             "type": "EMPTY"
         },
         {
-            "active": false,
+            "active": true,
             "components": [
                 "EnemySpawner",
                 "ModelRenderer"
@@ -2837,81 +2836,172 @@
             "name": "Spawner_1",
             "spawnDataList": [
                 {
-                    "controlPoints": [],
-                    "enemyTemplateParts": [
-                        {
-                            "localTransform": {
-                                "rotate": [
-                                    0.0,
-                                    0.0,
-                                    0.0
-                                ],
-                                "scale": [
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "translate": [
-                                    0.0,
-                                    0.0,
-                                    0.0
-                                ]
-                            },
-                            "name": "Body",
-                            "templateName": "MachineGun_Body"
-                        },
-                        {
-                            "localTransform": {
-                                "rotate": [
-                                    0.0,
-                                    0.0,
-                                    0.0
-                                ],
-                                "scale": [
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "translate": [
-                                    0.0,
-                                    0.0,
-                                    0.0
-                                ]
-                            },
-                            "name": "Rack",
-                            "templateName": "MachineGun_Rack"
-                        },
-                        {
-                            "localTransform": {
-                                "rotate": [
-                                    0.0,
-                                    0.0,
-                                    0.0
-                                ],
-                                "scale": [
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "translate": [
-                                    0.0,
-                                    0.0,
-                                    0.0
-                                ]
-                            },
-                            "name": "Barrel",
-                            "templateName": "MachineGun_Barrel"
-                        }
+                    "controlPoints": [
+                        [
+                            259.2690124511719,
+                            345.4159851074219,
+                            256.9639892578125
+                        ],
+                        [
+                            259.0690002441406,
+                            339.5159912109375,
+                            164.16400146484375
+                        ],
+                        [
+                            259.0690002441406,
+                            317.0159912109375,
+                            54.36399841308594
+                        ],
+                        [
+                            259.0690002441406,
+                            300.6159973144531,
+                            -30.336000442504883
+                        ],
+                        [
+                            257.2690124511719,
+                            284.4159851074219,
+                            -131.33599853515625
+                        ],
+                        [
+                            257.2690124511719,
+                            260.71600341796875,
+                            -236.53599548339844
+                        ],
+                        [
+                            255.66900634765625,
+                            241.51600646972656,
+                            -333.9360046386719
+                        ],
+                        [
+                            265.8689880371094,
+                            219.8159942626953,
+                            -445.635986328125
+                        ],
+                        [
+                            318.468994140625,
+                            194.8159942626953,
+                            -574.3359985351563
+                        ],
+                        [
+                            406.16900634765625,
+                            190.8159942626953,
+                            -594.0360107421875
+                        ],
+                        [
+                            511.2690124511719,
+                            190.41600036621094,
+                            -591.635986328125
+                        ],
+                        [
+                            598.6690063476563,
+                            191.21600341796875,
+                            -590.9359741210938
+                        ],
+                        [
+                            712.2689819335938,
+                            192.01600646972656,
+                            -588.4359741210938
+                        ],
+                        [
+                            786.6690063476563,
+                            203.01600646972656,
+                            -617.2360229492188
+                        ]
                     ],
-                    "movePattern": "",
+                    "enemyTemplate": "FighterJet",
+                    "movePattern": "PATH",
                     "offset": [
-                        -218.6999969482422,
-                        0.0,
-                        53.20000076293945
+                        13.399999618530273,
+                        4.400000095367432,
+                        0.0
                     ],
                     "pathSpeed": 0.125,
                     "spawnTime": 0.0,
-                    "type": "MachineGun"
+                    "type": "FighterJet"
+                },
+                {
+                    "controlPoints": [
+                        [
+                            250.86900329589844,
+                            348.9159851074219,
+                            252.76400756835938
+                        ],
+                        [
+                            255.7689971923828,
+                            340.6159973144531,
+                            160.66400146484375
+                        ],
+                        [
+                            258.8689880371094,
+                            319.3160095214844,
+                            50.16400146484375
+                        ],
+                        [
+                            262.2690124511719,
+                            302.1159973144531,
+                            -34.5359992980957
+                        ],
+                        [
+                            261.968994140625,
+                            279.21600341796875,
+                            -134.63600158691406
+                        ],
+                        [
+                            262.66900634765625,
+                            259.0159912109375,
+                            -242.23599243164063
+                        ],
+                        [
+                            258.7690124511719,
+                            241.51600646972656,
+                            -338.5360107421875
+                        ],
+                        [
+                            263.5690002441406,
+                            221.11599731445313,
+                            -449.7359924316406
+                        ],
+                        [
+                            322.66900634765625,
+                            192.21600341796875,
+                            -581.8359985351563
+                        ],
+                        [
+                            412.8689880371094,
+                            189.51600646972656,
+                            -596.0360107421875
+                        ],
+                        [
+                            518.3690185546875,
+                            188.91600036621094,
+                            -589.635986328125
+                        ],
+                        [
+                            604.3690185546875,
+                            189.71600341796875,
+                            -586.2360229492188
+                        ],
+                        [
+                            722.6690063476563,
+                            192.01600646972656,
+                            -585.2360229492188
+                        ],
+                        [
+                            794.8690185546875,
+                            206.21600341796875,
+                            -559.635986328125
+                        ]
+                    ],
+                    "enemyTemplate": "FighterJet",
+                    "movePattern": "PATH",
+                    "offset": [
+                        -12.800000190734863,
+                        4.599999904632568,
+                        0.0
+                    ],
+                    "pathSpeed": 0.125,
+                    "spawnTime": 0.0,
+                    "type": "FighterJet"
                 }
             ],
             "spawnDistance": 0.0,
@@ -2927,9 +3017,9 @@
                     1.0
                 ],
                 "translation": [
-                    443.6390075683594,
-                    -239.00999450683594,
-                    141.12100219726563
+                    259.0690002441406,
+                    394.4639892578125,
+                    344.21600341796875
                 ]
             },
             "type": "EMPTY"
@@ -2940,14 +3030,15 @@
                 "ModelRenderer"
             ],
             "file_name": "plane.obj",
+            "group": "city",
             "model_renderer": {
                 "color_override": [
-                    0.09652507305145264,
-                    0.09391628950834274,
-                    0.09391628950834274,
+                    0.11764705926179886,
+                    0.11764705926179886,
+                    0.11764705926179886,
                     1.0
                 ],
-                "color_override_enabled": false,
+                "color_override_enabled": true,
                 "color_override_unlit": false,
                 "enable_post_effect": true,
                 "motion_blur_enabled": false,
@@ -8355,13 +8446,13 @@
             "name": "arrow",
             "rect_transform": {
                 "position": [
-                    1233.4033203125,
-                    248.02294921875
+                    1136.94384765625,
+                    181.26486206054688
                 ],
-                "rotation": -0.8182379603385925,
+                "rotation": -1.1125684976577759,
                 "scale": [
-                    0.9772703647613525,
-                    0.9772703647613525
+                    0.9921078681945801,
+                    0.9921078681945801
                 ]
             },
             "sprite_file_name": "Resource/arrow/arrow.png",
@@ -8443,7 +8534,7 @@
             "transform": {
                 "rotation": [
                     0.0,
-                    0.6456651091575623,
+                    0.24412833154201508,
                     3.1415927410125732
                 ],
                 "scaling": [
@@ -8452,9 +8543,9 @@
                     0.30000001192092896
                 ],
                 "translation": [
-                    324.1390075683594,
-                    -239.00999450683594,
-                    141.12100219726563
+                    677.3740234375,
+                    -353.72100830078125,
+                    164.83700561523438
                 ]
             },
             "type": "EMPTY"
@@ -8701,9 +8792,9 @@
                     3.0
                 ],
                 "translation": [
-                    224.9390106201172,
-                    -185.80999755859375,
-                    141.12100219726563
+                    -26.99599838256836,
+                    -502.990966796875,
+                    152.28199768066406
                 ]
             },
             "type": "EMPTY"
@@ -8910,790 +9001,6 @@
             "type": "EMPTY"
         },
         {
-            "active": true,
-            "components": [
-                "ModelRenderer",
-                "RailPoint"
-            ],
-            "file_name": "cube.gltf",
-            "group": "直進",
-            "model_renderer": {
-                "color_override": [
-                    1.0,
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "color_override_enabled": false,
-                "color_override_unlit": false,
-                "enable_post_effect": true,
-                "motion_blur_enabled": false,
-                "outline_color": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    1.0
-                ],
-                "outline_enabled": false,
-                "outline_thickness": 0.009999999776482582,
-                "toon_shading": true
-            },
-            "name": "StartRailCamera",
-            "transform": {
-                "rotation": [
-                    0.0,
-                    0.0,
-                    0.0
-                ],
-                "scaling": [
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "translation": [
-                    0.0,
-                    0.0,
-                    0.0
-                ]
-            },
-            "type": "EMPTY"
-        },
-        {
-            "active": true,
-            "components": [
-                "ModelRenderer",
-                "RailPoint"
-            ],
-            "file_name": "rail.obj",
-            "group": "直進",
-            "model_renderer": {
-                "color_override": [
-                    1.0,
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "color_override_enabled": false,
-                "color_override_unlit": false,
-                "enable_post_effect": true,
-                "motion_blur_enabled": false,
-                "outline_color": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    1.0
-                ],
-                "outline_enabled": false,
-                "outline_thickness": 0.009999999776482582,
-                "toon_shading": true
-            },
-            "name": "RailPoint_直進_40",
-            "transform": {
-                "rotation": [
-                    0.0,
-                    0.0,
-                    -0.0
-                ],
-                "scaling": [
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "translation": [
-                    7.2210693359375,
-                    200.0,
-                    0.0
-                ]
-            },
-            "type": "RAIL"
-        },
-        {
-            "active": true,
-            "components": [
-                "ModelRenderer",
-                "RailPoint"
-            ],
-            "file_name": "rail.obj",
-            "group": "直進",
-            "model_renderer": {
-                "color_override": [
-                    1.0,
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "color_override_enabled": false,
-                "color_override_unlit": false,
-                "enable_post_effect": true,
-                "motion_blur_enabled": false,
-                "outline_color": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    1.0
-                ],
-                "outline_enabled": false,
-                "outline_thickness": 0.009999999776482582,
-                "toon_shading": true
-            },
-            "name": "RailPoint_直進_41",
-            "transform": {
-                "rotation": [
-                    0.0,
-                    0.0,
-                    -0.0
-                ],
-                "scaling": [
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "translation": [
-                    1.0,
-                    400.0,
-                    0.0
-                ]
-            },
-            "type": "RAIL"
-        },
-        {
-            "active": true,
-            "components": [
-                "ModelRenderer",
-                "RailPoint"
-            ],
-            "file_name": "rail.obj",
-            "group": "直進",
-            "model_renderer": {
-                "color_override": [
-                    1.0,
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "color_override_enabled": false,
-                "color_override_unlit": false,
-                "enable_post_effect": true,
-                "motion_blur_enabled": false,
-                "outline_color": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    1.0
-                ],
-                "outline_enabled": false,
-                "outline_thickness": 0.009999999776482582,
-                "toon_shading": true
-            },
-            "name": "RailPoint_直進_42",
-            "transform": {
-                "rotation": [
-                    0.0,
-                    0.0,
-                    -0.0
-                ],
-                "scaling": [
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "translation": [
-                    2.0,
-                    600.0,
-                    0.0
-                ]
-            },
-            "type": "RAIL"
-        },
-        {
-            "active": true,
-            "components": [
-                "ModelRenderer",
-                "RailPoint"
-            ],
-            "file_name": "rail.obj",
-            "group": "カーブ",
-            "model_renderer": {
-                "color_override": [
-                    1.0,
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "color_override_enabled": false,
-                "color_override_unlit": false,
-                "enable_post_effect": true,
-                "motion_blur_enabled": false,
-                "outline_color": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    1.0
-                ],
-                "outline_enabled": false,
-                "outline_thickness": 0.009999999776482582,
-                "toon_shading": true
-            },
-            "name": "RailPoint_直進_3078",
-            "transform": {
-                "rotation": [
-                    0.0,
-                    0.0,
-                    -0.0
-                ],
-                "scaling": [
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "translation": [
-                    0.0,
-                    200.0,
-                    0.0
-                ]
-            },
-            "type": "RAIL"
-        },
-        {
-            "active": true,
-            "components": [
-                "ModelRenderer",
-                "RailPoint"
-            ],
-            "file_name": "rail.obj",
-            "group": "カーブ",
-            "model_renderer": {
-                "color_override": [
-                    1.0,
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "color_override_enabled": false,
-                "color_override_unlit": false,
-                "enable_post_effect": true,
-                "motion_blur_enabled": false,
-                "outline_color": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    1.0
-                ],
-                "outline_enabled": false,
-                "outline_thickness": 0.009999999776482582,
-                "toon_shading": true
-            },
-            "name": "RailPoint_直進_3079",
-            "transform": {
-                "rotation": [
-                    0.0,
-                    0.0,
-                    -0.0
-                ],
-                "scaling": [
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "translation": [
-                    0.0,
-                    400.0,
-                    0.0
-                ]
-            },
-            "type": "RAIL"
-        },
-        {
-            "active": true,
-            "components": [
-                "ModelRenderer",
-                "RailPoint"
-            ],
-            "file_name": "rail.obj",
-            "group": "カーブ",
-            "model_renderer": {
-                "color_override": [
-                    1.0,
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "color_override_enabled": false,
-                "color_override_unlit": false,
-                "enable_post_effect": true,
-                "motion_blur_enabled": false,
-                "outline_color": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    1.0
-                ],
-                "outline_enabled": false,
-                "outline_thickness": 0.009999999776482582,
-                "toon_shading": true
-            },
-            "name": "RailPoint_直進_3080",
-            "transform": {
-                "rotation": [
-                    0.0,
-                    0.0,
-                    -0.0
-                ],
-                "scaling": [
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "translation": [
-                    0.0,
-                    600.0,
-                    0.0
-                ]
-            },
-            "type": "RAIL"
-        },
-        {
-            "active": true,
-            "components": [
-                "ModelRenderer",
-                "RailPoint"
-            ],
-            "file_name": "rail.obj",
-            "group": "StageRailCamera",
-            "model_renderer": {
-                "color_override": [
-                    1.0,
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "color_override_enabled": false,
-                "color_override_unlit": false,
-                "enable_post_effect": true,
-                "motion_blur_enabled": false,
-                "outline_color": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    1.0
-                ],
-                "outline_enabled": false,
-                "outline_thickness": 0.009999999776482582,
-                "toon_shading": true
-            },
-            "name": "RailPoint_直進_3078",
-            "transform": {
-                "rotation": [
-                    0.0,
-                    0.0,
-                    -1.5707963705062866
-                ],
-                "scaling": [
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "translation": [
-                    393.6391906738281,
-                    -239.0100860595703,
-                    141.12100219726563
-                ]
-            },
-            "type": "RAIL"
-        },
-        {
-            "active": true,
-            "components": [
-                "ModelRenderer",
-                "RailPoint"
-            ],
-            "file_name": "rail.obj",
-            "group": "StageRailCamera",
-            "model_renderer": {
-                "color_override": [
-                    1.0,
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "color_override_enabled": false,
-                "color_override_unlit": false,
-                "enable_post_effect": true,
-                "motion_blur_enabled": false,
-                "outline_color": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    1.0
-                ],
-                "outline_enabled": false,
-                "outline_thickness": 0.009999999776482582,
-                "toon_shading": true
-            },
-            "name": "RailPoint_直進_3079",
-            "transform": {
-                "rotation": [
-                    0.0,
-                    0.0,
-                    -1.5707963705062866
-                ],
-                "scaling": [
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "translation": [
-                    343.6391906738281,
-                    -239.0100860595703,
-                    141.12100219726563
-                ]
-            },
-            "type": "RAIL"
-        },
-        {
-            "active": true,
-            "components": [
-                "ModelRenderer",
-                "RailPoint"
-            ],
-            "file_name": "rail.obj",
-            "group": "StageRailCamera",
-            "model_renderer": {
-                "color_override": [
-                    1.0,
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "color_override_enabled": false,
-                "color_override_unlit": false,
-                "enable_post_effect": true,
-                "motion_blur_enabled": false,
-                "outline_color": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    1.0
-                ],
-                "outline_enabled": false,
-                "outline_thickness": 0.009999999776482582,
-                "toon_shading": true
-            },
-            "name": "RailPoint_直進_3080",
-            "transform": {
-                "rotation": [
-                    0.0,
-                    0.0,
-                    -1.5707963705062866
-                ],
-                "scaling": [
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "translation": [
-                    293.6391906738281,
-                    -239.0100860595703,
-                    141.12100219726563
-                ]
-            },
-            "type": "RAIL"
-        },
-        {
-            "active": true,
-            "components": [
-                "ModelRenderer",
-                "RailPoint"
-            ],
-            "file_name": "rail.obj",
-            "group": "StageRailCamera",
-            "model_renderer": {
-                "color_override": [
-                    1.0,
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "color_override_enabled": false,
-                "color_override_unlit": false,
-                "enable_post_effect": true,
-                "motion_blur_enabled": false,
-                "outline_color": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    1.0
-                ],
-                "outline_enabled": false,
-                "outline_thickness": 0.009999999776482582,
-                "toon_shading": true
-            },
-            "name": "RailPoint_直進_3081",
-            "transform": {
-                "rotation": [
-                    0.0,
-                    0.0,
-                    -1.5707963705062866
-                ],
-                "scaling": [
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "translation": [
-                    243.63919067382813,
-                    -239.0100860595703,
-                    141.12100219726563
-                ]
-            },
-            "type": "RAIL"
-        },
-        {
-            "active": true,
-            "components": [
-                "ModelRenderer",
-                "RailPoint"
-            ],
-            "file_name": "rail.obj",
-            "group": "StageRailCamera",
-            "model_renderer": {
-                "color_override": [
-                    1.0,
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "color_override_enabled": false,
-                "color_override_unlit": false,
-                "enable_post_effect": true,
-                "motion_blur_enabled": false,
-                "outline_color": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    1.0
-                ],
-                "outline_enabled": false,
-                "outline_thickness": 0.009999999776482582,
-                "toon_shading": true
-            },
-            "name": "RailPoint_直進_3082",
-            "transform": {
-                "rotation": [
-                    0.0,
-                    0.0,
-                    -1.5707963705062866
-                ],
-                "scaling": [
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "translation": [
-                    193.63919067382813,
-                    -239.0100860595703,
-                    141.12100219726563
-                ]
-            },
-            "type": "RAIL"
-        },
-        {
-            "active": true,
-            "components": [
-                "ModelRenderer",
-                "RailPoint"
-            ],
-            "file_name": "rail.obj",
-            "group": "StageRailCamera",
-            "model_renderer": {
-                "color_override": [
-                    1.0,
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "color_override_enabled": false,
-                "color_override_unlit": false,
-                "enable_post_effect": true,
-                "motion_blur_enabled": false,
-                "outline_color": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    1.0
-                ],
-                "outline_enabled": false,
-                "outline_thickness": 0.009999999776482582,
-                "toon_shading": true
-            },
-            "name": "RailPoint_直進_3083",
-            "transform": {
-                "rotation": [
-                    0.0,
-                    0.0,
-                    -1.5707963705062866
-                ],
-                "scaling": [
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "translation": [
-                    143.63919067382813,
-                    -239.0100860595703,
-                    141.12100219726563
-                ]
-            },
-            "type": "RAIL"
-        },
-        {
-            "active": true,
-            "components": [
-                "ModelRenderer",
-                "RailPoint"
-            ],
-            "file_name": "rail.obj",
-            "group": "StageRailCamera",
-            "model_renderer": {
-                "color_override": [
-                    1.0,
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "color_override_enabled": false,
-                "color_override_unlit": false,
-                "enable_post_effect": true,
-                "motion_blur_enabled": false,
-                "outline_color": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    1.0
-                ],
-                "outline_enabled": false,
-                "outline_thickness": 0.009999999776482582,
-                "toon_shading": true
-            },
-            "name": "RailPoint_直進_3084",
-            "transform": {
-                "rotation": [
-                    0.0,
-                    0.0,
-                    -1.5707963705062866
-                ],
-                "scaling": [
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "translation": [
-                    93.63919067382813,
-                    -239.0100860595703,
-                    141.12100219726563
-                ]
-            },
-            "type": "RAIL"
-        },
-        {
-            "active": true,
-            "components": [
-                "ModelRenderer",
-                "RailPoint"
-            ],
-            "file_name": "rail.obj",
-            "group": "StageRailCamera",
-            "model_renderer": {
-                "color_override": [
-                    1.0,
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "color_override_enabled": false,
-                "color_override_unlit": false,
-                "enable_post_effect": true,
-                "motion_blur_enabled": false,
-                "outline_color": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    1.0
-                ],
-                "outline_enabled": false,
-                "outline_thickness": 0.009999999776482582,
-                "toon_shading": true
-            },
-            "name": "RailPoint_直進_3085",
-            "transform": {
-                "rotation": [
-                    0.0,
-                    0.0,
-                    -1.5707963705062866
-                ],
-                "scaling": [
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "translation": [
-                    43.639190673828125,
-                    -239.0100860595703,
-                    141.12100219726563
-                ]
-            },
-            "type": "RAIL"
-        },
-        {
-            "active": true,
-            "components": [
-                "ModelRenderer",
-                "RailPoint"
-            ],
-            "file_name": "rail.obj",
-            "group": "StageRailCamera",
-            "model_renderer": {
-                "color_override": [
-                    1.0,
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "color_override_enabled": false,
-                "color_override_unlit": false,
-                "enable_post_effect": true,
-                "motion_blur_enabled": false,
-                "outline_color": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    1.0
-                ],
-                "outline_enabled": false,
-                "outline_thickness": 0.009999999776482582,
-                "toon_shading": true
-            },
-            "name": "RailPoint_直進_3086",
-            "transform": {
-                "rotation": [
-                    0.0,
-                    0.0,
-                    -1.5707963705062866
-                ],
-                "scaling": [
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "translation": [
-                    -6.360809326171875,
-                    -239.0100860595703,
-                    141.12100219726563
-                ]
-            },
-            "type": "RAIL"
-        },
-        {
             "active": false,
             "components": [
                 "RectTransform",
@@ -9766,8 +9073,8 @@
             "name": "RockOn_Reticle",
             "rect_transform": {
                 "position": [
-                    1367.3260498046875,
-                    294.4786376953125
+                    852.7950439453125,
+                    531.385986328125
                 ],
                 "rotation": 0.0,
                 "scale": [
@@ -9828,14 +9135,15 @@
                 "ModelRenderer"
             ],
             "file_name": "city/city_atlas.gltf",
+            "group": "city",
             "model_renderer": {
                 "color_override": [
-                    1.0,
-                    1.0,
-                    1.0,
+                    0.23552125692367554,
+                    0.23552125692367554,
+                    0.23552125692367554,
                     1.0
                 ],
-                "color_override_enabled": false,
+                "color_override_enabled": true,
                 "color_override_unlit": false,
                 "enable_post_effect": true,
                 "motion_blur_enabled": false,
@@ -9875,14 +9183,15 @@
                 "ModelRenderer"
             ],
             "file_name": "city/city2_atlas.gltf",
+            "group": "city",
             "model_renderer": {
                 "color_override": [
-                    1.0,
-                    1.0,
-                    1.0,
+                    0.23529411852359772,
+                    0.23529411852359772,
+                    0.23529411852359772,
                     1.0
                 ],
-                "color_override_enabled": false,
+                "color_override_enabled": true,
                 "color_override_unlit": false,
                 "enable_post_effect": true,
                 "motion_blur_enabled": false,
@@ -9922,14 +9231,15 @@
                 "ModelRenderer"
             ],
             "file_name": "city/city3_atlas.gltf",
+            "group": "city",
             "model_renderer": {
                 "color_override": [
-                    1.0,
-                    1.0,
-                    1.0,
+                    0.23529411852359772,
+                    0.23529411852359772,
+                    0.23529411852359772,
                     1.0
                 ],
-                "color_override_enabled": false,
+                "color_override_enabled": true,
                 "color_override_unlit": false,
                 "enable_post_effect": true,
                 "motion_blur_enabled": false,
@@ -9969,14 +9279,15 @@
                 "ModelRenderer"
             ],
             "file_name": "city/city4_atlas.gltf",
+            "group": "city",
             "model_renderer": {
                 "color_override": [
-                    1.0,
-                    1.0,
-                    1.0,
+                    0.23529411852359772,
+                    0.23529411852359772,
+                    0.23529411852359772,
                     1.0
                 ],
-                "color_override_enabled": false,
+                "color_override_enabled": true,
                 "color_override_unlit": false,
                 "enable_post_effect": true,
                 "motion_blur_enabled": false,
@@ -10207,6 +9518,4703 @@
                 ]
             },
             "type": "EMPTY"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "カーブ",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_82",
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    0.0,
+                    100.0,
+                    0.0
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "カーブ",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_83",
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    0.0,
+                    200.0,
+                    0.0
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "カーブ",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_84",
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    0.0,
+                    300.0,
+                    0.0
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "カーブ",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_カーブ_85",
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    30.0,
+                    450.0,
+                    0.0
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "カーブ",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_カーブ_86",
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    100.0,
+                    500.0,
+                    0.0
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "カーブ",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_カーブ_87",
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    200.0,
+                    500.0,
+                    0.0
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "EnemySpawner",
+                "ModelRenderer"
+            ],
+            "file_name": "cube.gltf",
+            "group": "Enemies",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "Spawner_2",
+            "spawnDataList": [
+                {
+                    "controlPoints": [
+                        [
+                            716.1699829101563,
+                            197.468994140625,
+                            -595.93798828125
+                        ],
+                        [
+                            816.969970703125,
+                            183.06900024414063,
+                            -605.7379760742188
+                        ],
+                        [
+                            946.5700073242188,
+                            162.56900024414063,
+                            -658.2379760742188
+                        ],
+                        [
+                            961.469970703125,
+                            164.56900024414063,
+                            -736.5380249023438
+                        ],
+                        [
+                            950.8699951171875,
+                            156.66900634765625,
+                            -882.93798828125
+                        ],
+                        [
+                            906.5700073242188,
+                            139.06900024414063,
+                            -964.8380126953125
+                        ],
+                        [
+                            819.469970703125,
+                            135.16900634765625,
+                            -992.0380249023438
+                        ],
+                        [
+                            768.5700073242188,
+                            150.86900329589844,
+                            -1015.7379760742188
+                        ]
+                    ],
+                    "enemyTemplate": "FighterJet",
+                    "movePattern": "PATH",
+                    "offset": [
+                        0.0,
+                        4.400000095367432,
+                        -15.0
+                    ],
+                    "pathSpeed": 0.125,
+                    "spawnTime": 0.0,
+                    "type": "FighterJet"
+                },
+                {
+                    "controlPoints": [
+                        [
+                            727.1699829101563,
+                            197.468994140625,
+                            -583.93798828125
+                        ],
+                        [
+                            849.1699829101563,
+                            178.36900329589844,
+                            -602.5380249023438
+                        ],
+                        [
+                            967.8699951171875,
+                            159.56900024414063,
+                            -662.93798828125
+                        ],
+                        [
+                            966.8699951171875,
+                            166.36900329589844,
+                            -745.3380126953125
+                        ],
+                        [
+                            951.0700073242188,
+                            156.66900634765625,
+                            -895.5380249023438
+                        ],
+                        [
+                            898.0700073242188,
+                            142.86900329589844,
+                            -976.0380249023438
+                        ],
+                        [
+                            815.77001953125,
+                            138.968994140625,
+                            -987.0380249023438
+                        ],
+                        [
+                            716.469970703125,
+                            138.86900329589844,
+                            -989.0380249023438
+                        ],
+                        [
+                            623.469970703125,
+                            147.2689971923828,
+                            -989.0380249023438
+                        ],
+                        [
+                            567.1699829101563,
+                            162.7689971923828,
+                            -959.0380249023438
+                        ]
+                    ],
+                    "enemyTemplate": "FighterJet",
+                    "movePattern": "PATH",
+                    "offset": [
+                        0.0,
+                        0.0,
+                        19.899999618530273
+                    ],
+                    "pathSpeed": 0.125,
+                    "spawnTime": 0.0,
+                    "type": "FighterJet"
+                }
+            ],
+            "spawnDistance": 0.0,
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    559.0700073242188,
+                    -590.8380126953125,
+                    191.56900024414063
+                ]
+            },
+            "type": "EMPTY"
+        },
+        {
+            "active": true,
+            "components": [
+                "EnemySpawner",
+                "ModelRenderer"
+            ],
+            "file_name": "cube.gltf",
+            "group": "Enemies",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "Spawner_3",
+            "spawnDataList": [
+                {
+                    "controlPoints": [
+                        [
+                            600.2449951171875,
+                            152.42999267578125,
+                            -988.2930297851563
+                        ],
+                        [
+                            520.844970703125,
+                            164.52999877929688,
+                            -983.093017578125
+                        ],
+                        [
+                            421.1449890136719,
+                            163.3300018310547,
+                            -985.7930297851563
+                        ],
+                        [
+                            336.94500732421875,
+                            154.52999877929688,
+                            -985.7930297851563
+                        ],
+                        [
+                            224.34500122070313,
+                            138.8300018310547,
+                            -989.7930297851563
+                        ],
+                        [
+                            87.94499969482422,
+                            123.02999877929688,
+                            -978.8930053710938
+                        ],
+                        [
+                            -20.05500030517578,
+                            113.12999725341797,
+                            -931.2930297851563
+                        ],
+                        [
+                            -42.05500030517578,
+                            108.33000183105469,
+                            -840.093017578125
+                        ],
+                        [
+                            -15.755000114440918,
+                            125.93000030517578,
+                            -773.8930053710938
+                        ]
+                    ],
+                    "enemyTemplate": "FighterJet",
+                    "movePattern": "PATH",
+                    "offset": [
+                        -1.7000000476837158,
+                        7.800000190734863,
+                        -15.600000381469727
+                    ],
+                    "pathSpeed": 0.125,
+                    "spawnTime": 0.0,
+                    "type": "FighterJet"
+                }
+            ],
+            "spawnDistance": 0.0,
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    756.4450073242188,
+                    -988.8930053710938,
+                    135.8300018310547
+                ]
+            },
+            "type": "EMPTY"
+        },
+        {
+            "active": true,
+            "components": [
+                "EnemySpawner",
+                "ModelRenderer"
+            ],
+            "file_name": "cube.gltf",
+            "group": "Enemies",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "Spawner_4",
+            "spawnDataList": [
+                {
+                    "controlPoints": [
+                        [
+                            -25.695999145507813,
+                            152.58200073242188,
+                            -512.1909790039063
+                        ],
+                        [
+                            -25.695999145507813,
+                            152.58200073242188,
+                            -512.1909790039063
+                        ],
+                        [
+                            -25.695999145507813,
+                            152.58200073242188,
+                            -512.1909790039063
+                        ],
+                        [
+                            -25.695999145507813,
+                            152.58200073242188,
+                            -512.1909790039063
+                        ],
+                        [
+                            -25.695999145507813,
+                            152.58200073242188,
+                            -512.1909790039063
+                        ]
+                    ],
+                    "enemyTemplateParts": [
+                        {
+                            "localTransform": {
+                                "rotate": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "translate": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ]
+                            },
+                            "name": "Body",
+                            "templateName": "MachineGun_Body"
+                        },
+                        {
+                            "localTransform": {
+                                "rotate": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "translate": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ]
+                            },
+                            "name": "Rack",
+                            "templateName": "MachineGun_Rack"
+                        },
+                        {
+                            "localTransform": {
+                                "rotate": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "translate": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ]
+                            },
+                            "name": "Barrel",
+                            "templateName": "MachineGun_Barrel"
+                        }
+                    ],
+                    "movePattern": "PATH",
+                    "offset": [
+                        13.300000190734863,
+                        42.79999923706055,
+                        376.70001220703125
+                    ],
+                    "pathSpeed": 0.125,
+                    "spawnTime": 0.0,
+                    "type": "MachineGun"
+                }
+            ],
+            "spawnDistance": 0.0,
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    -38.99599838256836,
+                    -888.8909912109375,
+                    109.78199768066406
+                ]
+            },
+            "type": "EMPTY"
+        },
+        {
+            "active": true,
+            "components": [
+                "EnemySpawner",
+                "ModelRenderer"
+            ],
+            "file_name": "cube.gltf",
+            "group": "Enemies",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "Spawner_5",
+            "spawnDataList": [
+                {
+                    "controlPoints": [
+                        [
+                            20.98900032043457,
+                            176.03399658203125,
+                            -317.45599365234375
+                        ],
+                        [
+                            108.78900146484375,
+                            179.83399963378906,
+                            -293.156005859375
+                        ],
+                        [
+                            205.28900146484375,
+                            179.4340057373047,
+                            -297.8559875488281
+                        ],
+                        [
+                            301.489013671875,
+                            179.4340057373047,
+                            -299.45599365234375
+                        ],
+                        [
+                            408.78900146484375,
+                            180.03399658203125,
+                            -300.3559875488281
+                        ],
+                        [
+                            496.1889953613281,
+                            175.63400268554688,
+                            -308.156005859375
+                        ],
+                        [
+                            601.8889770507813,
+                            161.4340057373047,
+                            -335.7560119628906
+                        ],
+                        [
+                            715.7890014648438,
+                            168.9340057373047,
+                            -337.95599365234375
+                        ]
+                    ],
+                    "enemyTemplate": "FighterJet",
+                    "movePattern": "PATH",
+                    "offset": [
+                        16.5,
+                        13.300000190734863,
+                        0.0
+                    ],
+                    "pathSpeed": 0.125,
+                    "spawnTime": 0.0,
+                    "type": "FighterJet"
+                },
+                {
+                    "controlPoints": [
+                        [
+                            24.089000701904297,
+                            176.03399658203125,
+                            -294.156005859375
+                        ],
+                        [
+                            116.78900146484375,
+                            184.53399658203125,
+                            -281.156005859375
+                        ],
+                        [
+                            214.68899536132813,
+                            182.9340057373047,
+                            -290.3559875488281
+                        ],
+                        [
+                            315.989013671875,
+                            177.63400268554688,
+                            -291.7560119628906
+                        ],
+                        [
+                            421.6889953613281,
+                            180.03399658203125,
+                            -296.656005859375
+                        ],
+                        [
+                            516.6890258789063,
+                            175.63400268554688,
+                            -312.0559997558594
+                        ],
+                        [
+                            612.5889892578125,
+                            156.4340057373047,
+                            -338.95599365234375
+                        ],
+                        [
+                            654.489013671875,
+                            183.33399963378906,
+                            -360.156005859375
+                        ]
+                    ],
+                    "enemyTemplate": "FighterJet",
+                    "movePattern": "PATH",
+                    "offset": [
+                        9.100000381469727,
+                        3.799999952316284,
+                        0.0
+                    ],
+                    "pathSpeed": 0.125,
+                    "spawnTime": 0.0,
+                    "type": "FighterJet"
+                }
+            ],
+            "spawnDistance": 0.0,
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    -33.81100082397461,
+                    -491.8559875488281,
+                    151.53399658203125
+                ]
+            },
+            "type": "EMPTY"
+        },
+        {
+            "active": true,
+            "components": [
+                "EnemySpawner",
+                "ModelRenderer"
+            ],
+            "file_name": "cube.gltf",
+            "group": "Enemies",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "Spawner_6",
+            "spawnDataList": [
+                {
+                    "controlPoints": [
+                        [
+                            897.1740112304688,
+                            108.53700256347656,
+                            -417.4209899902344
+                        ],
+                        [
+                            897.1740112304688,
+                            108.53700256347656,
+                            -417.4209899902344
+                        ],
+                        [
+                            897.1740112304688,
+                            108.53700256347656,
+                            -417.4209899902344
+                        ],
+                        [
+                            897.1740112304688,
+                            108.53700256347656,
+                            -417.4209899902344
+                        ],
+                        [
+                            897.1740112304688,
+                            108.53700256347656,
+                            -417.4209899902344
+                        ]
+                    ],
+                    "enemyTemplateParts": [
+                        {
+                            "localTransform": {
+                                "rotate": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "translate": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ]
+                            },
+                            "name": "Body",
+                            "templateName": "Tank_Body"
+                        },
+                        {
+                            "localTransform": {
+                                "rotate": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "translate": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ]
+                            },
+                            "name": "Rack",
+                            "templateName": "Tank_Rack"
+                        },
+                        {
+                            "localTransform": {
+                                "rotate": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "translate": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ]
+                            },
+                            "name": "Barrel",
+                            "templateName": "Tank_Barrel"
+                        }
+                    ],
+                    "movePattern": "PATH",
+                    "offset": [
+                        449.29998779296875,
+                        -72.80000305175781,
+                        -60.0
+                    ],
+                    "pathSpeed": 0.07999999821186066,
+                    "spawnTime": 0.0,
+                    "type": "Tank"
+                }
+            ],
+            "spawnDistance": 0.0,
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    469.5690002441406,
+                    -302.56201171875,
+                    179.36900329589844
+                ]
+            },
+            "type": "EMPTY"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_90",
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    -3.1415932178497314
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    259.0685119628906,
+                    694.463623046875,
+                    344.2161865234375
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_91",
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    -3.1415927410125732
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    259.06854248046875,
+                    594.463623046875,
+                    344.2161865234375
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_92",
+            "transform": {
+                "rotation": [
+                    4.161189171014712e-09,
+                    0.0,
+                    -3.1415929794311523
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    259.06854248046875,
+                    494.463623046875,
+                    344.2161865234375
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_93",
+            "transform": {
+                "rotation": [
+                    4.161189171014712e-09,
+                    0.0,
+                    -3.1415934562683105
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    259.0685729980469,
+                    394.463623046875,
+                    344.2161865234375
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_94",
+            "transform": {
+                "rotation": [
+                    4.161189171014712e-09,
+                    0.0,
+                    -3.1415929794311523
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    259.068603515625,
+                    294.463623046875,
+                    344.2161865234375
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_95",
+            "transform": {
+                "rotation": [
+                    0.19198623299598694,
+                    0.0,
+                    -3.1415934562683105
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    259.0686340332031,
+                    194.463623046875,
+                    344.2161865234375
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_96",
+            "transform": {
+                "rotation": [
+                    0.19198623299598694,
+                    0.0,
+                    -3.1415939331054688
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    259.0687255859375,
+                    96.3009033203125,
+                    325.1352844238281
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_97",
+            "transform": {
+                "rotation": [
+                    0.19198623299598694,
+                    0.0,
+                    -3.1415934562683105
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    259.06878662109375,
+                    -1.86181640625,
+                    306.05438232421875
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_98",
+            "transform": {
+                "rotation": [
+                    0.19198623299598694,
+                    0.0,
+                    -3.1415939331054688
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    259.0688781738281,
+                    -100.0245361328125,
+                    286.9734802246094
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_99",
+            "transform": {
+                "rotation": [
+                    0.19198623299598694,
+                    0.0,
+                    -3.141594409942627
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    259.0690002441406,
+                    -198.187255859375,
+                    267.892578125
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_100",
+            "transform": {
+                "rotation": [
+                    0.19198623299598694,
+                    0.0,
+                    -3.1415939331054688
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    259.0691223144531,
+                    -296.3499755859375,
+                    248.81167602539063
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_101",
+            "transform": {
+                "rotation": [
+                    0.19198623299598694,
+                    3.1415927410125732,
+                    -3.141594409942627
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    259.0692443847656,
+                    -394.5126953125,
+                    229.73077392578125
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_カーブ_102",
+            "transform": {
+                "rotation": [
+                    0.19198623299598694,
+                    3.1415932178497314,
+                    -3.141594886779785
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    289.06951904296875,
+                    -541.7567138671875,
+                    201.1094207763672
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_カーブ_103",
+            "transform": {
+                "rotation": [
+                    0.19198623299598694,
+                    3.1415927410125732,
+                    -3.141594409942627
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    359.069580078125,
+                    -590.8379516601563,
+                    191.5689697265625
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_カーブ_104",
+            "transform": {
+                "rotation": [
+                    2.9802322387695313e-08,
+                    3.1415932178497314,
+                    1.5707964897155762
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    459.069580078125,
+                    -590.8377685546875,
+                    191.56895446777344
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_105",
+            "transform": {
+                "rotation": [
+                    2.9802322387695313e-08,
+                    3.1415936946868896,
+                    1.5707964897155762
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    559.069580078125,
+                    -590.8377685546875,
+                    191.56895446777344
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_106",
+            "transform": {
+                "rotation": [
+                    2.9802322387695313e-08,
+                    3.1415932178497314,
+                    1.5707964897155762
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    659.069580078125,
+                    -590.8378295898438,
+                    191.56895446777344
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_107",
+            "transform": {
+                "rotation": [
+                    0.13962635397911072,
+                    2.384185791015625e-07,
+                    1.5707964897155762
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    759.069580078125,
+                    -590.8378295898438,
+                    191.56893920898438
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_カーブ_108",
+            "transform": {
+                "rotation": [
+                    0.1396263688802719,
+                    2.384185791015625e-07,
+                    1.5707964897155762
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    907.6098022460938,
+                    -620.8378295898438,
+                    170.69297790527344
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_カーブ_109",
+            "transform": {
+                "rotation": [
+                    0.1396263688802719,
+                    2.384185791015625e-07,
+                    1.5707964897155762
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    957.1231689453125,
+                    -690.837890625,
+                    163.73434448242188
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_カーブ_110",
+            "transform": {
+                "rotation": [
+                    0.1396263688802719,
+                    2.384185791015625e-07,
+                    3.1415929794311523
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    957.1231689453125,
+                    -790.837890625,
+                    163.73435974121094
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_カーブ_111",
+            "transform": {
+                "rotation": [
+                    0.1396263837814331,
+                    2.384185791015625e-07,
+                    3.1415934562683105
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    927.1231079101563,
+                    -939.3780517578125,
+                    142.8583984375
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_カーブ_112",
+            "transform": {
+                "rotation": [
+                    0.1396263837814331,
+                    2.384185791015625e-07,
+                    3.1415929794311523
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    857.1231079101563,
+                    -988.8914794921875,
+                    135.89974975585938
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_カーブ_113",
+            "transform": {
+                "rotation": [
+                    -0.08726644515991211,
+                    2.384185791015625e-07,
+                    -1.5707955360412598
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    757.1231079101563,
+                    -988.8914184570313,
+                    135.8997802734375
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_114",
+            "transform": {
+                "rotation": [
+                    -0.08726643770933151,
+                    2.384185791015625e-07,
+                    -1.5707955360412598
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    657.503662109375,
+                    -988.891357421875,
+                    144.6153564453125
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_115",
+            "transform": {
+                "rotation": [
+                    -0.08726643770933151,
+                    2.384185791015625e-07,
+                    -1.5707955360412598
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    557.8841552734375,
+                    -988.8912353515625,
+                    153.3309326171875
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_116",
+            "transform": {
+                "rotation": [
+                    0.10471978038549423,
+                    2.384185791015625e-07,
+                    -1.5707955360412598
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    458.2646789550781,
+                    -988.8911743164063,
+                    162.04649353027344
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_117",
+            "transform": {
+                "rotation": [
+                    0.10471977293491364,
+                    2.384185791015625e-07,
+                    -1.5707955360412598
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    358.8125,
+                    -988.89111328125,
+                    151.59364318847656
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_118",
+            "transform": {
+                "rotation": [
+                    0.10471977293491364,
+                    2.384185791015625e-07,
+                    -1.5707955360412598
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    259.36029052734375,
+                    -988.8909912109375,
+                    141.1407928466797
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_119",
+            "transform": {
+                "rotation": [
+                    0.10471977293491364,
+                    2.384185791015625e-07,
+                    -1.5707955360412598
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    159.90811157226563,
+                    -988.8909301757813,
+                    130.6879425048828
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_カーブ_120",
+            "transform": {
+                "rotation": [
+                    0.10471976548433304,
+                    2.384185791015625e-07,
+                    -1.5707955360412598
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    10.7298583984375,
+                    -958.8908081054688,
+                    115.00867462158203
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_カーブ_121",
+            "transform": {
+                "rotation": [
+                    0.10471976548433304,
+                    2.384185791015625e-07,
+                    -1.5707955360412598
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    -38.99620056152344,
+                    -888.8907470703125,
+                    109.78227233886719
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_カーブ_122",
+            "transform": {
+                "rotation": [
+                    -0.13962635397911072,
+                    2.384185791015625e-07,
+                    0.017454147338867188
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    -38.996124267578125,
+                    -788.8907470703125,
+                    109.78229522705078
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_123",
+            "transform": {
+                "rotation": [
+                    -0.1396263688802719,
+                    2.384185791015625e-07,
+                    0.017454147338867188
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    -37.267784118652344,
+                    -689.8790283203125,
+                    123.6996078491211
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_124",
+            "transform": {
+                "rotation": [
+                    -0.1396263688802719,
+                    2.384185791015625e-07,
+                    0.017454147338867188
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    -35.53944396972656,
+                    -590.8673095703125,
+                    137.61691284179688
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_125",
+            "transform": {
+                "rotation": [
+                    -0.1396263688802719,
+                    2.384185791015625e-07,
+                    0.017454147338867188
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    -33.81110382080078,
+                    -491.8555908203125,
+                    151.53424072265625
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_カーブ_126",
+            "transform": {
+                "rotation": [
+                    -0.1396263837814331,
+                    2.384185791015625e-07,
+                    0.017454147338867188
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    -1.2231636047363281,
+                    -343.86163330078125,
+                    172.41021728515625
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_カーブ_127",
+            "transform": {
+                "rotation": [
+                    -0.1396263837814331,
+                    2.384185791015625e-07,
+                    0.017454147338867188
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    69.63034057617188,
+                    -295.5774841308594,
+                    179.368896484375
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_カーブ_128",
+            "transform": {
+                "rotation": [
+                    1.4901161193847656e-08,
+                    2.384185791015625e-07,
+                    1.5882506370544434
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    169.6151123046875,
+                    -297.32281494140625,
+                    179.36891174316406
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_129",
+            "transform": {
+                "rotation": [
+                    1.4901161193847656e-08,
+                    2.384185791015625e-07,
+                    1.5882506370544434
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    269.5998840332031,
+                    -299.0681457519531,
+                    179.36891174316406
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_130",
+            "transform": {
+                "rotation": [
+                    1.4901161193847656e-08,
+                    2.384185791015625e-07,
+                    1.5882506370544434
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    369.58465576171875,
+                    -300.8135070800781,
+                    179.36891174316406
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_131",
+            "transform": {
+                "rotation": [
+                    0.13962635397911072,
+                    2.384185791015625e-07,
+                    1.832596778869629
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    469.56854248046875,
+                    -302.5619812011719,
+                    179.36891174316406
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_132",
+            "transform": {
+                "rotation": [
+                    0.13962635397911072,
+                    2.384185791015625e-07,
+                    1.832596778869629
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    565.221923828125,
+                    -328.18896484375,
+                    165.45159912109375
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_133",
+            "transform": {
+                "rotation": [
+                    0.13962635397911072,
+                    2.384185791015625e-07,
+                    1.832596778869629
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    660.8744506835938,
+                    -353.819091796875,
+                    151.53428649902344
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_134",
+            "transform": {
+                "rotation": [
+                    0.10471975803375244,
+                    2.384185791015625e-07,
+                    1.832596778869629
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    756.5269775390625,
+                    -379.44921875,
+                    137.61697387695313
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_135",
+            "transform": {
+                "rotation": [
+                    0.10471975058317184,
+                    2.384185791015625e-07,
+                    1.832596778869629
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    852.5903930664063,
+                    -405.189453125,
+                    127.16412353515625
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_136",
+            "transform": {
+                "rotation": [
+                    0.10471975058317184,
+                    2.384185791015625e-07,
+                    1.832596778869629
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    948.65380859375,
+                    -430.9296569824219,
+                    116.7112808227539
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_137",
+            "transform": {
+                "rotation": [
+                    0.10471975058317184,
+                    1.570796251296997,
+                    1.832596778869629
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    1044.71728515625,
+                    -456.6698913574219,
+                    106.25843811035156
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_カーブ_138",
+            "transform": {
+                "rotation": [
+                    0.10471974313259125,
+                    1.570796251296997,
+                    1.832596778869629
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    1191.8414306640625,
+                    -496.09185791015625,
+                    120.41482543945313
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_カーブ_139",
+            "transform": {
+                "rotation": [
+                    0.10471974313259125,
+                    1.570796251296997,
+                    1.832596778869629
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    1246.9407958984375,
+                    -510.8557434082031,
+                    184.804931640625
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_カーブ_140",
+            "transform": {
+                "rotation": [
+                    -2.373647928237915,
+                    1.570796251296997,
+                    1.832596778869629
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    1257.0374755859375,
+                    -513.5611572265625,
+                    284.25714111328125
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_カーブ_141",
+            "transform": {
+                "rotation": [
+                    -2.373647928237915,
+                    1.5707963705062866,
+                    1.8325968980789185
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    1132.6834716796875,
+                    -480.240478515625,
+                    366.87567138671875
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_カーブ_142",
+            "transform": {
+                "rotation": [
+                    -2.373647928237915,
+                    1.5707963705062866,
+                    1.8325968980789185
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    1050.972900390625,
+                    -458.3460998535156,
+                    351.25482177734375
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_カーブ_143",
+            "transform": {
+                "rotation": [
+                    -3.4033923149108887,
+                    1.5707963705062866,
+                    1.8325968980789185
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    983.8740844726563,
+                    -440.366943359375,
+                    279.32080078125
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_144",
+            "transform": {
+                "rotation": [
+                    -3.4033923149108887,
+                    1.5707964897155762,
+                    1.832597017288208
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    890.5728759765625,
+                    -415.3668212890625,
+                    253.43887329101563
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_145",
+            "transform": {
+                "rotation": [
+                    -3.4033923149108887,
+                    1.5707964897155762,
+                    1.832597017288208
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    797.2716064453125,
+                    -390.3667297363281,
+                    227.55694580078125
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_146",
+            "transform": {
+                "rotation": [
+                    0.0,
+                    3.141592502593994,
+                    5.235988616943359
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    703.9703979492188,
+                    -365.36663818359375,
+                    201.67501831054688
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_カーブ_147",
+            "transform": {
+                "rotation": [
+                    0.0,
+                    3.141592502593994,
+                    5.235989093780518
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    559.066650390625,
+                    -316.3472900390625,
+                    201.67501831054688
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_カーブ_148",
+            "transform": {
+                "rotation": [
+                    0.0,
+                    3.141592502593994,
+                    5.235988616943359
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    480.76531982421875,
+                    -351.968994140625,
+                    201.67503356933594
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_カーブ_149",
+            "transform": {
+                "rotation": [
+                    0.1745329350233078,
+                    2.384185791015625e-07,
+                    3.0019679069519043
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    430.7652587890625,
+                    -438.57147216796875,
+                    201.675048828125
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_150",
+            "transform": {
+                "rotation": [
+                    0.174532949924469,
+                    2.384185791015625e-07,
+                    3.0019679069519043
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    444.4710998535156,
+                    -536.0947265625,
+                    184.31517028808594
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_151",
+            "transform": {
+                "rotation": [
+                    0.174532949924469,
+                    2.384185791015625e-07,
+                    3.0019679069519043
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    458.17669677734375,
+                    -633.6162109375,
+                    166.94540405273438
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_152",
+            "transform": {
+                "rotation": [
+                    2.9802322387695313e-08,
+                    2.384185791015625e-07,
+                    3.7524595260620117
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    471.8824157714844,
+                    -731.1386108398438,
+                    149.58059692382813
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_153",
+            "transform": {
+                "rotation": [
+                    2.9802322387695313e-08,
+                    2.384185791015625e-07,
+                    3.75246000289917
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    414.5246276855469,
+                    -813.0537109375,
+                    149.58059692382813
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_154",
+            "transform": {
+                "rotation": [
+                    2.9802322387695313e-08,
+                    2.384185791015625e-07,
+                    3.7524595260620117
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    357.1668701171875,
+                    -894.9688110351563,
+                    149.58059692382813
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_直進_155",
+            "transform": {
+                "rotation": [
+                    0.12217307090759277,
+                    2.384185791015625e-07,
+                    3.141594171524048
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    299.80908203125,
+                    -976.8839111328125,
+                    149.58058166503906
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_カーブ_156",
+            "transform": {
+                "rotation": [
+                    0.12217307090759277,
+                    2.384185791015625e-07,
+                    3.141594648361206
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    269.8088684082031,
+                    -1125.7657470703125,
+                    131.30018615722656
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_カーブ_157",
+            "transform": {
+                "rotation": [
+                    0.12217307090759277,
+                    2.384185791015625e-07,
+                    3.141594171524048
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    199.80877685546875,
+                    -1175.3929443359375,
+                    125.20673370361328
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "group": "StageRailCamera",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_カーブ_158",
+            "transform": {
+                "rotation": [
+                    0.12217307090759277,
+                    2.384185791015625e-07,
+                    3.141594648361206
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    99.80877685546875,
+                    -1175.392822265625,
+                    125.20675659179688
+                ]
+            },
+            "type": "RAIL"
+        },
+        {
+            "active": true,
+            "components": [
+                "EnemySpawner",
+                "ModelRenderer"
+            ],
+            "file_name": "cube.gltf",
+            "group": "Enemies",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "Spawner_7",
+            "spawnDataList": [
+                {
+                    "controlPoints": [
+                        [
+                            950.8729858398438,
+                            266.9549865722656,
+                            -428.84600830078125
+                        ],
+                        [
+                            856.072998046875,
+                            244.7550048828125,
+                            -407.34600830078125
+                        ],
+                        [
+                            765.6729736328125,
+                            217.2550048828125,
+                            -383.84600830078125
+                        ],
+                        [
+                            644.1729736328125,
+                            199.2550048828125,
+                            -341.64599609375
+                        ],
+                        [
+                            522.1729736328125,
+                            201.7550048828125,
+                            -323.0459899902344
+                        ],
+                        [
+                            451.1730041503906,
+                            201.7550048828125,
+                            -387.5459899902344
+                        ],
+                        [
+                            431.37298583984375,
+                            196.65499877929688,
+                            -463.4460144042969
+                        ],
+                        [
+                            449.37298583984375,
+                            179.9550018310547,
+                            -580.14599609375
+                        ],
+                        [
+                            415.77301025390625,
+                            194.7550048828125,
+                            -630.3460083007813
+                        ]
+                    ],
+                    "enemyTemplate": "FighterJet",
+                    "movePattern": "PATH",
+                    "offset": [
+                        0.0,
+                        5.900000095367432,
+                        -13.5
+                    ],
+                    "pathSpeed": 0.125,
+                    "spawnTime": 0.0,
+                    "type": "FighterJet"
+                },
+                {
+                    "controlPoints": [
+                        [
+                            945.8729858398438,
+                            263.2550048828125,
+                            -422.5459899902344
+                        ],
+                        [
+                            847.6729736328125,
+                            241.4550018310547,
+                            -398.34600830078125
+                        ],
+                        [
+                            758.6729736328125,
+                            217.2550048828125,
+                            -374.5459899902344
+                        ],
+                        [
+                            631.072998046875,
+                            204.05499267578125,
+                            -334.14599609375
+                        ],
+                        [
+                            516.2730102539063,
+                            205.65499877929688,
+                            -331.7460021972656
+                        ],
+                        [
+                            455.9729919433594,
+                            206.2550048828125,
+                            -391.14599609375
+                        ],
+                        [
+                            434.572998046875,
+                            195.4550018310547,
+                            -469.14599609375
+                        ],
+                        [
+                            462.572998046875,
+                            180.2550048828125,
+                            -583.5460205078125
+                        ],
+                        [
+                            502.27301025390625,
+                            194.7550048828125,
+                            -630.3460083007813
+                        ]
+                    ],
+                    "enemyTemplate": "FighterJet",
+                    "movePattern": "PATH",
+                    "offset": [
+                        0.0,
+                        -2.299999952316284,
+                        15.5
+                    ],
+                    "pathSpeed": 0.125,
+                    "spawnTime": 0.0,
+                    "type": "FighterJet"
+                }
+            ],
+            "spawnDistance": 0.0,
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    1050.9730224609375,
+                    -458.34600830078125,
+                    351.2550048828125
+                ]
+            },
+            "type": "EMPTY"
+        },
+        {
+            "active": true,
+            "components": [
+                "EnemySpawner",
+                "ModelRenderer"
+            ],
+            "file_name": "cube.gltf",
+            "group": "Enemies",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "Spawner_8",
+            "spawnDataList": [
+                {
+                    "controlPoints": [
+                        [
+                            465.1709899902344,
+                            161.2100067138672,
+                            -665.4949951171875
+                        ],
+                        [
+                            450.5710144042969,
+                            149.2100067138672,
+                            -769.9949951171875
+                        ],
+                        [
+                            393.6709899902344,
+                            153.7100067138672,
+                            -844.4949951171875
+                        ],
+                        [
+                            320.5710144042969,
+                            151.41000366210938,
+                            -934.1950073242188
+                        ],
+                        [
+                            288.27099609375,
+                            142.61000061035156,
+                            -1037.6949462890625
+                        ],
+                        [
+                            255.9709930419922,
+                            128.7100067138672,
+                            -1145.39501953125
+                        ],
+                        [
+                            165.17100524902344,
+                            124.80999755859375,
+                            -1179.1949462890625
+                        ]
+                    ],
+                    "enemyTemplate": "FighterJet",
+                    "movePattern": "PATH",
+                    "offset": [
+                        0.0,
+                        9.300000190734863,
+                        0.0
+                    ],
+                    "pathSpeed": 0.125,
+                    "spawnTime": 0.0,
+                    "type": "BOSS"
+                }
+            ],
+            "spawnDistance": 0.0,
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    444.47100830078125,
+                    -536.094970703125,
+                    184.30999755859375
+                ]
+            },
+            "type": "EMPTY"
         }
     ],
     "rail_camera_groups": [
@@ -10239,7 +14247,15 @@
                 {
                     "name": "直進",
                     "rotate": [
-                        0.0,
+                        2.384185791015625e-07,
+                        1.52587890625e-05,
+                        0.0
+                    ]
+                },
+                {
+                    "name": "直進",
+                    "rotate": [
+                        11.000000953674316,
                         0.0,
                         0.0
                     ]
@@ -10249,6 +14265,158 @@
                     "rotate": [
                         0.0,
                         0.0,
+                        0.0
+                    ]
+                },
+                {
+                    "name": "カーブ",
+                    "rotate": [
+                        0.0,
+                        0.0,
+                        180.0
+                    ]
+                },
+                {
+                    "name": "直進",
+                    "rotate": [
+                        -10.999999046325684,
+                        270.0001525878906,
+                        0.0
+                    ]
+                },
+                {
+                    "name": "カーブ",
+                    "rotate": [
+                        7.999999523162842,
+                        0.0,
+                        -180.0000457763672
+                    ]
+                },
+                {
+                    "name": "カーブ",
+                    "rotate": [
+                        0.0,
+                        90.0,
+                        0.0
+                    ]
+                },
+                {
+                    "name": "直進",
+                    "rotate": [
+                        -13.000001907348633,
+                        -270.0,
+                        0.0
+                    ]
+                },
+                {
+                    "name": "直進",
+                    "rotate": [
+                        11.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                {
+                    "name": "カーブ",
+                    "rotate": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                {
+                    "name": "直進",
+                    "rotate": [
+                        -14.000000953674316,
+                        91.00000762939453,
+                        0.0
+                    ]
+                },
+                {
+                    "name": "カーブ",
+                    "rotate": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                {
+                    "name": "直進",
+                    "rotate": [
+                        8.000003814697266,
+                        90.00000762939453,
+                        0.0
+                    ]
+                },
+                {
+                    "name": "直進",
+                    "rotate": [
+                        8.0,
+                        14.0,
+                        0.0
+                    ]
+                },
+                {
+                    "name": "直進",
+                    "rotate": [
+                        -2.0000009536743164,
+                        0.0,
+                        0.0
+                    ]
+                },
+                {
+                    "name": "カーブ",
+                    "rotate": [
+                        0.0,
+                        0.0,
+                        89.99998474121094
+                    ]
+                },
+                {
+                    "name": "カーブ",
+                    "rotate": [
+                        -142.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                {
+                    "name": "直進",
+                    "rotate": [
+                        -59.00001525878906,
+                        0.0,
+                        0.0
+                    ]
+                },
+                {
+                    "name": "カーブ",
+                    "rotate": [
+                        195.00001525878906,
+                        194.99998474121094,
+                        89.99999237060547
+                    ]
+                },
+                {
+                    "name": "直進",
+                    "rotate": [
+                        10.000000953674316,
+                        -127.99998474121094,
+                        -179.99998474121094
+                    ]
+                },
+                {
+                    "name": "直進",
+                    "rotate": [
+                        -10.0,
+                        43.0,
+                        0.0
+                    ]
+                },
+                {
+                    "name": "カーブ",
+                    "rotate": [
+                        6.999999523162842,
+                        -35.000030517578125,
                         0.0
                     ]
                 }
@@ -10350,6 +14518,14 @@
             "preset_sequence": [
                 {
                     "name": "直進",
+                    "rotate": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ]
+                },
+                {
+                    "name": "カーブ",
                     "rotate": [
                         0.0,
                         0.0,

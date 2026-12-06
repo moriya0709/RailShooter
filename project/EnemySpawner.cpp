@@ -8,6 +8,12 @@
 #include "TrailComponent.h"
 #include "RailCamera.h"
 #include "SpawnedVisualPartsComponent.h"
+#include <cmath>
+#include <limits>
+#if defined(_DEBUG) || defined(USE_IMGUI)
+#include <Windows.h>
+#include <cstdio>
+#endif
 
 namespace {
 
@@ -219,6 +225,83 @@ void EnemySpawner::Initialize(const Transform& transform, const std::vector<Spaw
 	currentSpawnIndex_ = 0;
 	timer_ = 0.0f;
 	isTriggered_ = false;
+	previousForwardDistance_ = 0.0f;
+	hasPreviousForwardDistance_ = false;
+	cachedRailPoints_.clear();
+	railSamples_.clear();
+	hasPreviousRailDistance_ = false;
+	hasCheckedRailStart_ = false;
+#if defined(_DEBUG) || defined(USE_IMGUI)
+	diagnosticTimer_ = 0.0f;
+#endif
+}
+
+void EnemySpawner::UpdateRailSamples() {
+	const auto& points = railCamera_->GetPoints();
+	auto equalPosition = [](const Vector3& a, const Vector3& b) {
+		return a.x == b.x && a.y == b.y && a.z == b.z;
+	};
+	bool changed = railSamples_.empty() || cachedRailPoints_.size() != points.size() ||
+		!equalPosition(cachedSpawnerPosition_, transform_.translate);
+	if (!changed) {
+		for (size_t i = 0; i < points.size(); ++i) {
+			if (!equalPosition(cachedRailPoints_[i], points[i].position)) {
+				changed = true;
+				break;
+			}
+		}
+	}
+	if (!changed) return;
+
+	cachedRailPoints_.clear();
+	for (const auto& point : points) cachedRailPoints_.push_back(point.position);
+	cachedSpawnerPosition_ = transform_.translate;
+	railSamples_.clear();
+	hasPreviousRailDistance_ = false;
+	if (points.size() < 2) return;
+
+	// レールに沿った距離と、スポナーに最も近い地点を近似する。
+	constexpr int samplesPerSegment = 16;
+	const size_t sampleCount = (points.size() - 1) * samplesPerSegment;
+	railSamples_.reserve(sampleCount + 1);
+	float bestDistanceSquared = (std::numeric_limits<float>::max)();
+	for (size_t i = 0; i <= sampleCount; ++i) {
+		const float progress = static_cast<float>(i) / samplesPerSegment;
+		const Vector3 position = railCamera_->Evaluate(progress);
+		float distance = 0.0f;
+		if (!railSamples_.empty()) {
+			const RailSample& previous = railSamples_.back();
+			const Vector3 segment = position - previous.position;
+			const float lengthSquared = Dot(segment, segment);
+			const float length = std::sqrt(lengthSquared);
+			distance = previous.distance + length;
+			const Vector3 toSpawner = transform_.translate - previous.position;
+			const float fraction = lengthSquared > 0.000001f
+				? std::clamp(Dot(toSpawner, segment) / lengthSquared, 0.0f, 1.0f) : 0.0f;
+			const Vector3 closest = previous.position + segment * fraction;
+			const Vector3 difference = transform_.translate - closest;
+			const float distanceSquared = Dot(difference, difference);
+			if (distanceSquared < bestDistanceSquared) {
+				bestDistanceSquared = distanceSquared;
+				closestRailDistance_ = previous.distance + length * fraction;
+			}
+		}
+		railSamples_.push_back({ position, progress, distance });
+	}
+}
+
+float EnemySpawner::GetRailDistance(float progress) const {
+	if (railSamples_.empty()) return 0.0f;
+	if (progress <= railSamples_.front().progress) return railSamples_.front().distance;
+	for (size_t i = 1; i < railSamples_.size(); ++i) {
+		if (progress <= railSamples_[i].progress) {
+			const RailSample& previous = railSamples_[i - 1];
+			const RailSample& next = railSamples_[i];
+			const float fraction = (progress - previous.progress) / (next.progress - previous.progress);
+			return previous.distance + (next.distance - previous.distance) * fraction;
+		}
+	}
+	return railSamples_.back().distance;
 }
 
 std::vector<std::unique_ptr<GameObject>> EnemySpawner::Update(float deltaTime, const Vector3& cameraPos) {
@@ -230,16 +313,54 @@ std::vector<std::unique_ptr<GameObject>> EnemySpawner::Update(float deltaTime, c
 
 	// 1. 起動判定
 	if (!isTriggered_) {
-		// ワールド Z の差だけで判定すると、レールが曲がる／上下する区間では
-		// 見た目ではまだスポナーの手前でも起動してしまう。現在のレール進行方向へ
-		// 投影した前方距離を使い、設定値 0 ならスポナーの位置を通過した時に起動する。
+		// レール使用中は、最寄りのレール地点までの道のりを起動距離とする。
+		// レールを使わない場合は従来の前方距離判定を使う。
 		Vector3 forward = { 0.0f, 0.0f, 1.0f };
-		if (railCamera_ && railCamera_->IsRailActive()) {
-			forward = railCamera_->GetForward(railCamera_->GetRailT());
-		}
-
 		const float forwardDistance = Dot(transform_.translate - cameraPos, forward);
-		if (forwardDistance <= spawnDistance_ && forwardDistance > -5.0f) {
+		bool inRange = false;
+		bool crossedRange = false;
+		bool usingRail = railCamera_ && railCamera_->IsRailActive() && railCamera_->CanStartRail();
+		float railDistance = 0.0f;
+		float triggerDistance = 0.0f;
+		if (usingRail) {
+			UpdateRailSamples();
+			railDistance = GetRailDistance(railCamera_->GetRailT());
+			triggerDistance = (std::max)(0.0f, closestRailDistance_ - (std::max)(0.0f, spawnDistance_));
+			if (hasPreviousRailDistance_) {
+				crossedRange = previousRailDistance_ < triggerDistance && railDistance >= triggerDistance;
+			} else {
+				// 開始直後の大きな移動も検出し、開始時に既に通過済みの敵は出さない。
+				const float startDistance = hasCheckedRailStart_ ? railDistance : GetRailDistance(railCamera_->GetStartProgress());
+				inRange = startDistance >= triggerDistance && startDistance <= closestRailDistance_ + 5.0f;
+				crossedRange = startDistance < triggerDistance && railDistance >= triggerDistance;
+				hasCheckedRailStart_ = true;
+			}
+			previousRailDistance_ = railDistance;
+			hasPreviousRailDistance_ = true;
+		} else {
+			inRange = forwardDistance <= spawnDistance_ && forwardDistance > -5.0f;
+			crossedRange = hasPreviousForwardDistance_ && previousForwardDistance_ > spawnDistance_ && forwardDistance <= -5.0f;
+		}
+#if defined(_DEBUG) || defined(USE_IMGUI)
+		if (diagnosticName_ == "Spawner_3" || diagnosticName_ == "Spawner_4") {
+			diagnosticTimer_ -= deltaTime;
+			if (diagnosticTimer_ <= 0.0f || inRange || crossedRange) {
+				const Vector3 offset = transform_.translate - cameraPos;
+				char message[512];
+				std::snprintf(message, sizeof(message),
+					"[SpawnDiag] %s check railT=%.3f range=%.2f rail=%d railDistance=%.2f triggerDistance=%.2f closestRail=%.2f forward=%.2f distance=%.2f inRange=%d crossed=%d player=(%.1f,%.1f,%.1f) spawner=(%.1f,%.1f,%.1f)\n",
+					diagnosticName_.c_str(), railCamera_ ? railCamera_->GetRailT() : -1.0f,
+					spawnDistance_, usingRail, railDistance, triggerDistance, closestRailDistance_, forwardDistance,
+					std::sqrt(Dot(offset, offset)), inRange, crossedRange,
+					cameraPos.x, cameraPos.y, cameraPos.z, transform_.translate.x, transform_.translate.y, transform_.translate.z);
+				OutputDebugStringA(message);
+				diagnosticTimer_ = 1.0f;
+			}
+		}
+#endif
+		previousForwardDistance_ = forwardDistance;
+		hasPreviousForwardDistance_ = true;
+		if (inRange || crossedRange) {
 			isTriggered_ = true;
 		}
 	}
@@ -293,6 +414,25 @@ std::vector<std::unique_ptr<GameObject>> EnemySpawner::Update(float deltaTime, c
 
 				spawnedEnemies.push_back(std::move(enemyObject));
 			}
+#if defined(_DEBUG) || defined(USE_IMGUI)
+			if (diagnosticName_ == "Spawner_3" || diagnosticName_ == "Spawner_4") {
+				char message[512];
+				std::snprintf(message, sizeof(message),
+					"[SpawnDiag] %s spawn index=%zu type=%s template=%s object=%p enemy=%p position=(%.1f,%.1f,%.1f) railT=%.3f\n",
+					diagnosticName_.c_str(), currentSpawnIndex_, data.type.c_str(), data.enemyTemplate.c_str(),
+					enemy ? static_cast<void*>(spawnedEnemies.back().get()) : static_cast<void*>(enemyObject.get()),
+					static_cast<void*>(enemy), spawnTrans.translate.x, spawnTrans.translate.y, spawnTrans.translate.z,
+					railCamera_ ? railCamera_->GetRailT() : -1.0f);
+				OutputDebugStringA(message);
+				if (!enemy) {
+					for (const auto& part : data.enemyTemplateParts) {
+						std::snprintf(message, sizeof(message), "[SpawnDiag] %s template part=%s found=%d\n",
+							diagnosticName_.c_str(), part.templateName.c_str(), GameObject::FindByName(part.templateName) != nullptr);
+						OutputDebugStringA(message);
+					}
+				}
+			}
+#endif
 
 			// 次の敵へ
 			currentSpawnIndex_++;

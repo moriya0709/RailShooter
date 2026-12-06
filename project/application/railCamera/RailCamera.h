@@ -59,6 +59,7 @@ public:
 	void SetDeltaTime(float value) { deltaTime = (std::max)(0.0f, value); }
     // 進行度 (railT) を取得する関数
     float GetRailT() const { return railT; }
+	float GetStartProgress() const { return startProgress_; }
 
 	// 注視点を設定する関数
     void SetTargetPosition(const Vector3& target) { targetPosition = target; }
@@ -97,6 +98,7 @@ private:
     bool isRail = false;
 	uint64_t startRevision_ = 0;
     float railT = 0.0f;    // 現在位置
+	float startProgress_ = 0.0f;
     float railSpeed = 1.0f;    // 速度
     float deltaTime = 1 / 60.0f; // フレーム時間
     // ロール制御用変数

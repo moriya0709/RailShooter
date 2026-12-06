@@ -102,7 +102,7 @@ private:
 	std::vector<float> kRatingChangeTime = { 5.0f, 10.0f, 15.0f };
 
 	// HP
-	int hp = 10;
+	int hp = 30;
 
 	// スコア値
 	float scoreValueHit = 100.0f; // ヒット時

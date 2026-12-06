@@ -18,7 +18,6 @@ public:
 	void Update() override;
 
 	Vector3 GetTranslate() const override { return transform.translate; }
-	void SetInheritedVelocity(const Vector3& inheritedVelocity) override { inheritedVelocity_ = inheritedVelocity; }
 	Vector3 GetPreviousTranslate() const override { return previousTranslate_; }
 	// 拡散角度の設定
 	void SetSpreadAngle(float angleDeg) { spreadAngleDeg_ = angleDeg; }

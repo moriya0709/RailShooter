@@ -14,6 +14,10 @@
         },
         {
             "name": "PLAYER",
+            "score": 73020
+        },
+        {
+            "name": "PLAYER",
             "score": 70499
         },
         {
@@ -35,10 +39,6 @@
         {
             "name": "PLAYER",
             "score": 53249
-        },
-        {
-            "name": "PLAYER",
-            "score": 49050
         }
     ]
 }

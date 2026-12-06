@@ -76,7 +76,6 @@ private:
 
 
 
-	bool isBodyPart_ = false;
 	bool isRackPart_ = false;
 	bool isBarrelPart_ = false;
 

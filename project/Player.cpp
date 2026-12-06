@@ -537,7 +537,6 @@ void Player::UpdateNormal(float deltaTime) {
 	// 弾の更新
 	for (auto& bulletObject : bulletObjects_) {
 		if (auto* bullet = bulletObject->GetComponent<PlayerBullet>()) {
-			bullet->SetInheritedVelocity(launchVelocity_);
 			bullet->SetDeltaTime(deltaTime);
 		}
 		bulletObject->Update();

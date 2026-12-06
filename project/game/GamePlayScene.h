@@ -201,7 +201,10 @@ private:
 
 	// グリッチノイズ
 	bool isGlitch = false; // ON/OFF
-	float glitchIntensity = 1.0f; // 歪みと色ズレの強さ (0.0 ～ 1.0)
+	float glitchIntensity = 0.2f; // 歪みと色ズレの強さ (0.0 ～ 1.0)
+	float glitchWaveSpeed = 10.0f;      // アニメーションの波の速さ (目安: 5.0f 程度)
+	float glitchWaveThreshold = 0.7f;  // エフェクトが止まる境界値 (0.0fにすると常に止まらない)
+
 
 	// カラーグレーディング
 	bool isColorGrading = true;         // ON/OFF

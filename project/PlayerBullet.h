@@ -26,8 +26,6 @@ public:
 	virtual void RemoveTarget(const Enemy* enemy) { (void)enemy; }
 
 	virtual Vector3 GetTranslate() const = 0;
-	// レール移動を含む発射元の現在速度を毎フレーム反映する。
-	virtual void SetInheritedVelocity(const Vector3& inheritedVelocity) = 0;
 	// 高速移動の連続衝突判定に使う、更新前の位置。
 	virtual Vector3 GetPreviousTranslate() const { return GetTranslate(); }
 	virtual void OnCollision() { isDead_ = true; }

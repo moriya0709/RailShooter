@@ -471,6 +471,7 @@ void TitleScene::Update(float deltaTime, [[maybe_unused]] float unscaledDeltaTim
 	PostEffect::GetInstance()->SetDissolveEdgeColor(dissolveEdgeColor);
 	// ランダムノイズ
 	PostEffect::GetInstance()->SetRandomNoise(isRandomNoise);
+	PostEffect::GetInstance()->SetRandomNoiseIntensity(randomNoiseIntensity);
 	// アイブリンク
 	PostEffect::GetInstance()->SetEyeBlink(isEyeBlink);
 	PostEffect::GetInstance()->SetEyeBlinkProgress(eyeBlinkProgress);
@@ -788,6 +789,9 @@ void TitleScene::Update(float deltaTime, [[maybe_unused]] float unscaledDeltaTim
 		// ランダムノイズ
 		if (ImGui::TreeNode("RandomNoise")) {
 			ImGui::Checkbox("OnOff", &isRandomNoise);
+			if (isRandomNoise) {
+				ImGui::DragFloat("randomNoiseIntensity", &randomNoiseIntensity, 0.01f, 0.0f, 1.0f);
+			}
 			ImGui::TreePop();
 		}
 		// アイブリンク
@@ -883,6 +887,7 @@ void TitleScene::Update(float deltaTime, [[maybe_unused]] float unscaledDeltaTim
 		ImGui::Begin("Hierarchy");
 		ImGuiFunction::GetInstance()->TrackDockableWindow("Hierarchy");
 		ImGuiFunction::GetInstance()->DrawMergedWindowTabs("Hierarchy");
+		LevelEditorCommon::DrawObjectTemplates(*level, levelObjects, selectedObject, *railCamera);
 		if (ImGui::Button("Create Empty")) {
 			const std::string objectName = "Empty_" + std::to_string(levelObjects.size() + 1);
 			auto emptyObject = std::make_unique<GameObject>(objectName);

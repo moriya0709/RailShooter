@@ -148,7 +148,8 @@ struct EffectData {
 
 	// ランダムノイズ
 	int isRandomNoise;  // ON/OFF
-	Vector3 pad16;
+	float randomNoiseIntensity; // ノイズの強さ
+	Vector2 pad16;
 
 	// 目を閉じるエフェクト (アイブリンク)
 	int isEyeBlink; // ON/OFF
@@ -309,6 +310,7 @@ public:
 	void SetDissolveEdgeColor(const Vector3& color) { effectData->dissolveEdgeColor = color; }
 	// ランダムノイズ
 	void SetRandomNoise(bool isRandomNoise) { effectData->isRandomNoise = isRandomNoise; }
+	void SetRandomNoiseIntensity(float intensity) { effectData->randomNoiseIntensity = intensity; }
 	// アイブリンク
 	void SetEyeBlink(bool isEyeBlink) { effectData->isEyeBlink = isEyeBlink; }
 	void SetEyeBlinkProgress(float progress) { effectData->eyeBlinkProgress = progress; }

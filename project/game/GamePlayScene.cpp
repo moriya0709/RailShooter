@@ -32,9 +32,11 @@
 #include <filesystem>
 #include <iterator>
 #include <cmath>
+#include <random>
 #if defined(_DEBUG) || defined(USE_IMGUI)
 #include <cstdio>
 #include <unordered_map>
+#include <string>
 namespace {
 	std::unordered_map<const GameObject*, std::string> spawnDiagnosticOwners;
 	float spawnDiagnosticStatusTimer = 0.0f;
@@ -145,6 +147,17 @@ namespace {
 #endif
 
 void GamePlayScene::Initialize() {
+	std::string templateError;
+	if (!errorWindowTemplate_.Load("ErrorWindow", &templateError)) {
+		OutputDebugStringA(("ErrorWindow template: " + templateError + "\n").c_str());
+	}
+	errorWindows_.clear();
+	closingErrorWindows_.clear();
+	nextErrorWindow_ = 0;
+	wasUltActive_ = false;
+	isNoiseFadingOut_ = false;
+	noiseFadeElapsed_ = 0.0f;
+	noiseFadeStartIntensity_ = 0.0f;
 
 	railCamera = std::make_unique<RailCamera>();
 	railCamera->Initialize();
@@ -364,7 +377,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 				"[SpawnDiag] %s status canUpdate=%d objectActive=%d component=%d enabled=%d triggered=%d index=%zu count=%zu railT=%.3f liveEnemies=%zu\n",
 				object->GetName().c_str(), canUpdateSpawners, object->IsActive(), spawner != nullptr,
 				spawner && spawner->IsEnabled(), spawner && spawner->IsDiagnosticTriggered(),
-				spawner ? spawner->GetDiagnosticIndex() : size_t{0}, spawner ? spawner->GetDiagnosticCount() : size_t{0},
+				spawner ? spawner->GetDiagnosticIndex() : size_t{ 0 }, spawner ? spawner->GetDiagnosticCount() : size_t{ 0 },
 				railCamera->GetRailT(), enemies.size());
 			OutputDebugStringA(message);
 		}
@@ -383,11 +396,11 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 
 			// 返ってきた敵をシーンの敵リストに移動
 			for (auto& newEnemy : spawnedEnemies) {
-#if defined(_DEBUG) || defined(USE_IMGUI)
+			#if defined(_DEBUG) || defined(USE_IMGUI)
 				if (levelObject->GetName() == "Spawner_3" || levelObject->GetName() == "Spawner_4") {
 					spawnDiagnosticOwners[newEnemy.get()] = levelObject->GetName();
 				}
-#endif
+			#endif
 				enemies.push_back(std::move(newEnemy));
 			}
 		}
@@ -588,6 +601,142 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 
 #endif
 
+	// 強化状態の更新
+	const bool ultActive = player->IsUltActive();
+	if (ultActive && !wasUltActive_) {
+		isNoiseFadingOut_ = false;
+		isRandomNoise = true;
+		randomNoiseIntensity = 0.4f;
+		errorWindows_.clear();
+		nextErrorWindow_ = 0;
+		static std::mt19937 randomEngine{ std::random_device{}() };
+		for (int i = 0; i < 20; ++i) {
+			auto window = errorWindowTemplate_.Instantiate("UltErrorWindow_" + std::to_string(i + 1));
+			if (!window) break;
+			window->SetActive(false);
+			auto* rect = window->GetComponent<RectTransformComponent>();
+			auto* sprite = window->GetComponent<SpriteRendererComponent>();
+			if (rect && sprite) {
+				const Vector2 size = sprite->GetSize();
+				const Vector2 scale = rect->GetScale();
+				const float halfWidth = (std::min)(960.0f, std::abs(size.x * scale.x) * 0.5f);
+				const float halfHeight = (std::min)(540.0f, std::abs(size.y * scale.y) * 0.5f);
+				std::uniform_real_distribution<float> x(halfWidth, 1920.0f - halfWidth);
+				std::uniform_real_distribution<float> y(halfHeight, 1080.0f - halfHeight);
+				const Vector2 original = rect->GetPosition();
+				const Vector2 position{ x(randomEngine), y(randomEngine) };
+				rect->SetPosition(position);
+				if (auto* easing = window->GetComponent<EasingComponent>()) {
+					for (size_t settingIndex = 0; settingIndex < easing->GetSettings().size(); ++settingIndex) {
+						EasingData setting = easing->GetSettings()[settingIndex];
+						setting.startPosition.x += position.x - original.x;
+						setting.startPosition.y += position.y - original.y;
+						setting.goalPosition.x += position.x - original.x;
+						setting.goalPosition.y += position.y - original.y;
+						if (settingIndex == 0) setting.duration = (std::min)(setting.duration, 0.4f);
+						setting.loop = false;
+						easing->SetSettings(settingIndex, setting);
+					}
+				}
+			}
+			errorWindows_.push_back(std::move(window));
+		}
+	}
+
+	if (ultActive) {
+		if (player->GetUltActiveTimerMax() - player->GetUltActiveTimer() >= 0.5f) {
+			randomNoiseIntensity = 0.1f;
+		}
+
+		PostEffect::GetInstance()->SetGlitch(true);
+		PostEffect::GetInstance()->SetGlitchIntensity(glitchIntensity);
+		PostEffect::GetInstance()->SetGlitchWaveSpeed(glitchWaveSpeed);
+		PostEffect::GetInstance()->SetGlitchWaveThreshold(glitchWaveThreshold);
+
+		for (auto& window : errorWindows_) {
+			if (auto* easing = window->GetComponent<EasingComponent>()) {
+				easing->SetDeltaTime(deltaTime, unscaledDeltaTime);
+			}
+			window->Update();
+		}
+		if (nextErrorWindow_ < errorWindows_.size()) {
+			auto& window = errorWindows_[nextErrorWindow_];
+			auto* easing = window->GetComponent<EasingComponent>();
+			if (!window->IsActive()) {
+				window->SetActive(true);
+				if (easing) {
+					easing->Play(0);
+					easing->SetDeltaTime(0.0f, 0.0f);
+				}
+				window->Update();
+			}
+			if (!easing || easing->IsFinished()) ++nextErrorWindow_;
+		}
+	} else {
+		if (wasUltActive_) {
+			if (!errorWindows_.empty()) {
+				ClosingErrorWindows closing;
+				closing.windows = std::move(errorWindows_);
+				closingErrorWindows_.push_back(std::move(closing));
+			}
+			nextErrorWindow_ = 0;
+			isNoiseFadingOut_ = true;
+			noiseFadeElapsed_ = 0.0f;
+			noiseFadeStartIntensity_ = (std::max)(0.0f, randomNoiseIntensity);
+		}
+		PostEffect::GetInstance()->SetGlitch(false);
+		if (isNoiseFadingOut_) {
+			constexpr float kNoiseFadeDuration = 1.0f;
+			noiseFadeElapsed_ += (std::max)(0.0f, deltaTime);
+			const float progress = (std::min)(noiseFadeElapsed_ / kNoiseFadeDuration, 1.0f);
+			randomNoiseIntensity = noiseFadeStartIntensity_ * (1.0f - progress);
+			if (progress >= 1.0f) {
+				isNoiseFadingOut_ = false;
+				isRandomNoise = false;
+			}
+		}
+	}
+	wasUltActive_ = ultActive;
+
+	// Each finished boost keeps its own closing sequence, including on reactivation.
+	for (auto& closing : closingErrorWindows_) {
+		for (auto& window : closing.windows) {
+			if (auto* easing = window->GetComponent<EasingComponent>()) {
+				easing->SetDeltaTime(deltaTime, unscaledDeltaTime);
+			}
+			window->Update();
+		}
+		while (closing.index < closing.windows.size()) {
+			auto& window = closing.windows[closing.index];
+			if (!window->IsActive()) {
+				++closing.index;
+				continue;
+			}
+			auto* easing = window->GetComponent<EasingComponent>();
+			if (!closing.easingStarted) {
+				if (!easing) {
+					window->SetActive(false);
+					++closing.index;
+					continue;
+				}
+				easing->SetPlaying(false);
+				if (!easing->Play(1)) {
+					window->SetActive(false);
+					++closing.index;
+					continue;
+				}
+				closing.easingStarted = true;
+			}
+			if (easing->IsPlaying(1)) break;
+			window->SetActive(false);
+			closing.easingStarted = false;
+			++closing.index;
+		}
+	}
+	std::erase_if(closingErrorWindows_, [](const ClosingErrorWindows& closing) {
+		return closing.index >= closing.windows.size();
+	});
+
 	auto* scoreObject = GameObject::FindByName("ScoreValueText");
 	auto* comboObject = GameObject::FindByName("ComboText");
 	auto* comboValueObject = GameObject::FindByName("ComboValueText");
@@ -729,15 +878,15 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 		}
 
 		// グリッチノイズ
-		if (isGlitch) {
-			if (glitchIntensity > 0.0f) {
-				glitchIntensity -= 1.0f / fadeTime;
-			} else {
-				isGlitch = false;
-				PostEffect::GetInstance()->SetGlitch(isGlitch);
-			}
-			PostEffect::GetInstance()->SetGlitchIntensity(glitchIntensity);
-		}
+		//if (isGlitch) {
+		//	if (glitchIntensity > 0.0f) {
+		//		glitchIntensity -= 1.0f / fadeTime;
+		//	} else {
+		//		isGlitch = false;
+		//		PostEffect::GetInstance()->SetGlitch(isGlitch);
+		//	}
+		//	PostEffect::GetInstance()->SetGlitchIntensity(glitchIntensity);
+		//}
 
 		if (reticle_3Easing && !reticle_3Easing->IsPlaying() && !StartRailFirst_ && !railCamera->IsRailActive()) {
 			railCamera->StartRail();
@@ -772,11 +921,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 					isStartAction = false;
 					isRadialBlur = false;
 
-					// HUDの演出を非表示にする
-					reticle_1->SetActive(false);
-					reticle_2->SetActive(false);
-					reticle_3->SetActive(false);
-
+				
 					StartFadeIn(isFadeIn, isFadeOut);
 				} else {
 					// フェードアウト
@@ -1153,6 +1298,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 	PostEffect::GetInstance()->SetDissolveEdgeColor(dissolveEdgeColor);
 	// ランダムノイズ
 	PostEffect::GetInstance()->SetRandomNoise(isRandomNoise);
+	PostEffect::GetInstance()->SetRandomNoiseIntensity(randomNoiseIntensity);
 	// 目を閉じるエフェクト (アイブリンク)
 	PostEffect::GetInstance()->SetEyeBlink(isEyeBlink);
 	PostEffect::GetInstance()->SetEyeBlinkProgress(eyeBlinkProgress);
@@ -1467,6 +1613,9 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 		// ランダムノイズ
 		if (ImGui::TreeNode("isRandomNoise")) {
 			ImGui::Checkbox("OnOff", &isRandomNoise);
+			if (isRandomNoise) {
+				ImGui::DragFloat("randomNoiseIntensity", &randomNoiseIntensity, 0.01f, 0.0f, 1.0f);
+			}
 			ImGui::TreePop();
 		}
 		// 目を閉じるエフェクト (アイブリンク)
@@ -1770,6 +1919,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 		ImGui::Begin("Hierarchy");
 		ImGuiFunction::GetInstance()->TrackDockableWindow("Hierarchy");
 		ImGuiFunction::GetInstance()->DrawMergedWindowTabs("Hierarchy");
+		LevelEditorCommon::DrawObjectTemplates(*level, levelObjects, selectedObject, *railCamera);
 		if (ImGui::Button("Create Empty")) {
 			const std::string objectName = "Empty_" + std::to_string(levelObjects.size() + 1);
 			auto emptyObject = std::make_unique<GameObject>(objectName);
@@ -3202,6 +3352,16 @@ void GamePlayScene::Draw2D() {
 			}
 		}
 	}
+	auto drawErrorWindows = [](const auto& windows) {
+		for (const auto& window : windows) {
+			if (!window->IsActive()) continue;
+			if (auto* sprite = window->GetComponent<SpriteRendererComponent>()) {
+				if (sprite->IsEnabled()) sprite->DrawSprite();
+			}
+		}
+	};
+	for (const auto& closing : closingErrorWindows_) drawErrorWindows(closing.windows);
+	drawErrorWindows(errorWindows_);
 }
 
 void GamePlayScene::DrawPostEffectExcluded2D() {

@@ -1,5 +1,6 @@
 #include "Level.h"
 #include "Logger.h"
+#include <stdexcept>
 
 void Level::LoadJson(const std::string fileName) {
 	// jsonファイルのデシリアライズ化
@@ -14,7 +15,7 @@ void Level::LoadJson(const std::string fileName) {
 	file.open(fullpath);
 	// ファイルオープン失敗をチェック
 	if (file.fail()) {
-		assert(0);
+		throw std::runtime_error("Could not open level file: " + fullpath);
 	}
 	
 	nlohmann::json deserialized;

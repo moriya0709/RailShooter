@@ -25,9 +25,9 @@
             "name": "MainCamera",
             "transform": {
                 "rotation": [
-                    0.3262287676334381,
-                    -0.07330919057130814,
-                    -1.2356040477752686
+                    0.2577247619628906,
+                    -0.1991765797138214,
+                    1.787592887878418
                 ],
                 "scaling": [
                     1.0,
@@ -35,9 +35,9 @@
                     1.0
                 ],
                 "translation": [
-                    1097.958740234375,
-                    -470.8964538574219,
-                    370.6560363769531
+                    253.7190399169922,
+                    -295.3399353027344,
+                    183.96066284179688
                 ]
             },
             "type": "EMPTY"
@@ -459,7 +459,7 @@
                     960.0,
                     540.0
                 ],
-                "rotation": 1.0445808172225952,
+                "rotation": 0.21426904201507568,
                 "scale": [
                     1.0,
                     1.0
@@ -474,11 +474,11 @@
                     1.0
                 ],
                 "emissive_color": [
+                    0.0,
                     1.0,
-                    1.0,
-                    1.0
+                    0.0
                 ],
-                "emissive_intensity": 0.0,
+                "emissive_intensity": 1.5,
                 "size": [
                     800.0,
                     800.0
@@ -588,7 +588,7 @@
                     960.0,
                     540.0
                 ],
-                "rotation": 0.20891617238521576,
+                "rotation": 0.042853809893131256,
                 "scale": [
                     0.8000000715255737,
                     0.8000000715255737
@@ -603,11 +603,11 @@
                     1.0
                 ],
                 "emissive_color": [
+                    0.0,
                     1.0,
-                    1.0,
-                    1.0
+                    0.0
                 ],
-                "emissive_intensity": 0.0,
+                "emissive_intensity": 1.5,
                 "size": [
                     800.0,
                     800.0
@@ -717,7 +717,7 @@
                     960.0,
                     540.0
                 ],
-                "rotation": 0.6267485022544861,
+                "rotation": 0.12856143712997437,
                 "scale": [
                     1.0,
                     1.0
@@ -726,17 +726,17 @@
             "sprite_file_name": "Resource/reticle/reticle3.png",
             "sprite_renderer": {
                 "color": [
-                    1.0,
-                    1.0,
-                    1.0,
+                    0.0,
+                    0.5490196347236633,
+                    0.43921568989753723,
                     1.0
                 ],
                 "emissive_color": [
+                    0.0,
                     1.0,
-                    1.0,
-                    1.0
+                    0.0
                 ],
-                "emissive_intensity": 0.0,
+                "emissive_intensity": 1.5,
                 "size": [
                     700.0,
                     700.0
@@ -801,9 +801,9 @@
             "name": "cockpit",
             "transform": {
                 "rotation": [
-                    -0.20873898267745972,
-                    0.20127353072166443,
-                    -1.510186791419983
+                    -0.297420859336853,
+                    0.04507864639163017,
+                    1.5433375835418701
                 ],
                 "scaling": [
                     1.0,
@@ -811,9 +811,9 @@
                     1.0
                 ],
                 "translation": [
-                    1098.022705078125,
-                    -470.6711120605469,
-                    370.6300964355469
+                    270.71820068359375,
+                    -299.0207214355469,
+                    179.37509155273438
                 ]
             },
             "type": "EMPTY"
@@ -8203,11 +8203,11 @@
                     1.0
                 ],
                 "emissive_color": [
+                    0.0,
                     1.0,
-                    1.0,
-                    1.0
+                    0.0
                 ],
-                "emissive_intensity": 0.0,
+                "emissive_intensity": 1.5,
                 "size": [
                     700.0,
                     700.0
@@ -8269,11 +8269,11 @@
                     1.0
                 ],
                 "emissive_color": [
+                    0.0,
                     1.0,
-                    1.0,
-                    1.0
+                    0.0
                 ],
-                "emissive_intensity": 0.0,
+                "emissive_intensity": 1.5,
                 "size": [
                     700.0,
                     700.0
@@ -8335,11 +8335,11 @@
                     1.0
                 ],
                 "emissive_color": [
+                    0.0,
                     1.0,
-                    1.0,
-                    1.0
+                    0.0
                 ],
-                "emissive_intensity": 0.0,
+                "emissive_intensity": 1.5,
                 "size": [
                     700.0,
                     700.0
@@ -8446,13 +8446,13 @@
             "name": "arrow",
             "rect_transform": {
                 "position": [
-                    1136.94384765625,
-                    181.26486206054688
+                    642.9608154296875,
+                    296.1022033691406
                 ],
-                "rotation": -1.1125684976577759,
+                "rotation": -2.485854387283325,
                 "scale": [
-                    0.9921078681945801,
-                    0.9921078681945801
+                    0.9229310154914856,
+                    0.9229310154914856
                 ]
             },
             "sprite_file_name": "Resource/arrow/arrow.png",
@@ -8465,8 +8465,8 @@
                 ],
                 "emissive_color": [
                     1.0,
-                    1.0,
-                    1.0
+                    0.0,
+                    0.0
                 ],
                 "emissive_intensity": 0.0,
                 "size": [
@@ -8533,9 +8533,9 @@
             "name": "FighterJet_Death",
             "transform": {
                 "rotation": [
-                    0.0,
-                    0.24412833154201508,
-                    3.1415927410125732
+                    -0.36277273297309875,
+                    0.34966498613357544,
+                    -2.048203468322754
                 ],
                 "scaling": [
                     0.30000001192092896,
@@ -8543,9 +8543,9 @@
                     0.30000001192092896
                 ],
                 "translation": [
-                    677.3740234375,
-                    -353.72100830078125,
-                    164.83700561523438
+                    777.3185424804688,
+                    -1011.3283081054688,
+                    147.39588928222656
                 ]
             },
             "type": "EMPTY"
@@ -9001,7 +9001,7 @@
             "type": "EMPTY"
         },
         {
-            "active": false,
+            "active": true,
             "components": [
                 "RectTransform",
                 "SpriteRenderer",
@@ -9073,8 +9073,8 @@
             "name": "RockOn_Reticle",
             "rect_transform": {
                 "position": [
-                    852.7950439453125,
-                    531.385986328125
+                    688.7427978515625,
+                    -59.78392028808594
                 ],
                 "rotation": 0.0,
                 "scale": [
@@ -9085,15 +9085,15 @@
             "sprite_file_name": "Resource/reticle/rockon.png",
             "sprite_renderer": {
                 "color": [
-                    0.501960813999176,
-                    0.501960813999176,
                     1.0,
+                    0.0,
+                    0.0,
                     1.0
                 ],
                 "emissive_color": [
                     1.0,
-                    1.0,
-                    1.0
+                    0.0,
+                    0.0
                 ],
                 "emissive_intensity": 0.0,
                 "size": [
@@ -9349,11 +9349,11 @@
                     1.0
                 ],
                 "emissive_color": [
+                    0.0,
                     1.0,
-                    1.0,
-                    1.0
+                    0.0
                 ],
-                "emissive_intensity": 0.0,
+                "emissive_intensity": 1.5,
                 "size": [
                     700.0,
                     700.0
@@ -9415,11 +9415,11 @@
                     1.0
                 ],
                 "emissive_color": [
+                    0.0,
                     1.0,
-                    1.0,
-                    1.0
+                    0.0
                 ],
-                "emissive_intensity": 0.0,
+                "emissive_intensity": 1.5,
                 "size": [
                     700.0,
                     700.0
@@ -9481,11 +9481,11 @@
                     1.0
                 ],
                 "emissive_color": [
+                    0.0,
                     1.0,
-                    1.0,
-                    1.0
+                    0.0
                 ],
-                "emissive_intensity": 0.0,
+                "emissive_intensity": 1.5,
                 "size": [
                     700.0,
                     700.0
@@ -13497,9 +13497,9 @@
                     1.0
                 ],
                 "translation": [
-                    430.7652587890625,
-                    -438.57147216796875,
-                    201.675048828125
+                    70.7339096069336,
+                    -377.5831298828125,
+                    45.132259368896484
                 ]
             },
             "type": "RAIL"
@@ -14212,6 +14212,195 @@
                     444.47100830078125,
                     -536.094970703125,
                     184.30999755859375
+                ]
+            },
+            "type": "EMPTY"
+        },
+        {
+            "active": false,
+            "components": [
+                "RectTransform",
+                "SpriteRenderer",
+                "Easing"
+            ],
+            "easings": [
+                {
+                    "color": true,
+                    "control_point_1": [
+                        0.25,
+                        1.0
+                    ],
+                    "control_point_2": [
+                        0.75,
+                        1.0
+                    ],
+                    "duration": 0.5,
+                    "goal_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.3921568691730499
+                    ],
+                    "goal_position": [
+                        424.0111999511719,
+                        353.2146911621094,
+                        0.0
+                    ],
+                    "goal_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "loop": false,
+                    "play_on_start": true,
+                    "position": false,
+                    "rotation": false,
+                    "scale": false,
+                    "start_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.0
+                    ],
+                    "start_position": [
+                        424.0111999511719,
+                        353.2146911621094,
+                        0.0
+                    ],
+                    "start_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "use_game_time": true
+                },
+                {
+                    "color": true,
+                    "control_point_1": [
+                        0.25,
+                        0.0
+                    ],
+                    "control_point_2": [
+                        0.75,
+                        0.0
+                    ],
+                    "duration": 0.20000000298023224,
+                    "goal_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.0
+                    ],
+                    "goal_position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "loop": false,
+                    "play_on_start": false,
+                    "position": false,
+                    "rotation": false,
+                    "scale": false,
+                    "start_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.3921568691730499
+                    ],
+                    "start_position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "use_game_time": true
+                }
+            ],
+            "group": "PlayerHUD",
+            "name": "ErrorWindow",
+            "rect_transform": {
+                "position": [
+                    424.0111999511719,
+                    353.2146911621094
+                ],
+                "rotation": 0.0,
+                "scale": [
+                    1.0,
+                    1.0
+                ]
+            },
+            "sprite_file_name": "Resource/hud/ErrorWindow.png",
+            "sprite_renderer": {
+                "color": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    0.3921568691730499
+                ],
+                "emissive_color": [
+                    1.0,
+                    0.0,
+                    0.0
+                ],
+                "emissive_intensity": 1.5,
+                "size": [
+                    400.0,
+                    400.0
+                ],
+                "uv_offset": [
+                    0.0,
+                    0.0
+                ],
+                "uv_rotation": 0.0,
+                "uv_scale": [
+                    1.0,
+                    1.0
+                ]
+            },
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    4.0,
+                    0.0,
+                    0.0
                 ]
             },
             "type": "EMPTY"

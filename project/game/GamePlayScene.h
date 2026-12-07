@@ -18,6 +18,7 @@
 #include "PostEffect.h"
 #include "RailCamera.h"
 #include "Level.h"
+#include "LevelObjectFactory.h"
 #include "GameObject.h"
 #include "Player.h"
 #include "Calc.h"
@@ -47,6 +48,19 @@ public:
 	void Finalize() override;
 
 private:
+	ObjectTemplate errorWindowTemplate_;
+	std::vector<std::unique_ptr<GameObject>> errorWindows_;
+	struct ClosingErrorWindows {
+		std::vector<std::unique_ptr<GameObject>> windows;
+		size_t index = 0;
+		bool easingStarted = false;
+	};
+	std::vector<ClosingErrorWindows> closingErrorWindows_;
+	size_t nextErrorWindow_ = 0;
+	bool wasUltActive_ = false;
+	bool isNoiseFadingOut_ = false;
+	float noiseFadeElapsed_ = 0.0f;
+	float noiseFadeStartIntensity_ = 0.0f;
 
 	Transform cameraTransform{
 	   { 1.0f, 1.0f, 1.0f }, // scale
@@ -124,7 +138,7 @@ private:
 	// ブルーム
 	float bloomThreshold = 1.0f;
 	float bloomIntensity = 1.0f;
-	float bloomBlurRadius = 1.0f;
+	float bloomBlurRadius = 3.5f;
 
 	// レンズフレア
 	bool isLensFlare = false;           // レンズフレアのON/OFF
@@ -189,6 +203,7 @@ private:
 
 	// ランダムノイズ
 	bool isRandomNoise = false;  // ON/OFF
+	float randomNoiseIntensity = 0.4f; // ノイズの強さ
 
 	// 目を閉じるエフェクト (アイブリンク)
 	bool isEyeBlink = false; // ON/OFF
@@ -201,9 +216,9 @@ private:
 
 	// グリッチノイズ
 	bool isGlitch = false; // ON/OFF
-	float glitchIntensity = 0.2f; // 歪みと色ズレの強さ (0.0 ～ 1.0)
-	float glitchWaveSpeed = 10.0f;      // アニメーションの波の速さ (目安: 5.0f 程度)
-	float glitchWaveThreshold = 0.7f;  // エフェクトが止まる境界値 (0.0fにすると常に止まらない)
+	float glitchIntensity = 0.1f; // 歪みと色ズレの強さ (0.0 ～ 1.0)
+	float glitchWaveSpeed = 5.0f;      // アニメーションの波の速さ (目安: 5.0f 程度)
+	float glitchWaveThreshold = 0.0f;  // エフェクトが止まる境界値 (0.0fにすると常に止まらない)
 
 
 	// カラーグレーディング

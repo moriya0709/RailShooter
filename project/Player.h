@@ -46,6 +46,9 @@ public:
 	Vector3 GetTranslate() const { return translate_; }
 	bool IsHit() const { return isHit; }
 	bool IsDeath() const { return currentState == Death; }
+	bool IsUltActive() const { return isUltActive; }
+	float GetUltActiveTimer() const { return ultActiveTimer; }
+	float GetUltActiveTimerMax() const { return ultActiveTimerMax; }
 
 	const std::list<PlayerBullet*>& GetBullets() const { return bullets_; }
 
@@ -153,8 +156,8 @@ private:
 
 	// 6連射ミサイル制御用
 	Enemy* previousLockedTarget = nullptr;
-	float lockOnTimer = 0.0f;
-	float requiredLockOnTime = 2.0f;
+	float lockOnTimer = 0.0f; // ロックオン時間の計測
+	float requiredLockOnTime = 2.0f; // ロックオンに必要な時間（秒）
 	int remainingMissiles = 0;
 	float missileBurstTimer = 0.0f;
 	float missileInterval = 0.3f;
@@ -164,6 +167,13 @@ private:
 
 	bool isMoveEnabled_ = true;
 	const float sensitivity = 0.1f;
+
+	// 強化状態
+	float ultGauge = 100.0f;
+	const float ultGaugeMax = 100.0f;
+	bool isUltActive = false;
+	const float ultActiveTimerMax = 10.0f;
+	float ultActiveTimer = ultActiveTimerMax;
 
 	void Move();
 	void UpdateNormal(float deltaTime);

@@ -722,6 +722,7 @@ void SelectScene::Update(float deltaTime, float unscaledDeltaTime) {
 		ImGui::Begin("Hierarchy");
 		ImGuiFunction::GetInstance()->TrackDockableWindow("Hierarchy");
 		ImGuiFunction::GetInstance()->DrawMergedWindowTabs("Hierarchy");
+		LevelEditorCommon::DrawObjectTemplates(*level, levelObjects, selectedObject, *railCamera);
 		if (ImGui::Button("Create Empty")) {
 			const std::string objectName = "Empty_" + std::to_string(levelObjects.size() + 1);
 			auto emptyObject = std::make_unique<GameObject>(objectName);

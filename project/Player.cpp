@@ -348,7 +348,7 @@ void Player::Move() {
 		bulletCoolTime -= deltaTime_;
 	}
 
-	// 弾の生成
+	// 弾の生成(通常)
 	if (input->IsMouseButtonPressed(0) && bulletCoolTime <= 0.0f) {
 		Camera* camera = CameraManager::GetInstance()->GetActiveCamera();
 		Matrix4x4 cameraWorld = camera->GetWorldMatrix();
@@ -384,7 +384,10 @@ void Player::Move() {
 
 		isNextNormalRight = !isNextNormalRight;
 		bulletCoolTime = kBulletCoolTime;
-	} else if (input->IsMouseButtonPressed(1)) {
+	}
+	
+	// 弾の生成(ミサイル)
+	if (input->IsMouseButtonPressed(1)) {
 		if (lockOnTimer >= requiredLockOnTime && lockedTarget != nullptr) {
 			remainingMissiles = 6;
 			missileBurstTimer = 0.0f;
@@ -394,6 +397,18 @@ void Player::Move() {
 		}
 		bulletCoolTime = kBulletCoolTime;
 	}
+
+	// 強化状態の発動
+	if (input->IsMouseButtonPressed(0) && input->IsMouseButtonPressed(1)) {
+		if (ultGauge >= ultGaugeMax) {
+			if (!isUltActive) {
+				isUltActive = true;
+				ultGauge = 0;
+				requiredLockOnTime = 0.0f;
+			}
+		}
+	}
+
 }
 
 void Player::UpdateNormal(float deltaTime) {
@@ -404,6 +419,16 @@ void Player::UpdateNormal(float deltaTime) {
 		isHit = true;
 	} else {
 		isHit = false;
+	}
+
+	// 強化状態
+	if (isUltActive) {
+		ultActiveTimer -= deltaTime;
+		if (ultActiveTimer <= 0.0f) {
+			isUltActive = false;
+			ultActiveTimer = ultActiveTimerMax;
+			requiredLockOnTime = 2.0f;
+		}
 	}
 
 	// ロックオン時間と敵速度の計測

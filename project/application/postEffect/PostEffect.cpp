@@ -225,6 +225,7 @@ void PostEffect::Initialize(DirectXCommon* dxCommon, WindowAPI* windowAPI, SrvMa
 	effectData->dissolveEdgeColor = { 1.0f,1.0f,1.0f }; // ディゾルブのエッジの色
 	// ランダムノイズ
 	effectData->isRandomNoise = false; // ランダムノイズON/OFF
+	effectData->randomNoiseIntensity = 0.1f; // ノイズの強さ
 	// アイブリンク
 	effectData->isEyeBlink = false; // アイブリンクON/OFF
 	effectData->eyeBlinkProgress = 0.0f; // アイブリンクの進行度

@@ -36,6 +36,27 @@
 
 namespace LevelEditorCommon {
 
+void DrawRadialGaugeInspector(SpriteRendererComponent& sprite, ObjectData* objectData) {
+#ifdef USE_IMGUI
+	RadialGaugeData gauge = sprite.GetRadialGauge();
+	bool changed = ImGui::Checkbox("Radial Gauge", &gauge.enabled);
+	if (gauge.enabled) {
+		changed |= ImGui::SliderFloat("Gauge Progress", &gauge.progress, 0.0f, 1.0f);
+		changed |= ImGui::SliderFloat("Gauge Inner Radius", &gauge.innerRadius, 0.0f, 0.99f);
+		changed |= ImGui::DragFloat("Gauge Start (degrees)", &gauge.startDegrees, 1.0f);
+		changed |= ImGui::SliderFloat("Gauge Arc (degrees)", &gauge.sweepDegrees, 0.0f, 360.0f);
+		changed |= ImGui::Checkbox("Gauge Clockwise", &gauge.clockwise);
+		ImGui::TextDisabled("Uses sprite Color; texture is ignored while enabled.");
+	}
+	if (changed) {
+		sprite.SetRadialGauge(gauge);
+		if (objectData) objectData->radialGauge = sprite.GetRadialGauge();
+	}
+#else
+	(void)sprite; (void)objectData;
+#endif
+}
+
 void DrawObjectTemplates(Level& level, std::vector<std::unique_ptr<GameObject>>& levelObjects,
 	GameObject*& selectedObject, RailCamera& railCamera) {
 #ifdef USE_IMGUI
@@ -385,6 +406,13 @@ void UpdateEnemyCollisions(Player& player,
 						hitParticle->Emit(3);
 					}
 
+				}
+
+				// ultゲージ増加
+				if (enemy->IsDead()) {
+					if (!player.IsUltActive()) {
+						player.AddUltPoint(10.0f);
+					}
 				}
 			}
 		}

@@ -32,7 +32,19 @@ void SpriteRendererComponent::Update() {
 		emissiveColor_.z * emissiveIntensity_ });
 	sprite_->SetColor(color_);
 	sprite_->SetUVTransform(uvScale_, uvRotation_, uvOffset_);
+	sprite_->SetRadialGauge(radialGauge_);
 	sprite_->Update();
+}
+
+void SpriteRendererComponent::SetRadialGauge(const RadialGaugeData& gauge) {
+	radialGauge_ = gauge;
+	radialGauge_.progress = std::clamp(gauge.progress, 0.0f, 1.0f);
+	radialGauge_.innerRadius = std::clamp(gauge.innerRadius, 0.0f, 0.99f);
+	radialGauge_.sweepDegrees = std::clamp(gauge.sweepDegrees, 0.0f, 360.0f);
+}
+
+void SpriteRendererComponent::SetRadialGaugeProgress(float progress) {
+	radialGauge_.progress = std::clamp(progress, 0.0f, 1.0f);
 }
 
 void SpriteRendererComponent::DrawSprite() {

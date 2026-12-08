@@ -32,6 +32,9 @@ public:
 	const Vector2& GetUVOffset() const { return uvOffset_; }
 	void SetUVRotation(float rotation) { uvRotation_ = rotation; }
 	float GetUVRotation() const { return uvRotation_; }
+	void SetRadialGauge(const RadialGaugeData& gauge);
+	const RadialGaugeData& GetRadialGauge() const { return radialGauge_; }
+	void SetRadialGaugeProgress(float progress);
 
 private:
 	// 初期化後にのみ有効。GameObject の寿命とともに Sprite も破棄される。
@@ -44,4 +47,5 @@ private:
 	Vector2 uvScale_ = { 1.0f, 1.0f };
 	Vector2 uvOffset_ = { 0.0f, 0.0f };
 	float uvRotation_ = 0.0f;
+	RadialGaugeData radialGauge_;
 };

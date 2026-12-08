@@ -1,5 +1,7 @@
 #include "Sprite.hlsli"
 
+#include "RadialGauge.hlsli"
+
 struct Material
 {
     float4 color;
@@ -8,6 +10,10 @@ struct Material
     float4x4 uvTransform;
     float3 emissive;
     float pad2;
+    float4 gauge;
+    float gaugeSweep;
+    float gaugeDirection;
+    float2 gaugePadding;
 };
 
 ConstantBuffer<Material> gMaterial : register(b0);
@@ -17,7 +23,10 @@ SamplerState gSampler : register(s0);
 float4 main(VertexShaderOutput input) : SV_TARGET
 {
     const float2 uv = mul(float4(input.texcoord, 0.0f, 1.0f), gMaterial.uvTransform).xy;
-    const float alpha = gMaterial.color.a * gTexture.Sample(gSampler, uv).a;
+    const float coverage = gMaterial.gauge.x > 0.5f
+        ? RadialGaugeCoverage(input.texcoord, gMaterial.gauge, gMaterial.gaugeSweep, gMaterial.gaugeDirection)
+        : gTexture.Sample(gSampler, uv).a;
+    const float alpha = gMaterial.color.a * coverage;
     clip(alpha - 0.001f);
     // 文字の透明度をそのままマスク値にする。背景の透明領域は0のまま、
     // アンチエイリアス境界だけを自然に補間できる。

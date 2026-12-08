@@ -27,7 +27,7 @@ private:
 		{ 0.0f, 0.0f, 0.0f }  // translate
 	};
 
-	float width = 0.1f; // 弾の幅
+	float width = 0.5f; // 弾の幅
 	float trailMaxLifeTime = 0.1f; // トレイルの寿命
 	Vector3 velocity = { 0.0f, 0.0f, 10.0f }; // 弾の速度
 	float speed = kSpeedPerSecond / 60.0f; // 弾の移動速度（60 FPS 換算）

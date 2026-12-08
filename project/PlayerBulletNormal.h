@@ -40,7 +40,7 @@ private:
 	{ 1.0f, 1.0f, 1.0f }  // scale
 	};
 	Vector3 previousTranslate_ = { 0.0f, 0.0f, 0.0f };
-	float width = 0.1f; // 弾の幅
+	float width = 0.5f; // 弾の幅
 	float trailMaxLifeTime = 0.1f; // トレイルの寿命
 	Vector3 velocity = { 0.0f, 0.0f, 30.0f }; // 弾の速度
 	Vector3 projectileVelocity_ = { 0.0f, 0.0f, 0.5f };

@@ -222,16 +222,16 @@ private:
 
 
 	// カラーグレーディング
-	bool isColorGrading = true;         // ON/OFF
+	bool isColorGrading = false;         // ON/OFF
 	float cgExposure = 0.0f;           // 露出 (デフォルト: 0.0f / -2.0f ～ 2.0f)
 	float cgContrast = 1.0f;           // コントラスト (デフォルト: 1.0f / 0.0f ～ 2.0f)
 	float cgSaturation = 1.0f;         // 彩度 (デフォルト: 1.0f / 0.0f ～ 2.0f)
 	float cgTemperature = 0.0f;        // 色温度 (デフォルト: 0.0f / -1.0f ～ 1.0f)
 	float cgTint = 0.0f;               // 色合い (デフォルト: 0.0f / -1.0f ～ 1.0f)
-	Vector3 cgColorFilter = { 0.6f, 1.0f, 0.6f };;      // カラーフィルター (デフォルト: 1.0f, 1.0f, 1.0f)
+	Vector3 cgColorFilter = { 0.6f, 1.0f, 0.6f };     // カラーフィルター (デフォルト: 1.0f, 1.0f, 1.0f)
 
 	// CRTエフェクト
-	bool isCRT = true;                  // ON/OFF
+	bool isCRT = false;                  // ON/OFF
 	float crtCurvature = 0.2f;         // 画面の湾曲の強さ (目安: 0.15f ～ 0.35f)
 	float crtScanlineIntensity = 0.3f; // 走査線の濃さ (0.0f ～ 1.0f / 目安: 0.3f)
 	float crtScanlineCount = 360.0f;     // 走査線の本数 (目安: 240.0f ～ 480.0f)
@@ -242,7 +242,7 @@ private:
 
 	// レイマーチング
 	//float rayMarchingTime = 0.0f; ;
-	Vector3 rayMarchingSunDir = { -0.13f, -1.0f, -1.0f };
+	Vector3 rayMarchingSunDir = { -0.13f, -0.15f, 1.0f };
 	float rayMarchingCloudCoverage = 0.16f;
 	float rayMarchingCloudBottom = 5000.0f;
 	float rayMarchingCloudTop = 4000.0f;
@@ -358,6 +358,12 @@ private:
 	bool isDebrisActive = false;
 	float debrisActiveTime = 0.0f;
 
+	// 強化状態
+	// カラーグレーディング
+	Vector3 colorFadeStart_ = { 0.6f, 1.0f, 0.6f };
+	Vector3 colorFadeTarget_ = { 0.6f, 1.0f, 0.6f };
+	float colorFadeElapsed_ = 0.0f;
+	bool isColorFading_ = false;
 
 	// レベルデータからオブジェクト生成、配置
 	void CreateLevel();

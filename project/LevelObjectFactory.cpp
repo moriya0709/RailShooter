@@ -155,6 +155,7 @@ void LevelObjectFactory::CreateObjects(std::vector<ObjectData>& objectDataList,
 					ConfigureRectTransform(*gameObject, objectData);
 				}
 				auto* spriteRenderer = gameObject->AddComponent<SpriteRendererComponent>();
+				spriteRenderer->SetRadialGauge(objectData.radialGauge);
 				spriteRenderer->SetTexture(objectData.sprite_file_name.empty() ? "Resource/title/title.png" : objectData.sprite_file_name);
 				spriteRenderer->SetSize(objectData.spriteSize);
 				spriteRenderer->SetEmissive(objectData.spriteEmissiveColor, objectData.spriteEmissiveIntensity);

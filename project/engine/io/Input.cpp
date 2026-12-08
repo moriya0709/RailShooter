@@ -104,7 +104,9 @@ void Input::Update() {
 	mouseScreenY = pos.y;
 
 	// マウスボタン
-   // 現在の状態をクリアしてから取得
+	// 前フレームの状態を保存
+	mouseStatePre = mouseState;
+	// 現在の状態をクリアしてから取得
 	ZeroMemory(&mouseState, sizeof(mouseState));
 
 	HRESULT hr = mouse->GetDeviceState(sizeof(DIMOUSESTATE), &mouseState);
@@ -112,6 +114,19 @@ void Input::Update() {
 		// フォーカスが外れた場合は再取得を試みる
 		mouse->Acquire();
 		mouse->GetDeviceState(sizeof(DIMOUSESTATE), &mouseState);
+	}
+
+	// 各ボタンの押下経過フレームを更新
+	for (int i = 0; i < 4; i++) {
+		if (mouseState.rgbButtons[i] & 0x80) {
+			if (mousePressFrames[i] == -1) {
+				mousePressFrames[i] = 0; // 押された瞬間は 0
+			} else {
+				mousePressFrames[i]++;     // 押しっぱなしならカウント増加
+			}
+		} else {
+			mousePressFrames[i] = -1;    // 離されたら -1 にリセット
+		}
 	}
 
 	// ゲームパッドの状態を取得
@@ -209,6 +224,32 @@ bool Input::IsMouseButtonPressed(int button) {
 		return true;
 	}
 	return false;
+}
+
+// マウスボタンが押された瞬間かどうか
+bool Input::TriggerMouseButton(int button) {
+	if (button < 0 || button >= 4) return false;
+
+	if ((mouseState.rgbButtons[button] & 0x80) && !(mouseStatePre.rgbButtons[button] & 0x80)) {
+		return true;
+	}
+	return false;
+}
+
+bool Input::TriggerMouseSimultaneous(int buttonA, int buttonB, int graceFrames) {
+	if (buttonA < 0 || buttonA >= 4 || buttonB < 0 || buttonB >= 4) return false;
+
+	int frameA = mousePressFrames[buttonA];
+	int frameB = mousePressFrames[buttonB];
+
+	// どちらのボタンも押されていない（-1）なら成立しない
+	if (frameA < 0 || frameB < 0) return false;
+
+	// 「Aが今押された瞬間(0)で、Bが猶予フレーム以内」または「Bが今押された瞬間(0)で、Aが猶予フレーム以内」
+	bool triggerAWithB = (frameA == 0 && frameB <= graceFrames);
+	bool triggerBWithA = (frameB == 0 && frameA <= graceFrames);
+
+	return triggerAWithB || triggerBWithA;
 }
 
 // ゲームパッドのボタンが押されたかどうか

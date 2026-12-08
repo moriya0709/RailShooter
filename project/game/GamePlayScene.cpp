@@ -550,67 +550,24 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 		object->Update();
 	}
 
-	// *当たり判定の線* //
-	// 毎フレーム描画前に前フレームの線データをクリア
-	debugLineNormal->Clear();
-	debugLineHit->Clear();
-#if defined(ENABLE_PATH_DEBUG_VISUALS)
-	pathDebugLine->Clear();
-	AddSpawnerPathDebugLines(*pathDebugLine, levelObjects);
-#endif
-#ifdef _DEBUG
-	// プレイヤーの当たり判定を登録
-	if (player->IsHit()) {
-		DrawOBB(debugLineHit.get(), LevelEditorCommon::GetColliderOBB(playerObject, player->GetOBB())); // 赤用のバッファに追加
-	} else {
-		DrawOBB(debugLineNormal.get(), LevelEditorCommon::GetColliderOBB(playerObject, player->GetOBB())); // 緑用のバッファに追加
-	}
-
-	// 敵キャラクターの当たり判定も一括登録可能
-	for (const auto& enemyObject : enemies) {
-		auto* enemy = enemyObject->GetComponent<Enemy>();
-		if (!enemy) continue;
-		if (enemy->IsHit()) {
-			DrawOBB(debugLineHit.get(), LevelEditorCommon::GetColliderOBB(enemyObject.get(), enemy->GetOBB())); // 赤用のバッファに追加
-		} else {
-			DrawOBB(debugLineNormal.get(), LevelEditorCommon::GetColliderOBB(enemyObject.get(), enemy->GetOBB())); // 緑用のバッファに追加
-		}
-	}
-
-	// Empty に追加した Collider も緑のOBBラインで表示する。
-	for (const auto& levelObject : levelObjects) {
-		const auto* collider = levelObject->GetComponent<ColliderComponent>();
-		if (!collider || !collider->IsEnabled() || !levelObject->IsActive()) {
-			continue;
-		}
-		DrawOBB(debugLineNormal.get(), collider->GetOBB());
-	}
-
-	// 弾の当たり判定
-	for (const auto& bullet : player->GetBullets()) {
-		DrawOBB(debugLineNormal.get(), bullet->GetOBB());
-	}
-
-	for (const auto& enemyObject : enemies) {
-		auto* enemy = enemyObject->GetComponent<Enemy>();
-		if (!enemy) continue;
-		for (const auto& bullet : enemy->GetBullets()) {
-			DrawOBB(debugLineNormal.get(), bullet->GetOBB());
-		}
-	}
-
-#endif
-
 	// 強化状態の更新
 	const bool ultActive = player->IsUltActive();
 	if (ultActive && !wasUltActive_) {
+		colorFadeStart_ = cgColorFilter;
+		colorFadeTarget_ = ultActive
+			? Vector3{ 1.0f, 0.6f, 0.6f }  // 強化中：赤系
+		: Vector3{ 0.6f, 1.0f, 0.6f }; // 通常時：緑系
+
+		colorFadeElapsed_ = 0.0f;
+		isColorFading_ = true;
+
 		isNoiseFadingOut_ = false;
 		isRandomNoise = true;
 		randomNoiseIntensity = 0.4f;
 		errorWindows_.clear();
 		nextErrorWindow_ = 0;
 		static std::mt19937 randomEngine{ std::random_device{}() };
-		for (int i = 0; i < 20; ++i) {
+		for (int i = 0; i < 10; ++i) {
 			auto window = errorWindowTemplate_.Instantiate("UltErrorWindow_" + std::to_string(i + 1));
 			if (!window) break;
 			window->SetActive(false);
@@ -645,7 +602,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 
 	if (ultActive) {
 		if (player->GetUltActiveTimerMax() - player->GetUltActiveTimer() >= 0.5f) {
-			randomNoiseIntensity = 0.1f;
+			randomNoiseIntensity = 0.05f;
 		}
 
 		PostEffect::GetInstance()->SetGlitch(true);
@@ -683,6 +640,14 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 			isNoiseFadingOut_ = true;
 			noiseFadeElapsed_ = 0.0f;
 			noiseFadeStartIntensity_ = (std::max)(0.0f, randomNoiseIntensity);
+		
+			colorFadeStart_ = cgColorFilter;
+			colorFadeTarget_ = ultActive
+				? Vector3{ 1.0f, 0.6f, 0.6f }  // 強化中：赤系
+				: Vector3{ 0.6f, 1.0f, 0.6f }; // 通常時：緑系
+
+			colorFadeElapsed_ = 0.0f;
+			isColorFading_ = true;
 		}
 		PostEffect::GetInstance()->SetGlitch(false);
 		if (isNoiseFadingOut_) {
@@ -690,12 +655,43 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 			noiseFadeElapsed_ += (std::max)(0.0f, deltaTime);
 			const float progress = (std::min)(noiseFadeElapsed_ / kNoiseFadeDuration, 1.0f);
 			randomNoiseIntensity = noiseFadeStartIntensity_ * (1.0f - progress);
+			
+			// カラーグレーディング変化
+			const Vector3 startColor = { 1.0f, 0.6f, 0.6f };
+			const Vector3 endColor = { 0.6f, 1.0f, 0.6f };
+
+			cgColorFilter = {
+				startColor.x + (endColor.x - startColor.x) * progress,
+				startColor.y + (endColor.y - startColor.y) * progress,
+				startColor.z + (endColor.z - startColor.z) * progress
+			};
+			
 			if (progress >= 1.0f) {
 				isNoiseFadingOut_ = false;
 				isRandomNoise = false;
 			}
 		}
 	}
+
+	if (isColorFading_) {
+		constexpr float kColorFadeDuration = 1.0f;
+
+		colorFadeElapsed_ += (std::max)(0.0f, deltaTime);
+		const float t = (std::min)(colorFadeElapsed_ / kColorFadeDuration, 1.0f);
+
+		cgColorFilter = {
+			colorFadeStart_.x + (colorFadeTarget_.x - colorFadeStart_.x) * t,
+			colorFadeStart_.y + (colorFadeTarget_.y - colorFadeStart_.y) * t,
+			colorFadeStart_.z + (colorFadeTarget_.z - colorFadeStart_.z) * t
+		};
+
+		if (t >= 1.0f) {
+			isColorFading_ = false;
+		}
+	}
+
+	wasUltActive_ = ultActive; // 既存の行
+
 	wasUltActive_ = ultActive;
 
 	// Each finished boost keeps its own closing sequence, including on reactivation.
@@ -2171,6 +2167,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 				auto* spriteRenderer = copyObject->AddComponent<SpriteRendererComponent>();
 				spriteRenderer->SetTexture(copyData.sprite_file_name.empty() ? "Resource/title/title.png" : copyData.sprite_file_name);
 				spriteRenderer->SetSize(copyData.spriteSize);
+				spriteRenderer->SetRadialGauge(copyData.radialGauge);
 				spriteRenderer->SetEmissive(copyData.spriteEmissiveColor, copyData.spriteEmissiveIntensity);
 				spriteRenderer->SetColor(copyData.spriteColor);
 				spriteRenderer->SetUVScale(copyData.spriteUVScale);
@@ -2668,6 +2665,9 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 
 			if (auto* spriteRenderer = selectedObject->GetComponent<SpriteRendererComponent>()) {
 				if (ImGui::CollapsingHeader("Sprite Renderer", ImGuiTreeNodeFlags_DefaultOpen)) {
+					LevelEditorCommon::DrawRadialGaugeInspector(*spriteRenderer,
+						selectedIndex >= 0 && static_cast<size_t>(selectedIndex) < level->GetLevelData()->objects.size()
+						? &level->GetLevelData()->objects[selectedIndex] : nullptr);
 					bool enabled = spriteRenderer->IsEnabled();
 					if (ImGui::Checkbox("Enabled##SpriteRenderer", &enabled)) {
 						spriteRenderer->SetEnabled(enabled);
@@ -3927,6 +3927,7 @@ void GamePlayScene::CreateLevel() {
 				auto* spriteRenderer = gameObject->AddComponent<SpriteRendererComponent>();
 				spriteRenderer->SetTexture(objectData.sprite_file_name.empty() ? "Resource/title/title.png" : objectData.sprite_file_name);
 				spriteRenderer->SetSize(objectData.spriteSize);
+				spriteRenderer->SetRadialGauge(objectData.radialGauge);
 				spriteRenderer->SetEmissive(objectData.spriteEmissiveColor, objectData.spriteEmissiveIntensity);
 				spriteRenderer->SetColor(objectData.spriteColor);
 				spriteRenderer->SetUVScale(objectData.spriteUVScale);

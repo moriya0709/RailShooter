@@ -140,6 +140,15 @@ void Level::LoadJson(const std::string fileName) {
 			}
 			if (object.contains("sprite_renderer")) {
 				const auto& spriteRenderer = object["sprite_renderer"];
+				if (spriteRenderer.contains("radial_gauge") && spriteRenderer["radial_gauge"].is_object()) {
+					const auto& gauge = spriteRenderer["radial_gauge"];
+					newData.radialGauge.enabled = gauge.value("enabled", false);
+					newData.radialGauge.progress = std::clamp(gauge.value("progress", 1.0f), 0.0f, 1.0f);
+					newData.radialGauge.innerRadius = std::clamp(gauge.value("inner_radius", 0.7f), 0.0f, 0.99f);
+					newData.radialGauge.startDegrees = gauge.value("start_degrees", 0.0f);
+					newData.radialGauge.sweepDegrees = std::clamp(gauge.value("sweep_degrees", 360.0f), 0.0f, 360.0f);
+					newData.radialGauge.clockwise = gauge.value("clockwise", true);
+				}
 				newData.spriteEmissiveIntensity = spriteRenderer.value("emissive_intensity", newData.spriteEmissiveIntensity);
 				if (spriteRenderer.contains("size") && spriteRenderer["size"].is_array() && spriteRenderer["size"].size() == 2) {
 					newData.spriteSize = { spriteRenderer["size"][0].get<float>(), spriteRenderer["size"][1].get<float>() };
@@ -533,6 +542,11 @@ void Level::SaveJson(const std::string fileName) {
 		}
 		if (std::find(obj.components.begin(), obj.components.end(), "SpriteRenderer") != obj.components.end()) {
 			newObjJson["sprite_renderer"]["size"] = { obj.spriteSize.x, obj.spriteSize.y };
+			newObjJson["sprite_renderer"]["radial_gauge"] = {
+				{ "enabled", obj.radialGauge.enabled }, { "progress", obj.radialGauge.progress },
+				{ "inner_radius", obj.radialGauge.innerRadius }, { "start_degrees", obj.radialGauge.startDegrees },
+				{ "sweep_degrees", obj.radialGauge.sweepDegrees }, { "clockwise", obj.radialGauge.clockwise }
+			};
 			newObjJson["sprite_renderer"]["emissive_color"] = { obj.spriteEmissiveColor.x, obj.spriteEmissiveColor.y, obj.spriteEmissiveColor.z };
 			newObjJson["sprite_renderer"]["emissive_intensity"] = obj.spriteEmissiveIntensity;
 			newObjJson["sprite_renderer"]["color"] = { obj.spriteColor.x, obj.spriteColor.y, obj.spriteColor.z, obj.spriteColor.w };

@@ -136,9 +136,11 @@ void Player::UpdateReticle() {
 	reticleSize.y = Lerp(reticleSize.y, targetReticleSize.y, reticleT);
 
 	const bool isLockedOn = (lockOnTimer >= requiredLockOnTime && lockedTarget != nullptr);
-	const Vector4 reticleColor = isLockedOn
-		? Vector4{ 1.0f, 0.0f, 0.0f, 1.0f }
-	: Vector4{ 0.25f, 0.549f, 0.439f, 1.0f };
+	
+	Vector4 reticleColor = { 1.0f, 1.0f, 1.0f, 1.0f };
+	if(isLockedOn){
+		reticleColor = { 1.0f, 0.0f, 0.0f, 1.0f };
+	}
 
 	if (reticleTransform[2]) {
 		constexpr Vector2 kReticle2BaseSize = { 700.0f, 700.0f };
@@ -399,11 +401,11 @@ void Player::Move() {
 	}
 
 	// 強化状態の発動
-	if (input->IsMouseButtonPressed(0) && input->IsMouseButtonPressed(1)) {
-		if (ultGauge >= ultGaugeMax) {
+	if (input->TriggerMouseSimultaneous(0, 1)) {
+		if (ultPoint >= ultPointMax) {
 			if (!isUltActive) {
 				isUltActive = true;
-				ultGauge = 0;
+				ultPoint = 0;
 				requiredLockOnTime = 0.0f;
 			}
 		}
@@ -585,6 +587,52 @@ void Player::UpdateNormal(float deltaTime) {
 			baseRot.y + cockpitLocalRotate_.y,
 			baseRot.z + cockpitLocalRotate_.z
 			});
+	}
+
+	// ゲージ更新
+	// hp
+	float hpRatio = static_cast<float>(hp_) / static_cast<float>(kHpMax_);
+	hpGauge_ = (std::max)(hpRatio, hpGauge_ - hpGaugeSpeed * deltaTime);
+	if (auto* object = GameObject::FindByName("HpGauge")) {
+		if (auto* sprite = object->GetComponent<SpriteRendererComponent>()) {
+			sprite->SetRadialGaugeProgress(hpGauge_);
+		}
+	}
+	// ダメージ
+	if (!isHit) {
+		hpDamage_ = (std::max)(hpRatio, hpDamage_ - hpGaugeSpeed * deltaTime);
+		if (auto* object = GameObject::FindByName("HpGauge_Damage")) {
+			if (auto* sprite = object->GetComponent<SpriteRendererComponent>()) {
+				sprite->SetRadialGaugeProgress(hpDamage_);
+			}
+		}
+	}
+
+	// ult
+	float ultRatio = static_cast<float>(ultPoint) / static_cast<float>(ultPointMax);
+	const float step = ultGaugeSpeed * deltaTime;
+
+	if (ultGauge_ < ultRatio) {
+		// 増加：目標値を超えないようにする
+		ultGauge_ = (std::min)(ultRatio, ultGauge_ + step);
+	} else {
+		// 減少：目標値を下回らないようにする
+		ultGauge_ = (std::max)(ultRatio, ultGauge_ - step);
+	}
+
+	if (auto* object = GameObject::FindByName("UltGauge")) {
+		if (auto* sprite = object->GetComponent<SpriteRendererComponent>()) {
+			sprite->SetRadialGaugeProgress(ultGauge_);
+
+			// ultゲージが満タンの時に赤く光らせる
+			if (ultGauge_ >= 1.0f) {
+				ultMaxEmiisive_ = 20.0f;
+			} else {
+				ultMaxEmiisive_ = 0.0f;
+			}
+
+			sprite->SetEmissive({ 1.0f, 0.0f, 0.0f }, ultMaxEmiisive_);
+		}
 	}
 
 	if (GetGameObject()) {

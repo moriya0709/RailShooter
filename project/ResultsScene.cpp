@@ -1079,6 +1079,7 @@ void ResultsScene::Update(float deltaTime, [[maybe_unused]] float unscaledDeltaT
 				auto* spriteRenderer = copyObject->AddComponent<SpriteRendererComponent>();
 				spriteRenderer->SetTexture(copyData.sprite_file_name.empty() ? "Resource/title/title.png" : copyData.sprite_file_name);
 				spriteRenderer->SetSize(copyData.spriteSize);
+				spriteRenderer->SetRadialGauge(copyData.radialGauge);
 				spriteRenderer->SetEmissive(copyData.spriteEmissiveColor, copyData.spriteEmissiveIntensity);
 				spriteRenderer->SetColor(copyData.spriteColor);
 				spriteRenderer->SetUVScale(copyData.spriteUVScale);
@@ -1570,6 +1571,9 @@ void ResultsScene::Update(float deltaTime, [[maybe_unused]] float unscaledDeltaT
 
 			if (auto* spriteRenderer = selectedObject->GetComponent<SpriteRendererComponent>()) {
 				if (ImGui::CollapsingHeader("Sprite Renderer", ImGuiTreeNodeFlags_DefaultOpen)) {
+					LevelEditorCommon::DrawRadialGaugeInspector(*spriteRenderer,
+						selectedIndex >= 0 && static_cast<size_t>(selectedIndex) < level->GetLevelData()->objects.size()
+						? &level->GetLevelData()->objects[selectedIndex] : nullptr);
 					bool enabled = spriteRenderer->IsEnabled();
 					if (ImGui::Checkbox("Enabled##SpriteRenderer", &enabled)) {
 						spriteRenderer->SetEnabled(enabled);

@@ -165,7 +165,8 @@ struct EffectData
     
     // ランダムノイズ
     int isRandomNoise; // ON/OFF
-    float3 pad16;
+    float randomNoiseIntensity; // ノイズの強さ
+    float2 pad16;
     
     // 目を閉じるエフェクト (アイブリンク)
     int isEyeBlink; // ON/OFF
@@ -326,7 +327,7 @@ float4 main(VSOutput input) : SV_TARGET
         // ランダムノイズ
         if (gEffectData.isRandomNoise)
         {
-            color = RandomNoise(input.uv, gEffectData.time);
+            color += RandomNoise(input.uv, gEffectData.time, gEffectData.randomNoiseIntensity);
         }
         
         // フルスクリーン色収差

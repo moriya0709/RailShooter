@@ -11,9 +11,16 @@ class Level;
 class Player;
 class ColliderComponent;
 class ModelRendererComponent;
+class SpriteRendererComponent;
+class RailCamera;
 struct OBB;
 
 namespace LevelEditorCommon {
+
+void DrawRadialGaugeInspector(SpriteRendererComponent& sprite, ObjectData* objectData);
+
+void DrawObjectTemplates(Level& level, std::vector<std::unique_ptr<GameObject>>& levelObjects,
+	GameObject*& selectedObject, RailCamera& railCamera);
 
 // Shared toolbar for every level-editing scene. Keeping it here prevents UI drift.
 void DrawToolbar(Level& level, const std::vector<std::unique_ptr<GameObject>>& levelObjects,

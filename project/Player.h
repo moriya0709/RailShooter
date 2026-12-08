@@ -15,6 +15,7 @@
 #include "SpriteRendererComponent.h"
 #include "EasingComponent.h"
 #include "TransformComponent.h"
+#include <algorithm>
 
 // プレイヤーの操作入力値 (-1.0 ～ 1.0)
 struct PlayerInput {
@@ -46,6 +47,11 @@ public:
 	Vector3 GetTranslate() const { return translate_; }
 	bool IsHit() const { return isHit; }
 	bool IsDeath() const { return currentState == Death; }
+	bool IsUltActive() const { return isUltActive; }
+	float GetUltActiveTimer() const { return ultActiveTimer; }
+	float GetUltActiveTimerMax() const { return ultActiveTimerMax; }
+	void SetUltPoint(float value) { ultPoint = std::clamp(value, 0.0f, ultPointMax); }
+	void AddUltPoint(float value) { SetUltPoint(ultPoint + value); }
 
 	const std::list<PlayerBullet*>& GetBullets() const { return bullets_; }
 
@@ -69,7 +75,7 @@ private:
 	Vector3 baseRot = { 0.0f, 0.0f, 0.0f };
 
 	// 体力
-	int kHpMax_ = 30000;
+	int kHpMax_ = 100;
 	int hp_ = kHpMax_;
 
 	// --- パラメーター設定 ---
@@ -150,11 +156,12 @@ private:
 	float lockOnRange = 300.0f;
 	float lockOnAreaX = 300.0f;
 	float lockOnAreaY = 300.0f;
+	float lockOnGaugeSpeed = 0.7f; // 1秒あたりに減る割合
 
 	// 6連射ミサイル制御用
 	Enemy* previousLockedTarget = nullptr;
-	float lockOnTimer = 0.0f;
-	float requiredLockOnTime = 2.0f;
+	float lockOnTimer = 0.0f; // ロックオン時間の計測
+	float requiredLockOnTime = 2.0f; // ロックオンに必要な時間（秒）
 	int remainingMissiles = 0;
 	float missileBurstTimer = 0.0f;
 	float missileInterval = 0.3f;
@@ -164,6 +171,22 @@ private:
 
 	bool isMoveEnabled_ = true;
 	const float sensitivity = 0.1f;
+
+	// 強化状態
+	float ultPoint = 0.0f;
+	const float ultPointMax = 100.0f;
+	bool isUltActive = false;
+	const float ultActiveTimerMax = 10.0f;
+	float ultActiveTimer = ultActiveTimerMax;
+
+	// ゲージ
+	float hpGauge_ = 1.0f;
+	float hpDamage_ = 1.0f;
+	float ultGauge_ = 0.0f;
+	const float hpGaugeSpeed = 0.3f; // 1秒あたりに減る割合
+	const float ultGaugeSpeed = 0.1f; // 1秒あたりに減る割合
+
+	float ultMaxEmiisive_ = 0.0f;
 
 	void Move();
 	void UpdateNormal(float deltaTime);

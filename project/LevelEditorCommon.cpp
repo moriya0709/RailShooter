@@ -2,6 +2,8 @@
 
 #include "GameObject.h"
 #include "Level.h"
+#include "LevelObjectFactory.h"
+#include "CameraComponent.h"
 #include "ColliderComponent.h"
 #include "ModelRendererComponent.h"
 #include "Enemy.h"
@@ -33,6 +35,162 @@
 #endif
 
 namespace LevelEditorCommon {
+
+void DrawRadialGaugeInspector(SpriteRendererComponent& sprite, ObjectData* objectData) {
+#ifdef USE_IMGUI
+	RadialGaugeData gauge = sprite.GetRadialGauge();
+	bool changed = ImGui::Checkbox("Radial Gauge", &gauge.enabled);
+	if (gauge.enabled) {
+		changed |= ImGui::SliderFloat("Gauge Progress", &gauge.progress, 0.0f, 1.0f);
+		changed |= ImGui::SliderFloat("Gauge Inner Radius", &gauge.innerRadius, 0.0f, 0.99f);
+		changed |= ImGui::DragFloat("Gauge Start (degrees)", &gauge.startDegrees, 1.0f);
+		changed |= ImGui::SliderFloat("Gauge Arc (degrees)", &gauge.sweepDegrees, 0.0f, 360.0f);
+		changed |= ImGui::Checkbox("Gauge Clockwise", &gauge.clockwise);
+		ImGui::TextDisabled("Uses sprite Color; texture is ignored while enabled.");
+	}
+	if (changed) {
+		sprite.SetRadialGauge(gauge);
+		if (objectData) objectData->radialGauge = sprite.GetRadialGauge();
+	}
+#else
+	(void)sprite; (void)objectData;
+#endif
+}
+
+void DrawObjectTemplates(Level& level, std::vector<std::unique_ptr<GameObject>>& levelObjects,
+	GameObject*& selectedObject, RailCamera& railCamera) {
+#ifdef USE_IMGUI
+	if (!ImGui::TreeNode("Object Templates")) return;
+	static char templateName[128] = {};
+	static std::string status;
+	static std::filesystem::path templateToDelete;
+	bool openDeleteConfirmation = false;
+	ImGui::InputTextWithHint("##TemplateName", "Template name (letters, numbers, _ or -)",
+		templateName, IM_ARRAYSIZE(templateName));
+	if (ImGui::Button("Save Selected as Template")) {
+		const std::string name = templateName;
+		const bool validName = !name.empty() && std::all_of(name.begin(), name.end(), [](unsigned char c) {
+			return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
+				(c >= '0' && c <= '9') || c == '_' || c == '-';
+		});
+		auto it = std::find_if(levelObjects.begin(), levelObjects.end(),
+			[selectedObject](const auto& object) { return object.get() == selectedObject; });
+		if (!validName) {
+			status = "Use letters, numbers, _ or - for the template name.";
+		} else if (it == levelObjects.end()) {
+			status = "Select a level object first.";
+		} else if (selectedObject->GetComponent<Player>() || selectedObject->GetComponent<CameraComponent>()) {
+			status = "Player and camera objects cannot be saved as templates.";
+		} else {
+			const size_t index = static_cast<size_t>(it - levelObjects.begin());
+			const std::filesystem::path path = std::filesystem::path("Resource/levels/object_templates") / (name + ".json");
+			if (index >= level.GetLevelData()->objects.size()) {
+				status = "The selected object has no level data.";
+			} else if (std::filesystem::exists(path)) {
+				status = "That template already exists; choose another name.";
+			} else {
+				LevelData data{};
+				data.name = "scene";
+				data.objects.push_back(level.GetLevelData()->objects[index]);
+				auto& object = data.objects.back();
+				object.groupName.clear();
+				object.transform = selectedObject->GetTransformComponent()->GetTransform();
+				if (auto* rect = selectedObject->GetComponent<RectTransformComponent>()) {
+					object.rectPosition = rect->GetPosition();
+					object.rectRotation = rect->GetRotation();
+					object.rectScale = rect->GetScale();
+				}
+				Level templateLevel;
+				templateLevel.SetLevelData(&data);
+				templateLevel.SaveJson(path.string());
+				status = std::filesystem::exists(path) ? "Template saved." : "Could not save template.";
+			}
+		}
+	}
+	std::error_code error;
+	const std::filesystem::path directory("Resource/levels/object_templates");
+	std::filesystem::directory_iterator entries(directory, error);
+	for (const auto& entry : entries) {
+		if (!entry.is_regular_file(error) || entry.path().extension() != ".json") continue;
+		const std::string name = entry.path().stem().string();
+		ImGui::PushID(name.c_str());
+		if (ImGui::Button("Create")) {
+			try {
+				// Validate the envelope before invoking the level loader.
+				std::ifstream input(entry.path());
+				nlohmann::json json = nlohmann::json::parse(input);
+				if (!json.is_object() || json.value("name", std::string{}) != "scene" ||
+					!json.contains("objects") || !json["objects"].is_array() || json["objects"].size() != 1 ||
+					!json["objects"][0].is_object() || !json["objects"][0].contains("type") ||
+					!json["objects"][0]["type"].is_string()) {
+					status = "Invalid template file.";
+				} else {
+					Level templateLevel;
+					templateLevel.LoadJson("object_templates/" + name);
+					std::unique_ptr<LevelData> data(templateLevel.GetLevelData());
+					if (data->objects.size() != 1) {
+						status = "Unsupported template object.";
+					} else {
+						auto& object = data->objects.front();
+						const std::string baseName = object.name;
+						int suffix = 1;
+						while (std::any_of(level.GetLevelData()->objects.begin(), level.GetLevelData()->objects.end(),
+							[&object](const ObjectData& item) { return item.name == object.name; })) {
+							object.name = baseName + "_" + std::to_string(suffix++);
+						}
+						std::vector<std::unique_ptr<GameObject>> created;
+						CameraComponent* camera = nullptr;
+						GameObject* cameraObject = nullptr;
+						LevelObjectFactory::CreateObjects(data->objects, railCamera, 0.0f, created, camera, cameraObject);
+						if (created.size() == 1) {
+							level.GetLevelData()->objects.push_back(object);
+							selectedObject = created.front().get();
+							levelObjects.push_back(std::move(created.front()));
+							status = "Object created. Save the level to keep it.";
+						} else status = "Could not create object.";
+					}
+				}
+			} catch (const std::exception&) { status = "Could not read template file."; }
+		}
+		ImGui::SameLine();
+		if (ImGui::Button("Delete")) {
+			templateToDelete = entry.path();
+			openDeleteConfirmation = true;
+		}
+		ImGui::SameLine();
+		ImGui::TextUnformatted(name.c_str());
+		ImGui::PopID();
+	}
+	if (openDeleteConfirmation) ImGui::OpenPopup("Delete Object Template?");
+	if (ImGui::BeginPopupModal("Delete Object Template?", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+		ImGui::Text("Delete template '%s'?", templateToDelete.stem().string().c_str());
+		ImGui::TextWrapped("The template file will be permanently deleted. Existing objects are not affected.");
+		if (ImGui::Button("Delete Template")) {
+			std::error_code removeError;
+			const bool removed = std::filesystem::remove(templateToDelete, removeError);
+			if (removeError) {
+				status = "Could not delete template: " + removeError.message();
+			} else if (!removed) {
+				status = "Template file no longer exists.";
+			} else {
+				status = "Template deleted.";
+			}
+			templateToDelete.clear();
+			ImGui::CloseCurrentPopup();
+		}
+		ImGui::SameLine();
+		if (ImGui::Button("Cancel")) {
+			templateToDelete.clear();
+			ImGui::CloseCurrentPopup();
+		}
+		ImGui::EndPopup();
+	}
+	if (!status.empty()) ImGui::TextWrapped("%s", status.c_str());
+	ImGui::TreePop();
+#else
+	(void)level; (void)levelObjects; (void)selectedObject; (void)railCamera;
+#endif
+}
 
 void DrawComponentRemovalInspector(GameObject& object, ObjectData& objectData) {
 #ifdef USE_IMGUI
@@ -248,6 +406,13 @@ void UpdateEnemyCollisions(Player& player,
 						hitParticle->Emit(3);
 					}
 
+				}
+
+				// ultゲージ増加
+				if (enemy->IsDead()) {
+					if (!player.IsUltActive()) {
+						player.AddUltPoint(10.0f);
+					}
 				}
 			}
 		}

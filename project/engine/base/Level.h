@@ -62,7 +62,7 @@ public:
 
 private:
 	ObjectData objectData;
-	LevelData* levelData;
+	LevelData* levelData = nullptr;
 
 	// プリセットのリスト
 	std::vector<RailPresetData> railPresets;

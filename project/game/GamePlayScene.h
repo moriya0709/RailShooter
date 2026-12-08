@@ -18,6 +18,7 @@
 #include "PostEffect.h"
 #include "RailCamera.h"
 #include "Level.h"
+#include "LevelObjectFactory.h"
 #include "GameObject.h"
 #include "Player.h"
 #include "Calc.h"
@@ -47,6 +48,19 @@ public:
 	void Finalize() override;
 
 private:
+	ObjectTemplate errorWindowTemplate_;
+	std::vector<std::unique_ptr<GameObject>> errorWindows_;
+	struct ClosingErrorWindows {
+		std::vector<std::unique_ptr<GameObject>> windows;
+		size_t index = 0;
+		bool easingStarted = false;
+	};
+	std::vector<ClosingErrorWindows> closingErrorWindows_;
+	size_t nextErrorWindow_ = 0;
+	bool wasUltActive_ = false;
+	bool isNoiseFadingOut_ = false;
+	float noiseFadeElapsed_ = 0.0f;
+	float noiseFadeStartIntensity_ = 0.0f;
 
 	Transform cameraTransform{
 	   { 1.0f, 1.0f, 1.0f }, // scale
@@ -124,7 +138,7 @@ private:
 	// ブルーム
 	float bloomThreshold = 1.0f;
 	float bloomIntensity = 1.0f;
-	float bloomBlurRadius = 1.0f;
+	float bloomBlurRadius = 3.5f;
 
 	// レンズフレア
 	bool isLensFlare = false;           // レンズフレアのON/OFF
@@ -189,6 +203,7 @@ private:
 
 	// ランダムノイズ
 	bool isRandomNoise = false;  // ON/OFF
+	float randomNoiseIntensity = 0.4f; // ノイズの強さ
 
 	// 目を閉じるエフェクト (アイブリンク)
 	bool isEyeBlink = false; // ON/OFF
@@ -201,22 +216,22 @@ private:
 
 	// グリッチノイズ
 	bool isGlitch = false; // ON/OFF
-	float glitchIntensity = 0.2f; // 歪みと色ズレの強さ (0.0 ～ 1.0)
-	float glitchWaveSpeed = 10.0f;      // アニメーションの波の速さ (目安: 5.0f 程度)
-	float glitchWaveThreshold = 0.7f;  // エフェクトが止まる境界値 (0.0fにすると常に止まらない)
+	float glitchIntensity = 0.1f; // 歪みと色ズレの強さ (0.0 ～ 1.0)
+	float glitchWaveSpeed = 5.0f;      // アニメーションの波の速さ (目安: 5.0f 程度)
+	float glitchWaveThreshold = 0.0f;  // エフェクトが止まる境界値 (0.0fにすると常に止まらない)
 
 
 	// カラーグレーディング
-	bool isColorGrading = true;         // ON/OFF
+	bool isColorGrading = false;         // ON/OFF
 	float cgExposure = 0.0f;           // 露出 (デフォルト: 0.0f / -2.0f ～ 2.0f)
 	float cgContrast = 1.0f;           // コントラスト (デフォルト: 1.0f / 0.0f ～ 2.0f)
 	float cgSaturation = 1.0f;         // 彩度 (デフォルト: 1.0f / 0.0f ～ 2.0f)
 	float cgTemperature = 0.0f;        // 色温度 (デフォルト: 0.0f / -1.0f ～ 1.0f)
 	float cgTint = 0.0f;               // 色合い (デフォルト: 0.0f / -1.0f ～ 1.0f)
-	Vector3 cgColorFilter = { 0.6f, 1.0f, 0.6f };;      // カラーフィルター (デフォルト: 1.0f, 1.0f, 1.0f)
+	Vector3 cgColorFilter = { 0.6f, 1.0f, 0.6f };     // カラーフィルター (デフォルト: 1.0f, 1.0f, 1.0f)
 
 	// CRTエフェクト
-	bool isCRT = true;                  // ON/OFF
+	bool isCRT = false;                  // ON/OFF
 	float crtCurvature = 0.2f;         // 画面の湾曲の強さ (目安: 0.15f ～ 0.35f)
 	float crtScanlineIntensity = 0.3f; // 走査線の濃さ (0.0f ～ 1.0f / 目安: 0.3f)
 	float crtScanlineCount = 360.0f;     // 走査線の本数 (目安: 240.0f ～ 480.0f)
@@ -227,7 +242,7 @@ private:
 
 	// レイマーチング
 	//float rayMarchingTime = 0.0f; ;
-	Vector3 rayMarchingSunDir = { -0.13f, -1.0f, -1.0f };
+	Vector3 rayMarchingSunDir = { -0.13f, -0.15f, 1.0f };
 	float rayMarchingCloudCoverage = 0.16f;
 	float rayMarchingCloudBottom = 5000.0f;
 	float rayMarchingCloudTop = 4000.0f;
@@ -240,8 +255,8 @@ private:
 	float thunderFrequency = 0.3f;
 	float thunderBrightness = 120.0f;
 	float horizonHeight = 0.2f;
-	float fogDensity = 0.020;
-	float fogHeight = 250.000;
+	float fogDensity = 0.005;
+	float fogHeight = 500.000;
 	float fogScattering = 0.5f;
 	Vector3 fogColor = { 0.8f, 0.85f, 0.9f };
 
@@ -343,6 +358,12 @@ private:
 	bool isDebrisActive = false;
 	float debrisActiveTime = 0.0f;
 
+	// 強化状態
+	// カラーグレーディング
+	Vector3 colorFadeStart_ = { 0.6f, 1.0f, 0.6f };
+	Vector3 colorFadeTarget_ = { 0.6f, 1.0f, 0.6f };
+	float colorFadeElapsed_ = 0.0f;
+	bool isColorFading_ = false;
 
 	// レベルデータからオブジェクト生成、配置
 	void CreateLevel();

@@ -2,7 +2,23 @@
     "ranking": [
         {
             "name": "PLAYER",
+            "score": 163409
+        },
+        {
+            "name": "PLAYER",
+            "score": 135308
+        },
+        {
+            "name": "PLAYER",
+            "score": 133269
+        },
+        {
+            "name": "PLAYER",
             "score": 132599
+        },
+        {
+            "name": "PLAYER",
+            "score": 121618
         },
         {
             "name": "PLAYER",
@@ -10,35 +26,19 @@
         },
         {
             "name": "PLAYER",
+            "score": 118757
+        },
+        {
+            "name": "PLAYER",
+            "score": 108568
+        },
+        {
+            "name": "PLAYER",
+            "score": 100089
+        },
+        {
+            "name": "PLAYER",
             "score": 76319
-        },
-        {
-            "name": "PLAYER",
-            "score": 73020
-        },
-        {
-            "name": "PLAYER",
-            "score": 70499
-        },
-        {
-            "name": "PLAYER",
-            "score": 62749
-        },
-        {
-            "name": "PLAYER",
-            "score": 59849
-        },
-        {
-            "name": "PLAYER",
-            "score": 58029
-        },
-        {
-            "name": "PLAYER",
-            "score": 55070
-        },
-        {
-            "name": "PLAYER",
-            "score": 53249
         }
     ]
 }

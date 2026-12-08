@@ -65,6 +65,7 @@ void Sprite::Initialize(std::string textureFilePath) {
 	materialData->enableLighting = false;
 	materialData->uvTransform = MakeIdentity4x4();
 	materialData->emissive = { 0.0f, 0.0f, 0.0f };
+	SetRadialGauge(RadialGaugeData{});
 	
 	// *座標変換行列* //
 
@@ -185,6 +186,15 @@ void Sprite::Draw() {
 
 void Sprite::DrawPostEffectMask() {
 	Draw();
+}
+
+void Sprite::SetRadialGauge(const RadialGaugeData& gauge) {
+	if (!materialData) return;
+	// Sprite shaders use the otherwise unused model-only material fields.
+	materialData->fresnelColor = { gauge.enabled ? 1.0f : 0.0f, gauge.progress,
+		gauge.innerRadius, gauge.startDegrees };
+	materialData->fresnelPower = gauge.sweepDegrees;
+	materialData->pad2.x = gauge.clockwise ? 1.0f : -1.0f;
 }
 
 void Sprite::SetUVTransform(const Vector2& scale, float rotation, const Vector2& offset) {

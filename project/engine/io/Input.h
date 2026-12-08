@@ -38,6 +38,8 @@ public:
 	}
 	Vector3 GetMouseWorld(Camera* camera);
 	bool IsMouseButtonPressed(int button);
+	bool TriggerMouseButton(int button);
+	bool TriggerMouseSimultaneous(int buttonA, int buttonB, int graceFrames = 5);
 
 	// ゲームパッド
 	bool IsPadButtonPressed(int padIndex, int button);//プッシュ
@@ -59,6 +61,8 @@ private:
 	// マウス
 	ComPtr<IDirectInputDevice8> mouse = nullptr;
 	DIMOUSESTATE mouseState{}; // マウスの状態
+	DIMOUSESTATE mouseStatePre{}; // 前フレームのマウスの状態
+	int mousePressFrames[4] = { -1, -1, -1, -1 }; // 押されてからの経過フレーム（-1は未入力）
 	int mouseScreenX; // マウスのスクリーン座標X
 	int mouseScreenY; // マウスのスクリーン座標Y
 

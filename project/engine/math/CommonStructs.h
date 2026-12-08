@@ -336,6 +336,16 @@ struct TrailComponentData {
 	bool localOffsetFollowsOwnerRotation = true;
 };
 
+// Procedural circular / arc gauge on a sprite. Angles are clockwise from top.
+struct RadialGaugeData {
+	bool enabled = false;
+	float progress = 1.0f;
+	float innerRadius = 0.7f;
+	float startDegrees = 0.0f;
+	float sweepDegrees = 360.0f;
+	bool clockwise = true;
+};
+
 struct ObjectData {
     std::string type;
     std::string name;
@@ -347,6 +357,7 @@ struct ObjectData {
 	std::string sprite_file_name;
 	// SpriteRenderer の元サイズ。RectTransform の scale とは別に保存する。
 	Vector2 spriteSize = { 128.0f, 128.0f };
+	RadialGaugeData radialGauge;
 	Vector3 spriteEmissiveColor = { 1.0f, 1.0f, 1.0f };
 	float spriteEmissiveIntensity = 0.0f;
 	Vector4 spriteColor = { 1.0f, 1.0f, 1.0f, 1.0f };

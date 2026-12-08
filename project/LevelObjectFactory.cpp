@@ -1,6 +1,7 @@
 ﻿#include "LevelObjectFactory.h"
 
 #include <algorithm>
+#include "Level.h"
 
 #include "CameraComponent.h"
 #include "ColliderComponent.h"
@@ -99,6 +100,13 @@ void LevelObjectFactory::CreateObjects(std::vector<ObjectData>& objectDataList,
 	std::vector<std::unique_ptr<GameObject>>& destination,
 	CameraComponent*& sceneCamera,
 	GameObject*& sceneCameraObject) {
+	CreateObjects(objectDataList, &railCamera, spawnDistance, destination, sceneCamera, sceneCameraObject);
+}
+
+void LevelObjectFactory::CreateObjects(std::vector<ObjectData>& objectDataList,
+	RailCamera* railCamera, float spawnDistance,
+	std::vector<std::unique_ptr<GameObject>>& destination,
+	CameraComponent*& sceneCamera, GameObject*& sceneCameraObject) {
 	// 起動範囲は ObjectData ごとに保存する。引数は既存の呼び出し互換用。
 	(void)spawnDistance;
 	for (ObjectData& objectData : objectDataList) {
@@ -109,9 +117,10 @@ void LevelObjectFactory::CreateObjects(std::vector<ObjectData>& objectDataList,
 		if (!isMesh && !isRail && !isSpawner && !isEmpty) {
 			continue;
 		}
+		if (!railCamera && (isRail || isSpawner || HasComponent(objectData, "EnemySpawner"))) continue;
 
 		if (isRail) {
-			railCamera.AddPoint(objectData.transform.translate, objectData.transform.rotate);
+			railCamera->AddPoint(objectData.transform.translate, objectData.transform.rotate);
 		}
 
 		auto gameObject = std::make_unique<GameObject>(objectData.name);
@@ -127,7 +136,7 @@ void LevelObjectFactory::CreateObjects(std::vector<ObjectData>& objectDataList,
 		} else if (isSpawner) {
 			ConfigureModelRenderer(*gameObject->AddComponent<ModelRendererComponent>(), objectData, "cube.gltf");
 			auto* spawner = gameObject->AddComponent<EnemySpawnerComponent>();
-			spawner->Configure(objectData.spawnDataList, objectData.spawnDistance, &railCamera);
+			spawner->Configure(objectData.spawnDataList, objectData.spawnDistance, railCamera);
 			ConfigureRailMovement(*gameObject, objectData);
 		} else {
 			if (HasComponent(objectData, "ModelRenderer")) {
@@ -146,6 +155,7 @@ void LevelObjectFactory::CreateObjects(std::vector<ObjectData>& objectDataList,
 					ConfigureRectTransform(*gameObject, objectData);
 				}
 				auto* spriteRenderer = gameObject->AddComponent<SpriteRendererComponent>();
+				spriteRenderer->SetRadialGauge(objectData.radialGauge);
 				spriteRenderer->SetTexture(objectData.sprite_file_name.empty() ? "Resource/title/title.png" : objectData.sprite_file_name);
 				spriteRenderer->SetSize(objectData.spriteSize);
 				spriteRenderer->SetEmissive(objectData.spriteEmissiveColor, objectData.spriteEmissiveIntensity);
@@ -186,7 +196,7 @@ void LevelObjectFactory::CreateObjects(std::vector<ObjectData>& objectDataList,
 			}
 			if (HasComponent(objectData, "EnemySpawner")) {
 				auto* spawner = gameObject->AddComponent<EnemySpawnerComponent>();
-				spawner->Configure(objectData.spawnDataList, objectData.spawnDistance, &railCamera);
+				spawner->Configure(objectData.spawnDataList, objectData.spawnDistance, railCamera);
 			}
 			if (HasComponent(objectData, "FighterJet")) {
 				auto* enemy = gameObject->AddComponent<FighterJet>();
@@ -203,4 +213,55 @@ void LevelObjectFactory::CreateObjects(std::vector<ObjectData>& objectDataList,
 		gameObject->Initialize();
 		destination.push_back(std::move(gameObject));
 	}
+}
+
+bool ObjectTemplate::Load(const std::string& name, std::string* error) {
+	loaded_ = false;
+	if (error) error->clear();
+	const auto fail = [error](const char* message) {
+		if (error) *error = message;
+		return false;
+	};
+	if (name.empty() || !std::all_of(name.begin(), name.end(), [](unsigned char c) {
+		return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
+			(c >= '0' && c <= '9') || c == '_' || c == '-';
+	})) return fail("Invalid template name.");
+
+	const std::string relativeName = "object_templates/" + name;
+	std::ifstream input("Resource/levels/" + relativeName + ".json");
+	if (!input) return fail("Template file not found.");
+	try {
+		const auto json = nlohmann::json::parse(input);
+		if (!json.is_object() || json.value("name", std::string{}) != "scene" ||
+			!json.contains("objects") || !json["objects"].is_array() || json["objects"].size() != 1 ||
+			!json["objects"][0].is_object() || !json["objects"][0].contains("type") ||
+			!json["objects"][0]["type"].is_string()) return fail("Invalid template file.");
+		Level level;
+		try {
+			level.LoadJson(relativeName);
+		} catch (...) {
+			delete level.GetLevelData();
+			throw;
+		}
+		std::unique_ptr<LevelData> data(level.GetLevelData());
+		if (!data || data->objects.size() != 1) return fail("Unsupported template object.");
+		data_ = std::move(data->objects.front());
+		loaded_ = true;
+		return true;
+	} catch (const std::exception&) {
+		return fail("Could not read template file.");
+	}
+}
+
+std::unique_ptr<GameObject> ObjectTemplate::Instantiate(const std::string& name,
+	const Transform* transform, RailCamera* railCamera) const {
+	if (!loaded_) return nullptr;
+	std::vector<ObjectData> data{ data_ };
+	if (!name.empty()) data.front().name = name;
+	if (transform) data.front().transform = *transform;
+	std::vector<std::unique_ptr<GameObject>> objects;
+	CameraComponent* camera = nullptr;
+	GameObject* cameraObject = nullptr;
+	LevelObjectFactory::CreateObjects(data, railCamera, 0.0f, objects, camera, cameraObject);
+	return objects.empty() ? nullptr : std::move(objects.front());
 }

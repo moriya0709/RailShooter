@@ -136,9 +136,11 @@ void Player::UpdateReticle() {
 	reticleSize.y = Lerp(reticleSize.y, targetReticleSize.y, reticleT);
 
 	const bool isLockedOn = (lockOnTimer >= requiredLockOnTime && lockedTarget != nullptr);
-	const Vector4 reticleColor = isLockedOn
-		? Vector4{ 1.0f, 0.0f, 0.0f, 1.0f }
-	: Vector4{ 0.25f, 0.549f, 0.439f, 1.0f };
+	
+	Vector4 reticleColor = { 1.0f, 1.0f, 1.0f, 1.0f };
+	if(isLockedOn){
+		reticleColor = { 1.0f, 0.0f, 0.0f, 1.0f };
+	}
 
 	if (reticleTransform[2]) {
 		constexpr Vector2 kReticle2BaseSize = { 700.0f, 700.0f };
@@ -146,7 +148,7 @@ void Player::UpdateReticle() {
 		reticleTransform[2]->SetScale({
 			reticleSize.x / kReticle2BaseSize.x,
 			reticleSize.y / kReticle2BaseSize.y,
-			});
+		});
 	}
 
 	for (int i = 0; i < 3; ++i) {
@@ -225,7 +227,7 @@ void Player::UpdateLockOn(const std::vector<Enemy*>& enemies) {
 	Camera* camera = CameraManager::GetInstance()->GetActiveCamera();
 	Matrix4x4 viewProjMat = Multiply(camera->GetViewMatrix(), camera->GetProjectionMatrix());
 
-	// ロックオン完了状態なら、生存＆カメラ前方にいる限りターゲットを維持する
+	// 赤ロックオン完了状態なら、生存＆カメラ前方にいる限りターゲットを維持する
 	bool isLockOnCompleted = (lockOnTimer >= requiredLockOnTime) && (lockedTarget != nullptr);
 	if (isLockOnCompleted) {
 		if (!lockedTarget->IsDead()) {
@@ -238,14 +240,17 @@ void Player::UpdateLockOn(const std::vector<Enemy*>& enemies) {
 		lockedTarget = nullptr;
 	}
 
+	// --- 以降はロックオン完了前（未ロック・白ロック計測中）の判定 ---
 	lockedTarget = nullptr;
 	float closestDist = lockOnRange;
 
 	indicatorTarget = nullptr;
 	float closestIndicatorDist = FLT_MAX;
 
-	float centerX = reticlePosition.x;
-	float centerY = reticlePosition.y;
+	// 追従する reticlePosition ではなく、画面中央の固定レティクル基準で判定する
+	constexpr float centerX = 960.0f;
+	constexpr float centerY = 540.0f;
+	const float lockOnRadiusSq = lockOnAreaX * lockOnAreaX;
 
 	for (Enemy* enemy : enemies) {
 		if (!enemy || enemy->IsDead()) continue;
@@ -267,8 +272,9 @@ void Player::UpdateLockOn(const std::vector<Enemy*>& enemies) {
 			float screenX = (ndcX + 1.0f) * 0.5f * 1920.0f;
 			float screenY = (1.0f - ndcY) * 0.5f * 1080.0f;
 
-			if (std::abs(screenX - centerX) <= lockOnAreaX &&
-				std::abs(screenY - centerY) <= lockOnAreaY) {
+			const float dx = screenX - centerX;
+			const float dy = screenY - centerY;
+			if (dx * dx + dy * dy <= lockOnRadiusSq) {
 				float dist = std::sqrt(distSq);
 				if (dist < closestDist) {
 					closestDist = dist;
@@ -348,7 +354,7 @@ void Player::Move() {
 		bulletCoolTime -= deltaTime_;
 	}
 
-	// 弾の生成
+	// 弾の生成(通常)
 	if (input->IsMouseButtonPressed(0) && bulletCoolTime <= 0.0f) {
 		Camera* camera = CameraManager::GetInstance()->GetActiveCamera();
 		Matrix4x4 cameraWorld = camera->GetWorldMatrix();
@@ -384,7 +390,10 @@ void Player::Move() {
 
 		isNextNormalRight = !isNextNormalRight;
 		bulletCoolTime = kBulletCoolTime;
-	} else if (input->IsMouseButtonPressed(1)) {
+	}
+	
+	// 弾の生成(ミサイル)
+	if (input->IsMouseButtonPressed(1)) {
 		if (lockOnTimer >= requiredLockOnTime && lockedTarget != nullptr) {
 			remainingMissiles = 6;
 			missileBurstTimer = 0.0f;
@@ -394,6 +403,18 @@ void Player::Move() {
 		}
 		bulletCoolTime = kBulletCoolTime;
 	}
+
+	// 強化状態の発動
+	if (input->TriggerMouseSimultaneous(0, 1)) {
+		if (ultPoint >= ultPointMax) {
+			if (!isUltActive) {
+				isUltActive = true;
+				ultPoint = 0;
+				requiredLockOnTime = 0.0f;
+			}
+		}
+	}
+
 }
 
 void Player::UpdateNormal(float deltaTime) {
@@ -404,6 +425,16 @@ void Player::UpdateNormal(float deltaTime) {
 		isHit = true;
 	} else {
 		isHit = false;
+	}
+
+	// 強化状態
+	if (isUltActive) {
+		ultActiveTimer -= deltaTime;
+		if (ultActiveTimer <= 0.0f) {
+			isUltActive = false;
+			ultActiveTimer = ultActiveTimerMax;
+			requiredLockOnTime = 2.0f;
+		}
 	}
 
 	// ロックオン時間と敵速度の計測
@@ -420,14 +451,13 @@ void Player::UpdateNormal(float deltaTime) {
 				};
 			}
 		} else {
-			lockOnTimer = 0.0f;
 			lockedTargetVelocity_ = { 0.0f, 0.0f, 0.0f };
 		}
 
 		previousLockedTargetPos_ = currentTargetPos;
 		hasPreviousLockedTargetPos_ = true;
 	} else {
-		lockOnTimer = 0.0f;
+		lockOnTimer = (std::max)(0.0f, lockOnTimer - lockOnGaugeSpeed * deltaTime);;
 		lockedTargetVelocity_ = { 0.0f, 0.0f, 0.0f };
 		hasPreviousLockedTargetPos_ = false;
 	}
@@ -560,6 +590,66 @@ void Player::UpdateNormal(float deltaTime) {
 			baseRot.y + cockpitLocalRotate_.y,
 			baseRot.z + cockpitLocalRotate_.z
 			});
+	}
+
+	// ゲージ更新
+	// hp
+	float hpRatio = static_cast<float>(hp_) / static_cast<float>(kHpMax_);
+	hpGauge_ = (std::max)(hpRatio, hpGauge_ - hpGaugeSpeed * deltaTime);
+	if (auto* object = GameObject::FindByName("HpGauge")) {
+		if (auto* sprite = object->GetComponent<SpriteRendererComponent>()) {
+			sprite->SetRadialGaugeProgress(hpGauge_);
+		}
+	}
+	// ダメージ
+	if (!isHit) {
+		hpDamage_ = (std::max)(hpRatio, hpDamage_ - hpGaugeSpeed * deltaTime);
+		if (auto* object = GameObject::FindByName("HpGauge_Damage")) {
+			if (auto* sprite = object->GetComponent<SpriteRendererComponent>()) {
+				sprite->SetRadialGaugeProgress(hpDamage_);
+			}
+		}
+	}
+
+	// ult
+	float ultRatio = static_cast<float>(ultPoint) / static_cast<float>(ultPointMax);
+	const float step = ultGaugeSpeed * deltaTime;
+
+	if (ultGauge_ < ultRatio) {
+		// 増加：目標値を超えないようにする
+		ultGauge_ = (std::min)(ultRatio, ultGauge_ + step);
+	} else {
+		// 減少：目標値を下回らないようにする
+		ultGauge_ = (std::max)(ultRatio, ultGauge_ - step);
+	}
+
+	if (auto* object = GameObject::FindByName("UltGauge")) {
+		if (auto* sprite = object->GetComponent<SpriteRendererComponent>()) {
+			sprite->SetRadialGaugeProgress(ultGauge_);
+
+			// ultゲージが満タンの時に赤く光らせる
+			if (ultGauge_ >= 1.0f) {
+				ultMaxEmiisive_ = 20.0f;
+			} else {
+				ultMaxEmiisive_ = 0.0f;
+			}
+
+			sprite->SetEmissive({ 1.0f, 0.0f, 0.0f }, ultMaxEmiisive_);
+		}
+	}
+
+	// ロックオン
+	float lockOnRatio = lockOnTimer / requiredLockOnTime;
+	constexpr Vector2 kReticle2BaseSize = { 700.0f, 700.0f };
+	if (auto* object = GameObject::FindByName("LockOnGauge")) {
+		if (auto* sprite = object->GetComponent<SpriteRendererComponent>()) {
+			sprite->SetRadialGaugeProgress(lockOnRatio);
+		}
+
+		if(auto* transform = object->GetComponent<RectTransformComponent>()) {
+			transform->SetPosition({reticlePosition.x, reticlePosition.y});
+			transform->SetScale({reticleSize.x / kReticle2BaseSize.x, reticleSize.y / kReticle2BaseSize.y});
+		}
 	}
 
 	if (GetGameObject()) {

@@ -190,6 +190,7 @@ private:
 
 	// ランダムノイズ
 	bool isRandomNoise = false;  // ON/OFF
+	float randomNoiseIntensity = 0.1f; // ノイズの強さ
 
 	// 目を閉じるエフェクト (アイブリンク)
 	bool isEyeBlink = false; // ON/OFF

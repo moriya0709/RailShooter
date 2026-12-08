@@ -156,6 +156,7 @@ private:
 	float lockOnRange = 300.0f;
 	float lockOnAreaX = 300.0f;
 	float lockOnAreaY = 300.0f;
+	float lockOnGaugeSpeed = 0.7f; // 1秒あたりに減る割合
 
 	// 6連射ミサイル制御用
 	Enemy* previousLockedTarget = nullptr;

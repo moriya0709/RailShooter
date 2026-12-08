@@ -148,7 +148,7 @@ void Player::UpdateReticle() {
 		reticleTransform[2]->SetScale({
 			reticleSize.x / kReticle2BaseSize.x,
 			reticleSize.y / kReticle2BaseSize.y,
-			});
+		});
 	}
 
 	for (int i = 0; i < 3; ++i) {
@@ -227,7 +227,7 @@ void Player::UpdateLockOn(const std::vector<Enemy*>& enemies) {
 	Camera* camera = CameraManager::GetInstance()->GetActiveCamera();
 	Matrix4x4 viewProjMat = Multiply(camera->GetViewMatrix(), camera->GetProjectionMatrix());
 
-	// ロックオン完了状態なら、生存＆カメラ前方にいる限りターゲットを維持する
+	// 赤ロックオン完了状態なら、生存＆カメラ前方にいる限りターゲットを維持する
 	bool isLockOnCompleted = (lockOnTimer >= requiredLockOnTime) && (lockedTarget != nullptr);
 	if (isLockOnCompleted) {
 		if (!lockedTarget->IsDead()) {
@@ -240,14 +240,17 @@ void Player::UpdateLockOn(const std::vector<Enemy*>& enemies) {
 		lockedTarget = nullptr;
 	}
 
+	// --- 以降はロックオン完了前（未ロック・白ロック計測中）の判定 ---
 	lockedTarget = nullptr;
 	float closestDist = lockOnRange;
 
 	indicatorTarget = nullptr;
 	float closestIndicatorDist = FLT_MAX;
 
-	float centerX = reticlePosition.x;
-	float centerY = reticlePosition.y;
+	// 追従する reticlePosition ではなく、画面中央の固定レティクル基準で判定する
+	constexpr float centerX = 960.0f;
+	constexpr float centerY = 540.0f;
+	const float lockOnRadiusSq = lockOnAreaX * lockOnAreaX;
 
 	for (Enemy* enemy : enemies) {
 		if (!enemy || enemy->IsDead()) continue;
@@ -269,8 +272,9 @@ void Player::UpdateLockOn(const std::vector<Enemy*>& enemies) {
 			float screenX = (ndcX + 1.0f) * 0.5f * 1920.0f;
 			float screenY = (1.0f - ndcY) * 0.5f * 1080.0f;
 
-			if (std::abs(screenX - centerX) <= lockOnAreaX &&
-				std::abs(screenY - centerY) <= lockOnAreaY) {
+			const float dx = screenX - centerX;
+			const float dy = screenY - centerY;
+			if (dx * dx + dy * dy <= lockOnRadiusSq) {
 				float dist = std::sqrt(distSq);
 				if (dist < closestDist) {
 					closestDist = dist;
@@ -447,14 +451,13 @@ void Player::UpdateNormal(float deltaTime) {
 				};
 			}
 		} else {
-			lockOnTimer = 0.0f;
 			lockedTargetVelocity_ = { 0.0f, 0.0f, 0.0f };
 		}
 
 		previousLockedTargetPos_ = currentTargetPos;
 		hasPreviousLockedTargetPos_ = true;
 	} else {
-		lockOnTimer = 0.0f;
+		lockOnTimer = (std::max)(0.0f, lockOnTimer - lockOnGaugeSpeed * deltaTime);;
 		lockedTargetVelocity_ = { 0.0f, 0.0f, 0.0f };
 		hasPreviousLockedTargetPos_ = false;
 	}
@@ -632,6 +635,20 @@ void Player::UpdateNormal(float deltaTime) {
 			}
 
 			sprite->SetEmissive({ 1.0f, 0.0f, 0.0f }, ultMaxEmiisive_);
+		}
+	}
+
+	// ロックオン
+	float lockOnRatio = lockOnTimer / requiredLockOnTime;
+	constexpr Vector2 kReticle2BaseSize = { 700.0f, 700.0f };
+	if (auto* object = GameObject::FindByName("LockOnGauge")) {
+		if (auto* sprite = object->GetComponent<SpriteRendererComponent>()) {
+			sprite->SetRadialGaugeProgress(lockOnRatio);
+		}
+
+		if(auto* transform = object->GetComponent<RectTransformComponent>()) {
+			transform->SetPosition({reticlePosition.x, reticlePosition.y});
+			transform->SetScale({reticleSize.x / kReticle2BaseSize.x, reticleSize.y / kReticle2BaseSize.y});
 		}
 	}
 

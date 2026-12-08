@@ -2,6 +2,10 @@
     "ranking": [
         {
             "name": "PLAYER",
+            "score": 163409
+        },
+        {
+            "name": "PLAYER",
             "score": 135308
         },
         {
@@ -35,10 +39,6 @@
         {
             "name": "PLAYER",
             "score": 76319
-        },
-        {
-            "name": "PLAYER",
-            "score": 73829
         }
     ]
 }

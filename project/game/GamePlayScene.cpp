@@ -116,14 +116,17 @@ namespace {
 	}
 
 	void AddSpawnerPathDebugLines(Line& line,
-		const std::vector<std::unique_ptr<GameObject>>& levelObjects) {
-		for (const auto& object : levelObjects) {
+		const std::vector<std::unique_ptr<GameObject>>& levelObjects, const LevelData& levelData) {
+		const size_t count = (std::min)(levelObjects.size(), levelData.objects.size());
+		for (size_t index = 0; index < count; ++index) {
+			const auto& object = levelObjects[index];
 			const auto* spawner = object->GetComponent<EnemySpawnerComponent>();
 			if (!spawner) {
 				continue;
 			}
 
-			for (const SpawnData& spawnData : spawner->GetSpawnList()) {
+			// Editor changes live in LevelData until "Apply Changes to Spawner".
+			for (const SpawnData& spawnData : levelData.objects[index].spawnDataList) {
 				if (spawnData.movePattern == "PATH" && !spawnData.controlPoints.empty()) {
 					// FighterJet と同様、スポーン地点が最初の制御点と違う場合は
 					// その間も経路として可視化する。
@@ -556,14 +559,14 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 		colorFadeStart_ = cgColorFilter;
 		colorFadeTarget_ = ultActive
 			? Vector3{ 1.0f, 0.6f, 0.6f }  // 強化中：赤系
-		: Vector3{ 0.6f, 1.0f, 0.6f }; // 通常時：緑系
+		: Vector3{ 1.0f, 1.0f, 1.f }; // 通常時：緑系
 
 		colorFadeElapsed_ = 0.0f;
 		isColorFading_ = true;
 
 		isNoiseFadingOut_ = false;
 		isRandomNoise = true;
-		randomNoiseIntensity = 0.4f;
+		randomNoiseIntensity = 0.2f;
 		errorWindows_.clear();
 		nextErrorWindow_ = 0;
 		static std::mt19937 randomEngine{ std::random_device{}() };
@@ -644,7 +647,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 			colorFadeStart_ = cgColorFilter;
 			colorFadeTarget_ = ultActive
 				? Vector3{ 1.0f, 0.6f, 0.6f }  // 強化中：赤系
-				: Vector3{ 0.6f, 1.0f, 0.6f }; // 通常時：緑系
+				: Vector3{ 1.0f, 1.0f, 1.0f }; // 通常時：緑系
 
 			colorFadeElapsed_ = 0.0f;
 			isColorFading_ = true;
@@ -1044,6 +1047,9 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 					// フェードアウト
 					StartFadeOut(isFadeIn, isFadeOut);
 
+					// プレイヤーの強化状態を解除
+					player->SetUltActive(false);
+
 					auto* reticle_1 = GameObject::FindByName("reticle_1");
 					auto* reticle_2 = GameObject::FindByName("reticle_2");
 					auto* reticle_3 = GameObject::FindByName("reticle_3");
@@ -1052,6 +1058,14 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 					auto* scaleObject1 = GameObject::FindByName("scale_1");
 					auto* scaleObject2 = GameObject::FindByName("scale_2");
 					auto* scaleObject3 = GameObject::FindByName("scale_3");
+					auto* scaleLineObject1 = GameObject::FindByName("scaleLine_1");
+					auto* scaleLineObject2 = GameObject::FindByName("scaleLine_2");
+					auto* scaleLineObject3 = GameObject::FindByName("scaleLine_3");
+					auto* gaugeObject = GameObject::FindByName("Gauge");
+					auto* hpGaugeObject = GameObject::FindByName("HpGauge");
+					auto* hpGauge_DamageObject = GameObject::FindByName("HpGauge_Damage");
+					auto* ultGaugeObject = GameObject::FindByName("UltGauge");
+					auto* lockOnGaugeObject = GameObject::FindByName("LockOnGauge");
 					
 					deactivate(reticle_1);
 					deactivate(reticle_2);
@@ -1067,6 +1081,14 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 					deactivate(scaleObject1);
 					deactivate(scaleObject2);
 					deactivate(scaleObject3);
+					deactivate(scaleLineObject1);
+					deactivate(scaleLineObject2);
+					deactivate(scaleLineObject3);
+					deactivate(gaugeObject);
+					deactivate(hpGaugeObject);
+					deactivate(hpGauge_DamageObject);
+					deactivate(ultGaugeObject);
+					deactivate(lockOnGaugeObject);
 
 				}
 			} else {
@@ -3416,6 +3438,8 @@ void GamePlayScene::Draw3D() {
 
 #if defined(ENABLE_PATH_DEBUG_VISUALS)
 	LineCommon::GetInstance()->SetCommonPipelineState();
+	pathDebugLine->Clear();
+	AddSpawnerPathDebugLines(*pathDebugLine, levelObjects, *level->GetLevelData());
 	pathDebugLine->Update();
 	pathDebugLine->Draw();
 #endif

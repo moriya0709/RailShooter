@@ -6,6 +6,7 @@
 
 #pragma comment(lib,"dinput8.lib")
 #pragma comment(lib,"dxguid.lib")
+#pragma comment(lib,"xinput.lib")
 
 std::unique_ptr <Input> Input::instance = nullptr;
 
@@ -144,6 +145,38 @@ void Input::Update() {
 			gamepads[i]->Acquire();
 		}
 	}
+
+	xboxStatesPre_ = xboxStates_;
+	const bool hasFocus = GetForegroundWindow() == windowAPI_->GetHwnd();
+	for (DWORD i = 0; i < XUSER_MAX_COUNT; ++i) {
+		xboxStates_[i] = {};
+		if (hasFocus) {
+			XINPUT_STATE state{};
+			if (XInputGetState(i, &state) == ERROR_SUCCESS) xboxStates_[i] = state;
+		}
+
+		// LTの押下経過フレームを更新
+		if (IsXboxLTPressed(i)) {
+			if (xboxLTPressFrames_[i] == -1) {
+				xboxLTPressFrames_[i] = 0; // 押された瞬間は 0
+			} else {
+				xboxLTPressFrames_[i]++;     // 押しっぱなしならカウント増加
+			}
+		} else {
+			xboxLTPressFrames_[i] = -1;    // 離されたら -1 にリセット
+		}
+
+		// RTの押下経過フレームを更新
+		if (IsXboxRTPressed(i)) {
+			if (xboxRTPressFrames_[i] == -1) {
+				xboxRTPressFrames_[i] = 0;
+			} else {
+				xboxRTPressFrames_[i]++;
+			}
+		} else {
+			xboxRTPressFrames_[i] = -1;
+		}
+	}
 }
 
 Input* Input::GetInstance() {
@@ -227,7 +260,7 @@ bool Input::IsMouseButtonPressed(int button) {
 }
 
 // マウスボタンが押された瞬間かどうか
-bool Input::TriggerMouseButton(int button) {
+bool Input::IsMouseButtonTrigger(int button) {
 	if (button < 0 || button >= 4) return false;
 
 	if ((mouseState.rgbButtons[button] & 0x80) && !(mouseStatePre.rgbButtons[button] & 0x80)) {
@@ -250,6 +283,53 @@ bool Input::TriggerMouseSimultaneous(int buttonA, int buttonB, int graceFrames) 
 	bool triggerBWithA = (frameB == 0 && frameA <= graceFrames);
 
 	return triggerAWithB || triggerBWithA;
+}
+
+// Xbox トリガーは左右を別々のアナログ値として扱う。
+float Input::GetXboxLT(int padIndex) const {
+	if (padIndex < 0 || padIndex >= XUSER_MAX_COUNT) return 0.0f;
+	return xboxStates_[padIndex].Gamepad.bLeftTrigger / 255.0f;
+}
+
+float Input::GetXboxRT(int padIndex) const {
+	if (padIndex < 0 || padIndex >= XUSER_MAX_COUNT) return 0.0f;
+	return xboxStates_[padIndex].Gamepad.bRightTrigger / 255.0f;
+}
+
+bool Input::IsXboxLTPressed(int padIndex) const {
+	return padIndex >= 0 && padIndex < XUSER_MAX_COUNT &&
+		xboxStates_[padIndex].Gamepad.bLeftTrigger > XINPUT_GAMEPAD_TRIGGER_THRESHOLD;
+}
+
+bool Input::IsXboxRTPressed(int padIndex) const {
+	return padIndex >= 0 && padIndex < XUSER_MAX_COUNT &&
+		xboxStates_[padIndex].Gamepad.bRightTrigger > XINPUT_GAMEPAD_TRIGGER_THRESHOLD;
+}
+
+bool Input::IsXboxLTTrigger(int padIndex) const {
+	return padIndex >= 0 && padIndex < XUSER_MAX_COUNT && IsXboxLTPressed(padIndex) &&
+		xboxStatesPre_[padIndex].Gamepad.bLeftTrigger <= XINPUT_GAMEPAD_TRIGGER_THRESHOLD;
+}
+
+bool Input::IsXboxRTTrigger(int padIndex) const {
+	return padIndex >= 0 && padIndex < XUSER_MAX_COUNT && IsXboxRTPressed(padIndex) &&
+		xboxStatesPre_[padIndex].Gamepad.bRightTrigger <= XINPUT_GAMEPAD_TRIGGER_THRESHOLD;
+}
+
+bool Input::TriggerLTRTSimultaneous(int padIndex, int graceFrames) {
+	if (padIndex < 0 || padIndex >= XUSER_MAX_COUNT) return false;
+
+	int frameLT = xboxLTPressFrames_[padIndex];
+	int frameRT = xboxRTPressFrames_[padIndex];
+
+	// どちらのトリガーも押されていない（-1）なら成立しない
+	if (frameLT < 0 || frameRT < 0) return false;
+
+	// 「LTが今押された瞬間(0)で、RTが猶予フレーム以内」または「RTが今押された瞬間(0)で、LTが猶予フレーム以内」
+	bool triggerLTWithRT = (frameLT == 0 && frameRT <= graceFrames);
+	bool triggerRTWithLT = (frameRT == 0 && frameLT <= graceFrames);
+
+	return triggerLTWithRT || triggerRTWithLT;
 }
 
 // ゲームパッドのボタンが押されたかどうか

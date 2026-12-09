@@ -203,7 +203,7 @@ private:
 
 	// ランダムノイズ
 	bool isRandomNoise = false;  // ON/OFF
-	float randomNoiseIntensity = 0.4f; // ノイズの強さ
+	float randomNoiseIntensity = 0.2f; // ノイズの強さ
 
 	// 目を閉じるエフェクト (アイブリンク)
 	bool isEyeBlink = false; // ON/OFF
@@ -222,13 +222,13 @@ private:
 
 
 	// カラーグレーディング
-	bool isColorGrading = false;         // ON/OFF
+	bool isColorGrading = true;         // ON/OFF
 	float cgExposure = 0.0f;           // 露出 (デフォルト: 0.0f / -2.0f ～ 2.0f)
 	float cgContrast = 1.0f;           // コントラスト (デフォルト: 1.0f / 0.0f ～ 2.0f)
 	float cgSaturation = 1.0f;         // 彩度 (デフォルト: 1.0f / 0.0f ～ 2.0f)
 	float cgTemperature = 0.0f;        // 色温度 (デフォルト: 0.0f / -1.0f ～ 1.0f)
 	float cgTint = 0.0f;               // 色合い (デフォルト: 0.0f / -1.0f ～ 1.0f)
-	Vector3 cgColorFilter = { 0.6f, 1.0f, 0.6f };     // カラーフィルター (デフォルト: 1.0f, 1.0f, 1.0f)
+	Vector3 cgColorFilter = { 1.0f, 1.0f, 1.0f };     // カラーフィルター (デフォルト: 1.0f, 1.0f, 1.0f)
 
 	// CRTエフェクト
 	bool isCRT = false;                  // ON/OFF

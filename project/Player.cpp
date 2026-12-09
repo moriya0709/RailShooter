@@ -78,6 +78,8 @@ void Player::ResetRailOffset() {
 	currentPitch = 0.0f;
 	currentYaw = 0.0f;
 	currentRoll = 0.0f;
+	assistPitch_ = 0.0f;
+	assistYaw_ = 0.0f;
 	angularVelocity = {};
 	currentLocalOffset = {};
 	playerPositionOffset = {};
@@ -237,7 +239,9 @@ void Player::UpdateLockOn(const std::vector<Enemy*>& enemies) {
 				return;
 			}
 		}
+		// 死亡またはカメラ後方へ行って解除されたフレームは、即座に別の敵へ切り替えない
 		lockedTarget = nullptr;
+		return;
 	}
 
 	// --- 以降はロックオン完了前（未ロック・白ロック計測中）の判定 ---
@@ -340,60 +344,70 @@ void Player::Move() {
 	playerInput.axisX = 0.0f;
 	playerInput.axisY = 0.0f;
 
+	// キーボード入力
 	if (input->PushKey(DIK_W)) playerInput.axisY = 1.0f;
 	if (input->PushKey(DIK_S)) playerInput.axisY = -1.0f;
 	if (input->PushKey(DIK_A)) playerInput.axisX = -1.0f;
 	if (input->PushKey(DIK_D)) playerInput.axisX = 1.0f;
 
+	// マウス入力
 	float mouseDX = static_cast<float>(input->GetMouseX());
 	float mouseDY = static_cast<float>(input->GetMouseY());
-	playerInput.axisY -= mouseDY * sensitivity;
-	playerInput.axisX += mouseDX * sensitivity;
+	playerInput.axisX += mouseDX * MouseSensitivity;
+	playerInput.axisY -= mouseDY * MouseSensitivity;
+
+	// ゲームパッド入力
+	float padX= static_cast<float>(input->GetPadLeftAxisX(0));
+	float padY = static_cast<float>(input->GetPadLeftAxisY(0));
+	playerInput.axisX += padX * PadSensitivity;
+	playerInput.axisY -= padY * PadSensitivity;
 
 	if (bulletCoolTime > 0.0f) {
 		bulletCoolTime -= deltaTime_;
 	}
 
 	// 弾の生成(通常)
-	if (input->IsMouseButtonPressed(0) && bulletCoolTime <= 0.0f) {
-		Camera* camera = CameraManager::GetInstance()->GetActiveCamera();
-		Matrix4x4 cameraWorld = camera->GetWorldMatrix();
+	if (input->IsMouseButtonPressed(0) || input->IsXboxRTPressed(0)) {
+		if (bulletCoolTime <= 0.0f) {
+			Camera* camera = CameraManager::GetInstance()->GetActiveCamera();
+			Matrix4x4 cameraWorld = camera->GetWorldMatrix();
 
-		Vector3 right = { cameraWorld.m[0][0], cameraWorld.m[0][1], cameraWorld.m[0][2] };
-		Vector3 up = { cameraWorld.m[1][0], cameraWorld.m[1][1], cameraWorld.m[1][2] };
-		Vector3 forward = { cameraWorld.m[2][0], cameraWorld.m[2][1], cameraWorld.m[2][2] };
+			Vector3 right = { cameraWorld.m[0][0], cameraWorld.m[0][1], cameraWorld.m[0][2] };
+			Vector3 up = { cameraWorld.m[1][0], cameraWorld.m[1][1], cameraWorld.m[1][2] };
+			Vector3 forward = { cameraWorld.m[2][0], cameraWorld.m[2][1], cameraWorld.m[2][2] };
 
-		const float offsetRight = 1.5f;
-		const float offsetDown = 0.8f;
-		const float offsetBack = 1.0f;
-		const float sideSign = isNextNormalRight ? 1.0f : -1.0f;
+			const float offsetRight = 1.5f;
+			const float offsetDown = 0.8f;
+			const float offsetBack = 1.0f;
+			const float sideSign = isNextNormalRight ? 1.0f : -1.0f;
 
-		const Vector3 muzzlePos = {
-			translate_.x - up.x * offsetDown - forward.x * offsetBack + right.x * offsetRight * sideSign,
-			translate_.y - up.y * offsetDown - forward.y * offsetBack + right.y * offsetRight * sideSign,
-			translate_.z - up.z * offsetDown - forward.z * offsetBack + right.z * offsetRight * sideSign
-		};
+			const Vector3 muzzlePos = {
+				translate_.x - up.x * offsetDown - forward.x * offsetBack + right.x * offsetRight * sideSign,
+				translate_.y - up.y * offsetDown - forward.y * offsetBack + right.y * offsetRight * sideSign,
+				translate_.z - up.z * offsetDown - forward.z * offsetBack + right.z * offsetRight * sideSign
+			};
 
-		auto bulletObject = std::make_unique<GameObject>("PlayerBullet");
-		auto* bullet = bulletObject->AddComponent<PlayerBulletNormal>();
+			auto bulletObject = std::make_unique<GameObject>("PlayerBullet");
+			auto* bullet = bulletObject->AddComponent<PlayerBulletNormal>();
 
-		if (lockedTarget && !lockedTarget->IsDead()) {
-			const Vector3 leadTargetPos = CalculateLeadTargetPosition(muzzlePos,bullet->GetSpeedperSecond());
-			bullet->Initialize(muzzlePos, leadTargetPos, launchVelocity_);
-		} else {
-			bullet->Initialize(muzzlePos, launchVelocity_);
+			if (lockedTarget && !lockedTarget->IsDead()) {
+				const Vector3 leadTargetPos = CalculateLeadTargetPosition(muzzlePos, bullet->GetSpeedperSecond());
+				bullet->Initialize(muzzlePos, leadTargetPos, launchVelocity_);
+			} else {
+				bullet->Initialize(muzzlePos, launchVelocity_);
+			}
+
+			bulletObject->Initialize();
+			bullets_.push_back(bullet);
+			bulletObjects_.push_back(std::move(bulletObject));
+
+			isNextNormalRight = !isNextNormalRight;
+			bulletCoolTime = kBulletCoolTime;
 		}
-
-		bulletObject->Initialize();
-		bullets_.push_back(bullet);
-		bulletObjects_.push_back(std::move(bulletObject));
-
-		isNextNormalRight = !isNextNormalRight;
-		bulletCoolTime = kBulletCoolTime;
 	}
 	
 	// 弾の生成(ミサイル)
-	if (input->IsMouseButtonPressed(1)) {
+	if (input->IsMouseButtonTrigger(1) || input->IsXboxLTTrigger(0)) {
 		if (lockOnTimer >= requiredLockOnTime && lockedTarget != nullptr) {
 			remainingMissiles = 6;
 			missileBurstTimer = 0.0f;
@@ -405,10 +419,10 @@ void Player::Move() {
 	}
 
 	// 強化状態の発動
-	if (input->TriggerMouseSimultaneous(0, 1)) {
+	if (input->TriggerMouseSimultaneous(0, 1) || input->TriggerLTRTSimultaneous(0)) {
 		if (ultPoint >= ultPointMax) {
-			if (!isUltActive) {
-				isUltActive = true;
+			if (!isUltActive_) {
+				isUltActive_ = true;
 				ultPoint = 0;
 				requiredLockOnTime = 0.0f;
 			}
@@ -428,11 +442,11 @@ void Player::UpdateNormal(float deltaTime) {
 	}
 
 	// 強化状態
-	if (isUltActive) {
-		ultActiveTimer -= deltaTime;
-		if (ultActiveTimer <= 0.0f) {
-			isUltActive = false;
-			ultActiveTimer = ultActiveTimerMax;
+	if (isUltActive_) {
+		ultActiveTimer_ -= deltaTime;
+		if (ultActiveTimer_ <= 0.0f) {
+			isUltActive_ = false;
+			ultActiveTimer_ = ultActiveTimerMax_;
 			requiredLockOnTime = 2.0f;
 		}
 	}
@@ -442,7 +456,7 @@ void Player::UpdateNormal(float deltaTime) {
 		const Vector3 currentTargetPos = lockedTarget->GetTransform().translate;
 
 		if (lockedTarget == previousLockedTarget) {
-			lockOnTimer += deltaTime;
+			lockOnTimer = (std::min)(requiredLockOnTime, lockOnTimer + deltaTime);
 			if (hasPreviousLockedTargetPos_ && deltaTime > 0.0001f) {
 				lockedTargetVelocity_ = {
 					(currentTargetPos.x - previousLockedTargetPos_.x) / deltaTime,
@@ -555,6 +569,7 @@ void Player::UpdateNormal(float deltaTime) {
 		playerPositionOffset.z + currentLocalOffset.z
 	};
 
+	// 基準姿勢の回転行列（エイムアシストとローカル移動で共通使用）
 	Matrix4x4 matBaseRot = MakeRotateMatrix(baseRot);
 	Vector3 worldOffset = VectorTransform(combinedOffset, matBaseRot);
 
@@ -563,6 +578,52 @@ void Player::UpdateNormal(float deltaTime) {
 	translate_.z = basePos.z + worldOffset.z;
 
 	launchVelocity_ = translate_ - previousTranslate;
+
+	// --- エイムアシスト計算 ---
+	float desiredAssistPitch = 0.0f;
+	float desiredAssistYaw = 0.0f;
+
+	if (lockedTarget != nullptr && !lockedTarget->IsDead() && aimAssistStrength > 0.0f) {
+		const Vector3 targetPos = lockedTarget->GetTransform().translate;
+		const Vector3 toTarget = {
+			targetPos.x - translate_.x,
+			targetPos.y - translate_.y,
+			targetPos.z - translate_.z
+		};
+
+		// 基準姿勢のローカル空間へターゲット方向を変換
+		const Vector3 baseRight = { matBaseRot.m[0][0], matBaseRot.m[0][1], matBaseRot.m[0][2] };
+		const Vector3 baseUp = { matBaseRot.m[1][0], matBaseRot.m[1][1], matBaseRot.m[1][2] };
+		const Vector3 baseForward = { matBaseRot.m[2][0], matBaseRot.m[2][1], matBaseRot.m[2][2] };
+
+		const float localX = Dot(toTarget, baseRight);
+		const float localY = Dot(toTarget, baseUp);
+		const float localZ = Dot(toTarget, baseForward);
+
+		// ターゲットが前方にいる場合のみ角度を算出
+		if (localZ > 0.001f) {
+			const float horizontalDist = std::sqrt(localX * localX + localZ * localZ);
+			float targetPitch = -std::atan2(localY, horizontalDist);
+			float targetYaw = std::atan2(localX, localZ);
+
+			// 自機の最大回転角を超えないように制限
+			targetPitch = std::clamp(targetPitch, -maxPitchAngle, maxPitchAngle);
+			targetYaw = std::clamp(targetYaw, -maxYawAngle, maxYawAngle);
+
+			// 現在の操作角とターゲット角の差分から、指定した割合分だけ補正角を求める
+			desiredAssistPitch = (targetPitch - currentPitch) * aimAssistStrength;
+			desiredAssistYaw = (targetYaw - currentYaw) * aimAssistStrength;
+		}
+	}
+
+	const float assistT = 1.0f - std::exp(-aimAssistSpeed * deltaTime);
+	assistPitch_ = Lerp(assistPitch_, desiredAssistPitch, assistT);
+	assistYaw_ = Lerp(assistYaw_, desiredAssistYaw, assistT);
+
+	// 最終的な姿勢にアシスト角を加算
+	rotate_.x = baseRot.x + currentPitch + assistPitch_;
+	rotate_.y = baseRot.y + currentYaw + assistYaw_;
+	rotate_.z = baseRot.z + currentRoll;
 
 	// 弾の更新
 	for (auto& bulletObject : bulletObjects_) {
@@ -581,7 +642,7 @@ void Player::UpdateNormal(float deltaTime) {
 	// コックピット追従
 	if (cockpitObject && cockpitModel) {
 		float cockpitRotT = 1.0f - std::exp(-cockpitRotFollowSpeed_ * deltaTime);
-		Vector3 targetLocalRot = { currentPitch, currentYaw, currentRoll };
+		Vector3 targetLocalRot = { currentPitch + assistPitch_, currentYaw + assistYaw_, currentRoll };
 		cockpitLocalRotate_ = Lerp(cockpitLocalRotate_, targetLocalRot, cockpitRotT);
 
 		cockpitModel->SetTranslate(translate_);

@@ -156,7 +156,7 @@ void TitleScene::Update(float deltaTime, [[maybe_unused]] float unscaledDeltaTim
 				keyText->SetColor(color);
 			}
 
-			if (!isStartLogo && input->TriggerKey(DIK_SPACE)) {
+			if (!isStartLogo && input->TriggerKey(DIK_SPACE) || input->TriggerPadButton(0,0)) {
 				isTransition = true;
 				if (auto* transition = GameObject::FindByName("transition"); transition && !transition->IsActive()) {
 					logoAnimation->SetActive(false);

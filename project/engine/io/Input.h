@@ -4,6 +4,8 @@
 #include <cassert>
 #include <vector>
 #include <dinput.h>
+#include <Xinput.h>
+#include <array>
 #include <wrl.h>
 
 #include "WindowAPI.h"
@@ -38,16 +40,26 @@ public:
 	}
 	Vector3 GetMouseWorld(Camera* camera);
 	bool IsMouseButtonPressed(int button);
-	bool TriggerMouseButton(int button);
+	bool IsMouseButtonTrigger(int button);
 	bool TriggerMouseSimultaneous(int buttonA, int buttonB, int graceFrames = 5);
 
 	// ゲームパッド
-	bool IsPadButtonPressed(int padIndex, int button);//プッシュ
-	bool TriggerPadButton(int padIndex, int button);//押された瞬間
+	bool IsPadButtonPressed(int padIndex, int button);// プッシュ(A:0, B:1, X:2, Y:3, LB:4, RB:5, View:6, Menu:7,左スティック押し込み:8, 右スティック押し込み:9)
+	bool TriggerPadButton(int padIndex, int button);// 押された瞬間(A:0, B:1, X:2, Y:3, LB:4, RB:5, View:6, Menu:7,左スティック押し込み:8, 右スティック押し込み:9)
 	float GetPadLeftAxisX(int padIndex);
 	float GetPadLeftAxisY(int padIndex);
 	float GetPadRightAxisX(int padIndex);
 	float GetPadRightAxisY(int padIndex);
+
+	// XInput の Xbox コントローラー番号 (0～3)
+	// 押し込み量は 0.0～1.0
+	float GetXboxLT(int padIndex) const;
+	float GetXboxRT(int padIndex) const;
+	bool IsXboxLTPressed(int padIndex) const;
+	bool IsXboxRTPressed(int padIndex) const;
+	bool IsXboxLTTrigger(int padIndex) const;
+	bool IsXboxRTTrigger(int padIndex) const;
+	bool TriggerLTRTSimultaneous(int padIndex, int graceFrames = 5);
 
 private:
 	// DirectInputのインスタンス
@@ -71,6 +83,10 @@ private:
 	ComPtr<IDirectInputDevice8> newGamepad;
 	std::vector<DIJOYSTATE> padStates;
 	std::vector<DIJOYSTATE> padStatesPre;
+	std::array<XINPUT_STATE, XUSER_MAX_COUNT> xboxStates_{};
+	std::array<XINPUT_STATE, XUSER_MAX_COUNT> xboxStatesPre_{};
+	std::array<int, XUSER_MAX_COUNT> xboxLTPressFrames_{ -1, -1, -1, -1 }; // LT押下経過フレーム（-1は未入力）
+	std::array<int, XUSER_MAX_COUNT> xboxRTPressFrames_{ -1, -1, -1, -1 }; // RT押下経過フレーム（-1は未入力）
 
 	// シングルトンインスタンス
 	static std::unique_ptr <Input> instance;

@@ -47,9 +47,12 @@ public:
 	Vector3 GetTranslate() const { return translate_; }
 	bool IsHit() const { return isHit; }
 	bool IsDeath() const { return currentState == Death; }
-	bool IsUltActive() const { return isUltActive; }
-	float GetUltActiveTimer() const { return ultActiveTimer; }
-	float GetUltActiveTimerMax() const { return ultActiveTimerMax; }
+	bool IsUltActive() const { return isUltActive_; }
+	void SetUltActive(bool isUltActive) { isUltActive_ = isUltActive;}
+	float GetUltActiveTimer() const { return ultActiveTimer_; }
+	float SetUltActiveTimer(float ultActiveTimer) { ultActiveTimer_ = ultActiveTimer; }
+	float GetUltActiveTimerMax() const { return ultActiveTimerMax_; }
+	void  SetUltActiveTimerMax(float ultActiveTimerMax) {ultActiveTimerMax_ = ultActiveTimerMax; }
 	void SetUltPoint(float value) { ultPoint = std::clamp(value, 0.0f, ultPointMax); }
 	void AddUltPoint(float value) { SetUltPoint(ultPoint + value); }
 
@@ -169,15 +172,17 @@ private:
 	Enemy* burstTarget = nullptr;
 	float deltaTime_ = 1.0f / 60.0f;
 
-	bool isMoveEnabled_ = true;
-	const float sensitivity = 0.1f;
+
+	bool isMoveEnabled_ = true; // 移動入力を受け付けるかどうか
+	const float MouseSensitivity = 0.1f; // マウス感度
+	const float PadSensitivity = 1.0f; // ゲームパッド感度
 
 	// 強化状態
 	float ultPoint = 0.0f;
 	const float ultPointMax = 100.0f;
-	bool isUltActive = false;
-	const float ultActiveTimerMax = 10.0f;
-	float ultActiveTimer = ultActiveTimerMax;
+	bool isUltActive_ = false;
+	float ultActiveTimerMax_ = 10.0f;
+	float ultActiveTimer_ = ultActiveTimerMax_;
 
 	// ゲージ
 	float hpGauge_ = 1.0f;
@@ -185,8 +190,15 @@ private:
 	float ultGauge_ = 0.0f;
 	const float hpGaugeSpeed = 0.3f; // 1秒あたりに減る割合
 	const float ultGaugeSpeed = 0.1f; // 1秒あたりに減る割合
+	float lockOnRatio = 0.0f;
 
 	float ultMaxEmiisive_ = 0.0f;
+
+	// --- エイムアシスト用パラメーター ---
+	float aimAssistStrength = 0.25f; // 追従する度合い (0.0f: なし ～ 1.0f: 完全にターゲットを向く)
+	float aimAssistSpeed = 8.0f;     // ターゲットへ引き寄せる滑らかさ（追従速度）
+	float assistPitch_ = 0.0f;
+	float assistYaw_ = 0.0f;
 
 	void Move();
 	void UpdateNormal(float deltaTime);

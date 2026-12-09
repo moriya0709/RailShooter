@@ -162,7 +162,7 @@ void ResultsScene::Update(float deltaTime, [[maybe_unused]] float unscaledDeltaT
 		}
 	}
 
-	if (input->TriggerKey(DIK_SPACE)) {
+	if (input->TriggerKey(DIK_SPACE) || input->TriggerPadButton(0, 0)) {
 		SceneManager::GetInstance()->ChangeScene("SELECT");
 	}
 

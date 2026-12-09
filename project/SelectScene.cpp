@@ -191,7 +191,7 @@ void SelectScene::Update(float deltaTime, float unscaledDeltaTime) {
 				// トランジション開始
 				if (auto* transition = GameObject::FindByName("transition"); transition && !transition->IsActive()) {
 					if (selectedText_ == PLAY) {
-						if (input->TriggerKey(DIK_SPACE)) {
+						if (input->TriggerKey(DIK_SPACE) || input->TriggerPadButton(0, 0)) {
 							isTransition = true;
 							// ロゴのモデルを非表示にする
 							modelAnimation->SetActive(false);

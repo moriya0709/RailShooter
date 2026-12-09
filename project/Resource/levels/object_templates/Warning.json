@@ -1,0 +1,204 @@
+{
+    "active_rail_camera_group": "",
+    "groups": [],
+    "name": "scene",
+    "objects": [
+        {
+            "active": false,
+            "components": [
+                "RectTransform",
+                "SpriteRenderer",
+                "Easing"
+            ],
+            "easings": [
+                {
+                    "color": true,
+                    "control_point_1": [
+                        0.25,
+                        0.0
+                    ],
+                    "control_point_2": [
+                        0.75,
+                        0.0
+                    ],
+                    "duration": 0.5,
+                    "goal_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.7843137383460999
+                    ],
+                    "goal_position": [
+                        424.0111999511719,
+                        353.2146911621094,
+                        0.0
+                    ],
+                    "goal_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_scale": [
+                        1.149999976158142,
+                        1.2799999713897705,
+                        1.0
+                    ],
+                    "loop": true,
+                    "play_on_start": true,
+                    "position": false,
+                    "rotation": false,
+                    "scale": false,
+                    "start_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.0
+                    ],
+                    "start_position": [
+                        424.0111999511719,
+                        353.2146911621094,
+                        0.0
+                    ],
+                    "start_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "use_game_time": true
+                },
+                {
+                    "color": true,
+                    "control_point_1": [
+                        0.25,
+                        0.0
+                    ],
+                    "control_point_2": [
+                        0.75,
+                        0.0
+                    ],
+                    "duration": 0.20000000298023224,
+                    "goal_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.0
+                    ],
+                    "goal_position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "loop": false,
+                    "play_on_start": false,
+                    "position": false,
+                    "rotation": false,
+                    "scale": false,
+                    "start_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.3921568691730499
+                    ],
+                    "start_position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "use_game_time": true
+                }
+            ],
+            "name": "Warning",
+            "rect_transform": {
+                "position": [
+                    1079.1513671875,
+                    661.7862548828125
+                ],
+                "rotation": 0.0,
+                "scale": [
+                    1.1499927043914795,
+                    1.2799863815307617
+                ]
+            },
+            "sprite_file_name": "Resource/hud/warnig.png",
+            "sprite_renderer": {
+                "color": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    0.7843137383460999
+                ],
+                "emissive_color": [
+                    1.0,
+                    0.0,
+                    0.0
+                ],
+                "emissive_intensity": 0.0,
+                "radial_gauge": {
+                    "clockwise": true,
+                    "enabled": false,
+                    "inner_radius": 0.699999988079071,
+                    "progress": 1.0,
+                    "start_degrees": 0.0,
+                    "sweep_degrees": 360.0
+                },
+                "size": [
+                    200.0,
+                    200.0
+                ],
+                "uv_offset": [
+                    0.0,
+                    0.0
+                ],
+                "uv_rotation": 0.0,
+                "uv_scale": [
+                    1.0,
+                    1.0
+                ]
+            },
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    5.0,
+                    0.0,
+                    0.0
+                ]
+            },
+            "type": "EMPTY"
+        }
+    ],
+    "rail_camera_groups": []
+}

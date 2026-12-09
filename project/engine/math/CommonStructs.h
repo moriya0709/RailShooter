@@ -252,6 +252,9 @@ struct SpawnData {
 	std::string movePattern; // 敵の移動パターン
 	float pathSpeed = 0.125f; // PATH移動の速度倍率（FighterJet の speed=8 と合わせて1区間/秒）
     std::vector<Vector3> controlPoints;   // パス移動用の制御点リスト
+	// controlPoints と同じ添字の、通過時に 1 回だけ攻撃するイベント。
+	std::vector<bool> pathAttackEvents;
+	std::vector<float> pathAttackDelays; // 制御点通過から発射までの秒数
 };
 
 // レールカメラの向きの決め方。グループ単位でレベルファイルに保存する。

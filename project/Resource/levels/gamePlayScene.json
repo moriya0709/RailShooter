@@ -25,9 +25,9 @@
             "name": "MainCamera",
             "transform": {
                 "rotation": [
-                    0.06154893338680267,
-                    0.012975126504898071,
-                    3.134463310241699
+                    0.15975810587406158,
+                    -0.0332413949072361,
+                    3.1748507022857666
                 ],
                 "scaling": [
                     1.0,
@@ -35,9 +35,9 @@
                     1.0
                 ],
                 "translation": [
-                    259.0656433105469,
-                    209.61119079589844,
-                    345.2603454589844
+                    259.0879211425781,
+                    702.745849609375,
+                    344.2161865234375
                 ]
             },
             "type": "EMPTY"
@@ -459,7 +459,7 @@
                     960.0,
                     540.0
                 ],
-                "rotation": 1.222101092338562,
+                "rotation": 1.197852611541748,
                 "scale": [
                     1.0,
                     1.0
@@ -596,7 +596,7 @@
                     960.0,
                     540.0
                 ],
-                "rotation": 0.24442021548748016,
+                "rotation": 0.2395705133676529,
                 "scale": [
                     0.8000000715255737,
                     0.8000000715255737
@@ -733,7 +733,7 @@
                     960.0,
                     540.0
                 ],
-                "rotation": 0.7332606315612793,
+                "rotation": 0.7187115550041199,
                 "scale": [
                     1.0,
                     1.0
@@ -825,9 +825,9 @@
             "name": "cockpit",
             "transform": {
                 "rotation": [
-                    -0.3582063317298889,
-                    0.24409592151641846,
-                    2.8974967002868652
+                    -0.3861645460128784,
+                    0.24237194657325745,
+                    2.8992180824279785
                 ],
                 "scaling": [
                     1.0,
@@ -835,9 +835,9 @@
                     1.0
                 ],
                 "translation": [
-                    259.03912353515625,
-                    209.611328125,
-                    345.25738525390625
+                    259.13018798828125,
+                    702.745849609375,
+                    344.20733642578125
                 ]
             },
             "type": "EMPTY"
@@ -2939,6 +2939,38 @@
                         4.400000095367432,
                         0.0
                     ],
+                    "pathAttackDelays": [
+                        2.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "pathAttackEvents": [
+                        true,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false
+                    ],
                     "pathSpeed": 0.125,
                     "spawnTime": 0.0,
                     "type": "FighterJet"
@@ -3022,6 +3054,38 @@
                         -12.800000190734863,
                         4.599999904632568,
                         0.0
+                    ],
+                    "pathAttackDelays": [
+                        2.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "pathAttackEvents": [
+                        true,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false
                     ],
                     "pathSpeed": 0.125,
                     "spawnTime": 0.0,
@@ -8502,13 +8566,13 @@
             "name": "arrow",
             "rect_transform": {
                 "position": [
-                    971.4243774414063,
-                    939.8367919921875
+                    959.0325317382813,
+                    140.00115966796875
                 ],
-                "rotation": 1.5422314405441284,
+                "rotation": -1.5732150077819824,
                 "scale": [
-                    0.8188788890838623,
-                    0.8188788890838623
+                    0.704466700553894,
+                    0.704466700553894
                 ]
             },
             "sprite_file_name": "Resource/arrow/arrow.png",
@@ -9137,8 +9201,8 @@
             "name": "RockOn_Reticle",
             "rect_transform": {
                 "position": [
-                    -508.49847412109375,
-                    778.2449951171875
+                    1182.8695068359375,
+                    254.33653259277344
                 ],
                 "rotation": 0.0,
                 "scale": [
@@ -9990,6 +10054,26 @@
                         4.400000095367432,
                         -15.0
                     ],
+                    "pathAttackDelays": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "pathAttackEvents": [
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false
+                    ],
                     "pathSpeed": 0.125,
                     "spawnTime": 0.0,
                     "type": "FighterJet"
@@ -10053,6 +10137,30 @@
                         0.0,
                         0.0,
                         19.899999618530273
+                    ],
+                    "pathAttackDelays": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "pathAttackEvents": [
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false
                     ],
                     "pathSpeed": 0.125,
                     "spawnTime": 0.0,
@@ -10164,6 +10272,28 @@
                         -1.7000000476837158,
                         7.800000190734863,
                         -15.600000381469727
+                    ],
+                    "pathAttackDelays": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "pathAttackEvents": [
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false
                     ],
                     "pathSpeed": 0.125,
                     "spawnTime": 0.0,
@@ -10320,6 +10450,20 @@
                         42.79999923706055,
                         376.70001220703125
                     ],
+                    "pathAttackDelays": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "pathAttackEvents": [
+                        false,
+                        false,
+                        false,
+                        false,
+                        false
+                    ],
                     "pathSpeed": 0.125,
                     "spawnTime": 0.0,
                     "type": "MachineGun"
@@ -10426,6 +10570,26 @@
                         13.300000190734863,
                         0.0
                     ],
+                    "pathAttackDelays": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "pathAttackEvents": [
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false
+                    ],
                     "pathSpeed": 0.125,
                     "spawnTime": 0.0,
                     "type": "FighterJet"
@@ -10479,6 +10643,26 @@
                         9.100000381469727,
                         3.799999952316284,
                         0.0
+                    ],
+                    "pathAttackDelays": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "pathAttackEvents": [
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false
                     ],
                     "pathSpeed": 0.125,
                     "spawnTime": 0.0,
@@ -10635,6 +10819,20 @@
                         -72.80000305175781,
                         -60.0
                     ],
+                    "pathAttackDelays": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "pathAttackEvents": [
+                        false,
+                        false,
+                        false,
+                        false,
+                        false
+                    ],
                     "pathSpeed": 0.07999999821186066,
                     "spawnTime": 0.0,
                     "type": "Tank"
@@ -10746,6 +10944,28 @@
                         5.900000095367432,
                         -13.5
                     ],
+                    "pathAttackDelays": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "pathAttackEvents": [
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false
+                    ],
                     "pathSpeed": 0.125,
                     "spawnTime": 0.0,
                     "type": "FighterJet"
@@ -10804,6 +11024,28 @@
                         0.0,
                         -2.299999952316284,
                         15.5
+                    ],
+                    "pathAttackDelays": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "pathAttackEvents": [
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false
                     ],
                     "pathSpeed": 0.125,
                     "spawnTime": 0.0,
@@ -10925,6 +11167,32 @@
                         0.0,
                         9.300000190734863,
                         0.0
+                    ],
+                    "pathAttackDelays": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "pathAttackEvents": [
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false,
+                        false
                     ],
                     "pathSpeed": 0.125,
                     "spawnTime": 0.0,
@@ -15041,6 +15309,203 @@
                 ]
             },
             "type": "RAIL"
+        },
+        {
+            "active": false,
+            "components": [
+                "RectTransform",
+                "SpriteRenderer",
+                "Easing"
+            ],
+            "easings": [
+                {
+                    "color": true,
+                    "control_point_1": [
+                        0.25,
+                        0.0
+                    ],
+                    "control_point_2": [
+                        0.75,
+                        0.0
+                    ],
+                    "duration": 0.5,
+                    "goal_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.7843137383460999
+                    ],
+                    "goal_position": [
+                        424.0111999511719,
+                        353.2146911621094,
+                        0.0
+                    ],
+                    "goal_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_scale": [
+                        1.149999976158142,
+                        1.2799999713897705,
+                        1.0
+                    ],
+                    "loop": true,
+                    "play_on_start": true,
+                    "position": false,
+                    "rotation": false,
+                    "scale": false,
+                    "start_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.0
+                    ],
+                    "start_position": [
+                        424.0111999511719,
+                        353.2146911621094,
+                        0.0
+                    ],
+                    "start_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "use_game_time": true
+                },
+                {
+                    "color": true,
+                    "control_point_1": [
+                        0.25,
+                        0.0
+                    ],
+                    "control_point_2": [
+                        0.75,
+                        0.0
+                    ],
+                    "duration": 0.20000000298023224,
+                    "goal_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.0
+                    ],
+                    "goal_position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "loop": false,
+                    "play_on_start": false,
+                    "position": false,
+                    "rotation": false,
+                    "scale": false,
+                    "start_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.3921568691730499
+                    ],
+                    "start_position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "use_game_time": true
+                }
+            ],
+            "group": "PlayerHUD",
+            "name": "Warning",
+            "rect_transform": {
+                "position": [
+                    1079.1513671875,
+                    661.7862548828125
+                ],
+                "rotation": 0.0,
+                "scale": [
+                    1.1499927043914795,
+                    1.2799863815307617
+                ]
+            },
+            "sprite_file_name": "Resource/hud/warnig.png",
+            "sprite_renderer": {
+                "color": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    0.7843137383460999
+                ],
+                "emissive_color": [
+                    1.0,
+                    0.0,
+                    0.0
+                ],
+                "emissive_intensity": 0.0,
+                "radial_gauge": {
+                    "clockwise": true,
+                    "enabled": false,
+                    "inner_radius": 0.699999988079071,
+                    "progress": 1.0,
+                    "start_degrees": 0.0,
+                    "sweep_degrees": 360.0
+                },
+                "size": [
+                    200.0,
+                    200.0
+                ],
+                "uv_offset": [
+                    0.0,
+                    0.0
+                ],
+                "uv_rotation": 0.0,
+                "uv_scale": [
+                    1.0,
+                    1.0
+                ]
+            },
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    5.0,
+                    0.0,
+                    0.0
+                ]
+            },
+            "type": "EMPTY"
         }
     ],
     "rail_camera_groups": [

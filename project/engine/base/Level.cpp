@@ -437,6 +437,18 @@ void Level::LoadJson(const std::string fileName) {
 							data.controlPoints.push_back({ (float)cp[0], (float)cp[1], (float)cp[2] });
 						}
 					}
+					if (spawnItem.contains("pathAttackEvents")) {
+						for (const auto& event : spawnItem["pathAttackEvents"]) {
+							data.pathAttackEvents.push_back(event.get<bool>());
+						}
+					}
+					data.pathAttackEvents.resize(data.controlPoints.size(), false);
+					if (spawnItem.contains("pathAttackDelays") && spawnItem["pathAttackDelays"].is_array()) {
+						for (const auto& delay : spawnItem["pathAttackDelays"]) {
+							data.pathAttackDelays.push_back(delay.is_number() ? (std::max)(0.0f, delay.get<float>()) : 0.0f);
+						}
+					}
+					data.pathAttackDelays.resize(data.controlPoints.size(), 0.0f);
 
 					newData.spawnDataList.push_back(data);
 				}
@@ -729,6 +741,8 @@ void Level::SaveJson(const std::string fileName) {
 					cpArray.push_back({ cp.x, cp.y, cp.z });
 				}
 				spawnItem["controlPoints"] = cpArray;
+				spawnItem["pathAttackEvents"] = spawn.pathAttackEvents;
+				spawnItem["pathAttackDelays"] = spawn.pathAttackDelays;
 
 				spawnArray.push_back(spawnItem);
 			}

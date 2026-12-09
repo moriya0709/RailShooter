@@ -400,6 +400,7 @@ std::vector<std::unique_ptr<GameObject>> EnemySpawner::Update(float deltaTime, c
 				enemy->SetPathSpeed(data.pathSpeed);
 				// 制御点をセット
 				enemy->SetControlPoints(data.controlPoints);
+				enemy->SetPathAttackEvents(data.pathAttackEvents, data.pathAttackDelays);
 
 				// レールカメラの制御点をセットする
 				if (railCamera_ != nullptr) {

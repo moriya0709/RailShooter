@@ -26,6 +26,7 @@
 #include "ModelManager.h"
 #include "ScoreManager.h"
 #include "EnemyBoss.h"
+#include "WindowAPI.h"
 #include <algorithm>
 #include <cstring>
 #include <cctype>
@@ -150,10 +151,16 @@ namespace {
 #endif
 
 void GamePlayScene::Initialize() {
+	attackWarnings_.clear();
+	attackWarningTargets_.clear();
 	std::string templateError;
 	if (!errorWindowTemplate_.Load("ErrorWindow", &templateError)) {
 		OutputDebugStringA(("ErrorWindow template: " + templateError + "\n").c_str());
 	}
+	if (!attackWarningsTemplate_.Load("Warning", &templateError)) {
+		OutputDebugStringA(("Warning template: " + templateError + "\n").c_str());
+	}
+
 	errorWindows_.clear();
 	closingErrorWindows_.clear();
 	nextErrorWindow_ = 0;
@@ -1195,6 +1202,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 			levelObject->SetActive(false);
 		}
 	}
+	UpdateAttackWarnings(deltaTime, unscaledDeltaTime);
 
 	// フェード処理
 	UpdateFade(isFadeIn, isFadeOut, intensity, fadeTime);
@@ -3139,6 +3147,9 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 								ImGui::DragFloat("Path Speed Multiplier", &sData.pathSpeed, 0.001f, 0.0f, 100.0f, "%.3f", ImGuiSliderFlags_AlwaysClamp);
 								if (ImGui::TreeNode("Path Control Points")) {
 
+									sData.pathAttackEvents.resize(sData.controlPoints.size(), false);
+									sData.pathAttackDelays.resize(sData.controlPoints.size(), 0.0f);
+
 									// 制御点追加ボタン
 									if (ImGui::Button("+ Add Control Point")) {
 										Vector3 newPoint;
@@ -3154,20 +3165,32 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 										}
 
 										sData.controlPoints.push_back(newPoint);
+										sData.pathAttackEvents.push_back(false);
+											sData.pathAttackDelays.push_back(0.0f);
 									}
 
 									// 各制御点の編集と削除
+									sData.pathAttackEvents.resize(sData.controlPoints.size(), false);
 									for (size_t cpIdx = 0; cpIdx < sData.controlPoints.size(); ++cpIdx) {
 										ImGui::PushID(static_cast<int>(cpIdx));
 
 										// 座標調整ドラッグバー
 										std::string label = "P[" + std::to_string(cpIdx) + "]";
 										ImGui::DragFloat3(label.c_str(), &sData.controlPoints[cpIdx].x, 0.1f);
+										bool attackOnArrival = sData.pathAttackEvents[cpIdx];
+										if (ImGui::Checkbox("Attack on Arrival", &attackOnArrival)) {
+											sData.pathAttackEvents[cpIdx] = attackOnArrival;
+										}
+											if (attackOnArrival) {
+												ImGui::DragFloat("Attack Delay (seconds)", &sData.pathAttackDelays[cpIdx], 0.05f, 0.0f, 3600.0f, "%.2f", ImGuiSliderFlags_AlwaysClamp);
+											}
 
 										// 制御点削除ボタン
 										ImGui::SameLine();
 										if (ImGui::Button("Delete")) {
 											sData.controlPoints.erase(sData.controlPoints.begin() + cpIdx);
+											sData.pathAttackEvents.erase(sData.pathAttackEvents.begin() + cpIdx);
+												sData.pathAttackDelays.erase(sData.pathAttackDelays.begin() + cpIdx);
 											ImGui::PopID();
 											break;
 										}
@@ -3396,6 +3419,89 @@ void GamePlayScene::DrawPostEffectExcluded2D() {
 				textRenderer->DrawTextSprite();
 			}
 		}
+	}
+	for (const auto& warning : attackWarnings_) {
+		if (!warning->IsActive()) continue;
+		if (auto* sprite = warning->GetComponent<SpriteRendererComponent>(); sprite && sprite->IsEnabled()) {
+			sprite->DrawSprite();
+		}
+	}
+}
+
+void GamePlayScene::UpdateAttackWarnings(float deltaTime, float unscaledDeltaTime) {
+	struct VisibleWarning {
+		const GameObject* target;
+		Vector2 position;
+	};
+	std::vector<VisibleWarning> visibleWarnings;
+	const Camera* activeCamera = CameraManager::GetInstance()->GetActiveCamera();
+	if (!activeCamera) {
+		for (size_t i = 0; i < attackWarnings_.size(); ++i) {
+			attackWarnings_[i]->SetActive(false);
+			attackWarningTargets_[i] = nullptr;
+		}
+		return;
+	}
+	const Matrix4x4& viewProjection = activeCamera->GetViewProjectionMatrix();
+	auto collectWarning = [&](const std::unique_ptr<GameObject>& object) {
+		if (!object->IsActive()) return;
+		const auto* enemy = object->GetComponent<Enemy>();
+		if (!enemy || !enemy->IsEnabled()) return;
+		const float remaining = enemy->GetNextPathAttackDelay();
+		if (remaining < 0.0f) return;
+
+		const Vector3 position = enemy->GetTransform().translate;
+		const float w = position.x * viewProjection.m[0][3] + position.y * viewProjection.m[1][3] +
+			position.z * viewProjection.m[2][3] + viewProjection.m[3][3];
+		if (w <= 0.0001f) return;
+		const Vector3 ndc = VectorTransform(position, viewProjection);
+		if (ndc.x < -1.0f || ndc.x > 1.0f || ndc.y < -1.0f || ndc.y > 1.0f ||
+			ndc.z < 0.0f || ndc.z > 1.0f) return;
+
+		const float x = (ndc.x + 1.0f) * 0.5f * WindowAPI::kClientWidth;
+		const float y = (1.0f - ndc.y) * 0.5f * WindowAPI::kClientHeight;
+		visibleWarnings.push_back({ object.get(), {
+			(std::clamp)(x + 100.0f, 100.0f, static_cast<float>(WindowAPI::kClientWidth) - 100.0f),
+			(std::clamp)(y + 100.0f, 100.0f, static_cast<float>(WindowAPI::kClientHeight) - 100.0f) } });
+	};
+	for (const auto& object : enemies) collectWarning(object);
+	for (const auto& object : levelObjects) collectWarning(object);
+
+	// 引き続き表示する敵には同じインスタンスを使い、イージングを毎フレーム再開しない。
+	for (size_t i = 0; i < attackWarnings_.size(); ++i) {
+		const auto found = std::find_if(visibleWarnings.begin(), visibleWarnings.end(), [&](const VisibleWarning& visible) {
+			return visible.target == attackWarningTargets_[i];
+		});
+		if (found == visibleWarnings.end()) {
+			attackWarnings_[i]->SetActive(false);
+			attackWarningTargets_[i] = nullptr;
+		}
+	}
+	for (const VisibleWarning& visible : visibleWarnings) {
+		auto target = std::find(attackWarningTargets_.begin(), attackWarningTargets_.end(), visible.target);
+		if (target == attackWarningTargets_.end()) {
+			target = std::find(attackWarningTargets_.begin(), attackWarningTargets_.end(), nullptr);
+			if (target == attackWarningTargets_.end()) {
+				auto warning = attackWarningsTemplate_.Instantiate("PathAttackWarning");
+				if (!warning) continue;
+				if (!warning->GetComponent<RectTransformComponent>() || !warning->GetComponent<SpriteRendererComponent>()) {
+					OutputDebugStringA("Warning template requires RectTransform and SpriteRenderer.\n");
+					continue;
+				}
+				attackWarnings_.push_back(std::move(warning));
+				attackWarningTargets_.push_back(nullptr);
+				target = attackWarningTargets_.end() - 1;
+			}
+			*target = visible.target;
+			const size_t index = static_cast<size_t>(target - attackWarningTargets_.begin());
+			attackWarnings_[index]->SetActive(true);
+			if (auto* easing = attackWarnings_[index]->GetComponent<EasingComponent>()) easing->Play(0);
+		}
+		const size_t index = static_cast<size_t>(target - attackWarningTargets_.begin());
+		auto& warning = attackWarnings_[index];
+		warning->GetComponent<RectTransformComponent>()->SetPosition(visible.position);
+		if (auto* easing = warning->GetComponent<EasingComponent>()) easing->SetDeltaTime(deltaTime, unscaledDeltaTime);
+		warning->Update();
 	}
 }
 

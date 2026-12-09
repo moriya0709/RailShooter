@@ -86,6 +86,7 @@ void EnemyBoss::Update(Vector3 playerPosition, float currentPlayerProgress) {
 
 	// 移動前の座標を保持
 	Vector3 oldPos = transform.translate;
+	int pathAttackCount = UpdatePendingPathAttacks(deltaTime);
 
 	if (movePattern == "IDRE") {
 	} else if (movePattern == "STRAIGHT") {
@@ -112,7 +113,7 @@ void EnemyBoss::Update(Vector3 playerPosition, float currentPlayerProgress) {
 		const float finalProgress = static_cast<float>(pathRoutePoints.size() - 1);
 		if (pathReachedEnd_) {
 			// 最後の制御点を少なくとも 1 フレーム描画してから従来どおり終了する。
-			if (!railPoints.empty()) {
+			if (!railPoints.empty() && !ShouldRetainPathEnd(!bullets_.empty()) && pathAttackCount == 0) {
 				isDead_ = true;
 
 				// コンボリセット
@@ -152,6 +153,10 @@ void EnemyBoss::Update(Vector3 playerPosition, float currentPlayerProgress) {
 				// ★ スプライン曲線上の座標を設定
 				transform.translate = CatmullRomSpline(p0, p1, p2, p3, t);
 			}
+			const size_t routeOffset = pathRoutePoints.size() - controlPoints.size();
+			pathAttackCount += SchedulePathAttackEvents(previousProgress, pathProgress,
+				controlPoints.size(), routeOffset);
+			if (pathReachedEnd_) RetainPathEndForAttacks(pathAttackCount);
 		}
 	} else if (movePattern == "RAIL_FORWARD") {
 		if (!railPoints.empty()) {
@@ -233,7 +238,9 @@ void EnemyBoss::Update(Vector3 playerPosition, float currentPlayerProgress) {
 	}
 
 	// 弾の生成
-	if (isShot) {
+	if (isShot) ++pathAttackCount;
+	isShot = false;
+	while (pathAttackCount-- > 0) {
 		auto bulletObject = std::make_unique<GameObject>("FighterJet");
 		auto bullet = bulletObject->AddComponent<FighterJetBullet>();
 		bullet->Initialize(transform.translate, playerPosition);

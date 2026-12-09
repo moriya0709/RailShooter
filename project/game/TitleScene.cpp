@@ -2007,6 +2007,9 @@ void TitleScene::Update(float deltaTime, [[maybe_unused]] float unscaledDeltaTim
 						if (sData.movePattern == "PATH") {
 							if (ImGui::TreeNode("Path Control Points")) {
 
+								sData.pathAttackEvents.resize(sData.controlPoints.size(), false);
+								sData.pathAttackDelays.resize(sData.controlPoints.size(), 0.0f);
+
 								// 制御点追加ボタン
 								if (ImGui::Button("+ Add Control Point")) {
 									Vector3 newPoint;
@@ -2022,20 +2025,32 @@ void TitleScene::Update(float deltaTime, [[maybe_unused]] float unscaledDeltaTim
 									}
 
 									sData.controlPoints.push_back(newPoint);
+									sData.pathAttackEvents.push_back(false);
+										sData.pathAttackDelays.push_back(0.0f);
 								}
 
 								// 各制御点の編集と削除
+								sData.pathAttackEvents.resize(sData.controlPoints.size(), false);
 								for (size_t cpIdx = 0; cpIdx < sData.controlPoints.size(); ++cpIdx) {
 									ImGui::PushID(static_cast<int>(cpIdx));
 
 									// 座標調整ドラッグバー
 									std::string label = "P[" + std::to_string(cpIdx) + "]";
 									ImGui::DragFloat3(label.c_str(), &sData.controlPoints[cpIdx].x, 0.1f);
+									bool attackOnArrival = sData.pathAttackEvents[cpIdx];
+									if (ImGui::Checkbox("Attack on Arrival", &attackOnArrival)) {
+										sData.pathAttackEvents[cpIdx] = attackOnArrival;
+									}
+										if (attackOnArrival) {
+											ImGui::DragFloat("Attack Delay (seconds)", &sData.pathAttackDelays[cpIdx], 0.05f, 0.0f, 3600.0f, "%.2f", ImGuiSliderFlags_AlwaysClamp);
+										}
 
 									// 制御点削除ボタン
 									ImGui::SameLine();
 									if (ImGui::Button("Delete")) {
 										sData.controlPoints.erase(sData.controlPoints.begin() + cpIdx);
+										sData.pathAttackEvents.erase(sData.pathAttackEvents.begin() + cpIdx);
+											sData.pathAttackDelays.erase(sData.pathAttackDelays.begin() + cpIdx);
 										ImGui::PopID();
 										break;
 									}

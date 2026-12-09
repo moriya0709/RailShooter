@@ -48,6 +48,10 @@ public:
 	void Finalize() override;
 
 private:
+	void UpdateAttackWarnings(float deltaTime, float unscaledDeltaTime);
+	ObjectTemplate attackWarningsTemplate_;
+	std::vector<std::unique_ptr<GameObject>> attackWarnings_;
+	std::vector<const GameObject*> attackWarningTargets_;
 	ObjectTemplate errorWindowTemplate_;
 	std::vector<std::unique_ptr<GameObject>> errorWindows_;
 	struct ClosingErrorWindows {

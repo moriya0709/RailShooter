@@ -14,6 +14,9 @@ public:
 	void Configure(const std::vector<Vector3>& points, float speed, bool loop,
 		bool orientToPath, bool playOnStart, const std::vector<Vector3>& pointRotations = {},
 		bool usePointRotations = false);
+	// Replace editable control points without resetting the current playback state.
+	void SetControlPoints(const std::vector<Vector3>& points,
+		const std::vector<Vector3>& pointRotations);
 	void SetDeltaTime(float deltaTime) { deltaTime_ = deltaTime; }
 	void Restart();
 

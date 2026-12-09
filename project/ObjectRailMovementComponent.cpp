@@ -11,14 +11,29 @@
 void ObjectRailMovementComponent::Configure(const std::vector<Vector3>& points, float speed,
 	bool loop, bool orientToPath, bool playOnStart, const std::vector<Vector3>& pointRotations,
 	bool usePointRotations) {
-	points_ = points;
-	pointRotations_ = pointRotations.size() == points_.size() ? pointRotations : std::vector<Vector3>(points_.size());
+	SetControlPoints(points, pointRotations);
 	speed_ = (std::max)(0.0f, speed);
 	loop_ = loop;
 	orientToPath_ = orientToPath;
 	usePointRotations_ = usePointRotations;
 	playing_ = playOnStart;
 	progress_ = 0.0f;
+	ResetBank();
+}
+
+void ObjectRailMovementComponent::SetControlPoints(const std::vector<Vector3>& points,
+	const std::vector<Vector3>& pointRotations) {
+	points_ = points;
+	pointRotations_ = pointRotations.size() == points_.size()
+		? pointRotations
+		: std::vector<Vector3>(points_.size());
+
+	if (points_.size() < 2) {
+		progress_ = 0.0f;
+		playing_ = false;
+	} else {
+		progress_ = (std::clamp)(progress_, 0.0f, static_cast<float>(points_.size() - 1));
+	}
 	ResetBank();
 }
 

@@ -1839,23 +1839,27 @@ void ResultsScene::Update(float deltaTime, [[maybe_unused]] float unscaledDeltaT
 					}
 					auto points = railMovement->GetPoints();
 					auto rotations = railMovement->GetPointRotations();
+					auto syncControlPoints = [&]() {
+						railMovement->SetControlPoints(points, rotations);
+						if (selectedIndex != -1) {
+							level->GetLevelData()->objects[selectedIndex].objectRailPoints = points;
+							level->GetLevelData()->objects[selectedIndex].objectRailPointRotations = rotations;
+						}
+					};
 					ImGui::Text("Control Points: %d", static_cast<int>(points.size()));
 					for (size_t pointIndex = 0; pointIndex < points.size(); ++pointIndex) {
 						ImGui::PushID(static_cast<int>(pointIndex));
-						if (ImGui::DragFloat3("Point", &points[pointIndex].x, 0.1f) && selectedIndex != -1) {
-							level->GetLevelData()->objects[selectedIndex].objectRailPoints = points;
+						if (ImGui::DragFloat3("Point", &points[pointIndex].x, 0.1f)) {
+							syncControlPoints();
 						}
-						if (ImGui::DragFloat3("Rotation", &rotations[pointIndex].x, 0.01f) && selectedIndex != -1) {
-							level->GetLevelData()->objects[selectedIndex].objectRailPointRotations = rotations;
+						if (ImGui::DragFloat3("Rotation", &rotations[pointIndex].x, 0.01f)) {
+							syncControlPoints();
 						}
 						ImGui::SameLine();
-						if (ImGui::SmallButton("Remove") && points.size() > 2) {
+						if (ImGui::SmallButton("Remove")) {
 							points.erase(points.begin() + pointIndex);
 							rotations.erase(rotations.begin() + pointIndex);
-							if (selectedIndex != -1) {
-								level->GetLevelData()->objects[selectedIndex].objectRailPoints = points;
-								level->GetLevelData()->objects[selectedIndex].objectRailPointRotations = rotations;
-							}
+							syncControlPoints();
 							ImGui::PopID();
 							break;
 						}
@@ -1864,10 +1868,7 @@ void ResultsScene::Update(float deltaTime, [[maybe_unused]] float unscaledDeltaT
 					if (ImGui::Button("Add Point At Object")) {
 						points.push_back(selectedObject->GetTransformComponent()->GetTranslate());
 						rotations.push_back(selectedObject->GetTransformComponent()->GetRotate());
-						if (selectedIndex != -1) {
-							level->GetLevelData()->objects[selectedIndex].objectRailPoints = points;
-							level->GetLevelData()->objects[selectedIndex].objectRailPointRotations = rotations;
-						}
+						syncControlPoints();
 					}
 				}
 			}

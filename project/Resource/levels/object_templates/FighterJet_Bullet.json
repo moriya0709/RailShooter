@@ -1,0 +1,48 @@
+{
+    "active_rail_camera_group": "",
+    "groups": [],
+    "name": "scene",
+    "objects": [
+        {
+            "active": true,
+            "components": [
+                "Particle"
+            ],
+            "name": "FighterJet_Bullet",
+            "particles": [
+                {
+                    "count": 8,
+                    "frequency": 0.10000000149011612,
+                    "group": "obj",
+                    "local_offset": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "override_emission_settings": false,
+                    "play_on_start": true,
+                    "preset": "Resource/particle/bullet.csv"
+                }
+            ],
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    1.0,
+                    0.0,
+                    0.0
+                ]
+            },
+            "type": "EMPTY"
+        }
+    ],
+    "rail_camera_groups": []
+}

@@ -1,0 +1,68 @@
+{
+    "active_rail_camera_group": "",
+    "groups": [],
+    "name": "scene",
+    "objects": [
+        {
+            "active": true,
+            "components": [
+                "Trail"
+            ],
+            "name": "Player_NormalBullet",
+            "trails": [
+                {
+                    "color": [
+                        1.0,
+                        0.5400187373161316,
+                        0.1042470932006836,
+                        1.0
+                    ],
+                    "color_change": [
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+                    "color_change_speed": 1.0,
+                    "emissive": 10.0,
+                    "final_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "lifetime": 0.10000000149011612,
+                    "local_offset": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "local_offset_follows_rotation": true,
+                    "minimum_distance": 0.10000000149011612,
+                    "play_on_start": true,
+                    "texture": "Resource/trail/trail.png",
+                    "width": 0.5
+                }
+            ],
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ]
+            },
+            "type": "EMPTY"
+        }
+    ],
+    "rail_camera_groups": []
+}

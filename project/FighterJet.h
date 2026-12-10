@@ -59,6 +59,7 @@ private:
 		{ 0.0f, 0.0f, 0.0f }, // rotate
 		{ 0.0f, 0.0f, 0.0f }  // translate
 	};
+	Vector3 bulletTranslate = { 0.0f, 0.0f, 0.0f };
 
 	bool isDead_ = false;
 	bool isDefeated_ = false; // プレイヤーに倒されたか

@@ -27,6 +27,7 @@
 #include "ScoreManager.h"
 #include "EnemyBoss.h"
 #include "WindowAPI.h"
+#include "HitStopManager.h"
 #include <algorithm>
 #include <cstring>
 #include <cctype>
@@ -701,8 +702,6 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 	}
 
 	wasUltActive_ = ultActive; // 既存の行
-
-	wasUltActive_ = ultActive;
 
 	// Each finished boost keeps its own closing sequence, including on reactivation.
 	for (auto& closing : closingErrorWindows_) {

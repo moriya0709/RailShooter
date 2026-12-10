@@ -12,7 +12,8 @@
         "Enemy",
         "Score",
         "カーブ",
-        "Clear"
+        "Clear",
+        "Bullet"
     ],
     "name": "scene",
     "objects": [
@@ -25,9 +26,9 @@
             "name": "MainCamera",
             "transform": {
                 "rotation": [
-                    0.15975810587406158,
-                    -0.0332413949072361,
-                    3.1748507022857666
+                    0.255450576543808,
+                    -0.023138806223869324,
+                    3.1738901138305664
                 ],
                 "scaling": [
                     1.0,
@@ -35,9 +36,9 @@
                     1.0
                 ],
                 "translation": [
-                    259.0879211425781,
-                    702.745849609375,
-                    344.2161865234375
+                    259.114990234375,
+                    745.9352416992188,
+                    344.2166442871094
                 ]
             },
             "type": "EMPTY"
@@ -459,7 +460,7 @@
                     960.0,
                     540.0
                 ],
-                "rotation": 1.197852611541748,
+                "rotation": 0.589074969291687,
                 "scale": [
                     1.0,
                     1.0
@@ -596,7 +597,7 @@
                     960.0,
                     540.0
                 ],
-                "rotation": 0.2395705133676529,
+                "rotation": 0.11781499534845352,
                 "scale": [
                     0.8000000715255737,
                     0.8000000715255737
@@ -733,7 +734,7 @@
                     960.0,
                     540.0
                 ],
-                "rotation": 0.7187115550041199,
+                "rotation": 0.35344499349594116,
                 "scale": [
                     1.0,
                     1.0
@@ -825,9 +826,9 @@
             "name": "cockpit",
             "transform": {
                 "rotation": [
-                    -0.3861645460128784,
-                    0.24237194657325745,
-                    2.8992180824279785
+                    -0.1072806864976883,
+                    0.11789218336343765,
+                    3.034403085708618
                 ],
                 "scaling": [
                     1.0,
@@ -835,9 +836,9 @@
                     1.0
                 ],
                 "translation": [
-                    259.13018798828125,
-                    702.745849609375,
-                    344.20733642578125
+                    259.0820007324219,
+                    745.9352416992188,
+                    344.2087097167969
                 ]
             },
             "type": "EMPTY"
@@ -866,9 +867,9 @@
             ],
             "transform": {
                 "rotation": [
-                    0.2205149233341217,
-                    9.723814010620117,
-                    0.0628262609243393
+                    0.2999696135520935,
+                    9.591375350952148,
+                    0.27222397923469543
                 ],
                 "scaling": [
                     1.0,
@@ -876,9 +877,9 @@
                     1.0
                 ],
                 "translation": [
-                    -34.35590744018555,
-                    -558.4827270507813,
-                    128.70269775390625
+                    -30.535850524902344,
+                    -491.3477478027344,
+                    137.7069091796875
                 ]
             },
             "type": "EMPTY"
@@ -907,9 +908,9 @@
             ],
             "transform": {
                 "rotation": [
-                    0.2205149233341217,
-                    9.723814010620117,
-                    0.0628262609243393
+                    0.2999696135520935,
+                    9.591375350952148,
+                    0.27222397923469543
                 ],
                 "scaling": [
                     1.0,
@@ -917,9 +918,9 @@
                     1.0
                 ],
                 "translation": [
-                    -34.35590744018555,
-                    -558.4827270507813,
-                    128.70269775390625
+                    -30.535850524902344,
+                    -491.3477478027344,
+                    137.7069091796875
                 ]
             },
             "type": "EMPTY"
@@ -997,8 +998,8 @@
             "name": "GameOverText_1",
             "rect_transform": {
                 "position": [
-                    961.8634643554688,
-                    377.05029296875
+                    979.10400390625,
+                    387.62799072265625
                 ],
                 "rotation": 0.0,
                 "scale": [
@@ -8566,13 +8567,13 @@
             "name": "arrow",
             "rect_transform": {
                 "position": [
-                    959.0325317382813,
-                    140.00115966796875
+                    963.1802978515625,
+                    939.9873046875
                 ],
-                "rotation": -1.5732150077819824,
+                "rotation": 1.5628454685211182,
                 "scale": [
-                    0.704466700553894,
-                    0.704466700553894
+                    0.8943483829498291,
+                    0.8943483829498291
                 ]
             },
             "sprite_file_name": "Resource/arrow/arrow.png",
@@ -8661,9 +8662,9 @@
             "name": "FighterJet_Death",
             "transform": {
                 "rotation": [
-                    -0.016205469146370888,
-                    0.7622613906860352,
-                    1.5074892044067383
+                    0.22415196895599365,
+                    0.020373649895191193,
+                    3.135965585708618
                 ],
                 "scaling": [
                     0.30000001192092896,
@@ -8671,9 +8672,9 @@
                     0.30000001192092896
                 ],
                 "translation": [
-                    390.1498718261719,
-                    -596.5943603515625,
-                    189.4556121826172
+                    262.4127502441406,
+                    -48.19472885131836,
+                    299.06695556640625
                 ]
             },
             "type": "EMPTY"
@@ -9201,8 +9202,8 @@
             "name": "RockOn_Reticle",
             "rect_transform": {
                 "position": [
-                    1182.8695068359375,
-                    254.33653259277344
+                    492.1468200683594,
+                    -40.19293975830078
                 ],
                 "rotation": 0.0,
                 "scale": [
@@ -15501,6 +15502,307 @@
                 ],
                 "translation": [
                     5.0,
+                    0.0,
+                    0.0
+                ]
+            },
+            "type": "EMPTY"
+        },
+        {
+            "active": true,
+            "components": [
+                "Trail"
+            ],
+            "group": "Bullet",
+            "name": "Player_NormalBullet",
+            "trails": [
+                {
+                    "color": [
+                        1.0,
+                        0.5400187373161316,
+                        0.1042470932006836,
+                        1.0
+                    ],
+                    "color_change": [
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+                    "color_change_speed": 1.0,
+                    "emissive": 10.0,
+                    "final_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "lifetime": 0.10000000149011612,
+                    "local_offset": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "local_offset_follows_rotation": true,
+                    "minimum_distance": 0.10000000149011612,
+                    "play_on_start": true,
+                    "texture": "Resource/trail/trail.png",
+                    "width": 0.5
+                }
+            ],
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ]
+            },
+            "type": "EMPTY"
+        },
+        {
+            "active": true,
+            "components": [
+                "Trail",
+                "Particle"
+            ],
+            "group": "Bullet",
+            "name": "Player_MissileBullet",
+            "particles": [
+                {
+                    "count": 8,
+                    "frequency": 0.10000000149011612,
+                    "group": "obj",
+                    "local_offset": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "override_emission_settings": false,
+                    "play_on_start": true,
+                    "preset": "Resource/particle/missile.csv"
+                }
+            ],
+            "trails": [
+                {
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "color_change": [
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+                    "color_change_speed": 1.0,
+                    "emissive": 1.0,
+                    "final_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "lifetime": 4.0,
+                    "local_offset": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "local_offset_follows_rotation": true,
+                    "minimum_distance": 0.10000000149011612,
+                    "play_on_start": true,
+                    "texture": "Resource/trail/trail.png",
+                    "width": 1.0
+                }
+            ],
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    1.0,
+                    0.0,
+                    0.0
+                ]
+            },
+            "type": "EMPTY"
+        },
+        {
+            "active": true,
+            "components": [
+                "Particle"
+            ],
+            "group": "Bullet",
+            "name": "FighterJet_Bullet",
+            "particles": [
+                {
+                    "count": 8,
+                    "frequency": 0.10000000149011612,
+                    "group": "obj",
+                    "local_offset": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "override_emission_settings": false,
+                    "play_on_start": true,
+                    "preset": "Resource/particle/bullet.csv"
+                }
+            ],
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    1.0,
+                    0.0,
+                    0.0
+                ]
+            },
+            "type": "EMPTY"
+        },
+        {
+            "active": true,
+            "components": [
+                "Trail"
+            ],
+            "group": "Bullet",
+            "name": "MachineGun_Bullet",
+            "trails": [
+                {
+                    "color": [
+                        1.0,
+                        0.5400187373161316,
+                        0.1042470932006836,
+                        1.0
+                    ],
+                    "color_change": [
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+                    "color_change_speed": 1.0,
+                    "emissive": 10.0,
+                    "final_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "lifetime": 0.10000000149011612,
+                    "local_offset": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "local_offset_follows_rotation": true,
+                    "minimum_distance": 0.10000000149011612,
+                    "play_on_start": true,
+                    "texture": "Resource/trail/trail.png",
+                    "width": 0.5
+                }
+            ],
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    1.0,
+                    0.0,
+                    0.0
+                ]
+            },
+            "type": "EMPTY"
+        },
+        {
+            "active": true,
+            "components": [
+                "Trail"
+            ],
+            "group": "Bullet",
+            "name": "Tank_Bullet",
+            "trails": [
+                {
+                    "color": [
+                        1.0,
+                        0.5400187373161316,
+                        0.1042470932006836,
+                        1.0
+                    ],
+                    "color_change": [
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+                    "color_change_speed": 1.0,
+                    "emissive": 10.0,
+                    "final_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "lifetime": 2.0,
+                    "local_offset": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "local_offset_follows_rotation": true,
+                    "minimum_distance": 0.10000000149011612,
+                    "play_on_start": true,
+                    "texture": "Resource/trail/trail.png",
+                    "width": 5.0
+                }
+            ],
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    2.0,
                     0.0,
                     0.0
                 ]

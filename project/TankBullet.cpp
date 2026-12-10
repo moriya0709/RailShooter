@@ -23,12 +23,12 @@ void TankBullet::Initialize(Vector3 position, Vector3 playerPosition) {
     velocity.y = direction.y * speed;
     velocity.z = direction.z * speed;
 
-    // トレイルエフェクトの初期化
-    trailEffect = std::make_shared<TrailEffect>();
-    trailEffect->Initialize("Resource/trail/trail.png", transform, width, trailMaxLifeTime);
-    trailEffect->LoadCsv("Resource/trail/shot.csv");
-    TrailEffectManager::GetInstance()->AddTrail(trailEffect);
-
+    // オブジェクトを生成
+    std::string templateError;
+    if (!bulletTemplate_.Load("Tank_Bullet", &templateError)) {
+        OutputDebugStringA(("Tank_Bullet template: " + templateError + "\n").c_str());
+    }
+    bulletObject_ = bulletTemplate_.Instantiate("Tank_Bullet");
 }
 
 void TankBullet::Update() {
@@ -47,8 +47,12 @@ void TankBullet::Update() {
         SetDead(true);
     }
 
-    trailEffect->AddPoint(transform.translate);
-    trailEffect->SetTranslate(transform.translate);
+    // オブジェクトの更新
+    auto* bulletTransform = bulletObject_->GetComponent<TransformComponent>();
+    if (bulletTransform) {
+        bulletTransform->SetTransform(transform);
+    }
+    bulletObject_->Update();
 }
 
 OBB TankBullet::GetOBB() {

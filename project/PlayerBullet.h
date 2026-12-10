@@ -11,6 +11,7 @@ public:
 	virtual ~PlayerBullet() = default;
 
 	virtual void Update() override = 0;
+	virtual void Draw() override = 0;
 	
 	// デルタタイム
 	float GetDeltaTime() { return deltaTime_; }

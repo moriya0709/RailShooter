@@ -55,6 +55,7 @@ public:
 	void  SetUltActiveTimerMax(float ultActiveTimerMax) {ultActiveTimerMax_ = ultActiveTimerMax; }
 	void SetUltPoint(float value) { ultPoint = std::clamp(value, 0.0f, ultPointMax); }
 	void AddUltPoint(float value) { SetUltPoint(ultPoint + value); }
+	bool GetAvoidActive() const { if(avoidState_ == AvoidLeft || avoidState_ == AvoidRight) return true; return false; }
 
 	const std::list<PlayerBullet*>& GetBullets() const { return bullets_; }
 
@@ -73,6 +74,7 @@ private:
 	Vector3 scale_ = { 3.0f, 3.0f, 3.0f };
 
 	PlayerInput playerInput{};
+	PlayerInput avoidInput{};
 
 	Vector3 basePos = { 0.0f, 0.0f, 0.0f };
 	Vector3 baseRot = { 0.0f, 0.0f, 0.0f };
@@ -199,6 +201,30 @@ private:
 	float aimAssistSpeed = 8.0f;     // ターゲットへ引き寄せる滑らかさ（追従速度）
 	float assistPitch_ = 0.0f;
 	float assistYaw_ = 0.0f;
+
+	// 回避
+	enum AvoidState {
+		AvoidNone,
+		AvoidLeft,
+		AvoidRight,
+		AvoidReturning,
+	};
+	AvoidState avoidState_ = AvoidNone;
+	float avoidTimer_ = 0.0f;
+	float avoidRollTimer_ = 0.0f;      // 回避開始〜復帰完了まで通しで進むタイマー
+	float avoidDuration_ = 0.45f;      // 往路（飛び出し）にかかる時間（秒）
+	float avoidRollDuration_ = 1.0f;   // 1回転にかかる合計時間（秒）
+	float avoidDistance_ = 6.0f;       // 1回の回避で移動する距離
+	float maxAvoidOffsetX_ = 10.0f;    // ベース座標からの最大移動制限
+	float avoidReturnSpeed_ = 4.0f;    // 回避後にベース座標へ戻る速さ
+	float avoidStartX_ = 0.0f;         // 回避開始時のXオフセット
+	float avoidTargetX_ = 0.0f;        // 回避目標のXオフセット
+
+	// 回避ロール用
+	float avoidRollAmount_ = 6.2831853f; // 1回転（2πラジアン）
+	float avoidRollOffset_ = 0.0f;       // 現在の回避ロール角
+	float avoidStartRoll_ = 0.0f;        // 回避開始時のロール角
+	float avoidTargetRoll_ = 0.0f;       // 回避目標のロール角
 
 	void Move();
 	void UpdateNormal(float deltaTime);

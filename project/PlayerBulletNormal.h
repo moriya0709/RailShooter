@@ -5,7 +5,10 @@
 
 #include "PlayerBullet.h"
 #include "TrailEffect.h"
+#include "GameObject.h"
+#include "LevelObjectFactory.h"
 #include "Calc.h"
+#include <vector>
 
 class Enemy;
 
@@ -16,6 +19,7 @@ public:
 	// ロックオン時（先読み座標へ発射）
 	void Initialize(const Vector3& position, const Vector3& targetPosition, const Vector3& inheritedVelocity);
 	void Update() override;
+	void Draw() override;
 
 	Vector3 GetTranslate() const override { return transform.translate; }
 	Vector3 GetPreviousTranslate() const override { return previousTranslate_; }
@@ -39,9 +43,9 @@ private:
 	{ 0.0f, 0.0f, 0.0f }, // rotate
 	{ 1.0f, 1.0f, 1.0f }  // scale
 	};
+	ObjectTemplate bulletTemplate_;
+	std::unique_ptr<GameObject> bulletObject_;
 	Vector3 previousTranslate_ = { 0.0f, 0.0f, 0.0f };
-	float width = 0.5f; // 弾の幅
-	float trailMaxLifeTime = 0.1f; // トレイルの寿命
 	Vector3 velocity = { 0.0f, 0.0f, 30.0f }; // 弾の速度
 	Vector3 projectileVelocity_ = { 0.0f, 0.0f, 0.5f };
 	Vector3 inheritedVelocity_ = { 0.0f, 0.0f, 0.0f };
@@ -50,7 +54,5 @@ private:
 	static constexpr float kLifeTime = 5.0f; // 弾の寿命（秒）
 	int damage = 1; // 弾のダメージ量
 	float spreadAngleDeg_ = 1.0f; // 拡散角度
-
-	std::shared_ptr<TrailEffect> trailEffect;
 };
 

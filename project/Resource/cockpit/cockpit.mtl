@@ -1,4 +1,4 @@
-# Blender 5.1.0 MTL File: 'F-35-Cockpit.blend'
+# Blender 5.1.0 MTL File: 'コックピット.blend'
 # www.blender.org
 
 newmtl GunView
@@ -9,7 +9,7 @@ Ke 0.000000 0.000000 0.000000
 Ni 1.450000
 d 1.000000
 illum 2
-map_Kd textures/maxresdefault.jpg
+map_Kd C:/Users/k024g/Documents/Desktop/Rail Shooter/project/Resource/cockpit/textures/maxresdefault.jpg
 
 newmtl MdfLeft
 Ns 250.000000

@@ -168,6 +168,8 @@ void PlayerBulletMissile::Update() {
 
 }
 
+void PlayerBulletMissile::Draw() {}
+
 OBB PlayerBulletMissile::GetOBB() {
 	OBB obb;
 	// 1. 中心座標[cite: 3]

@@ -3,6 +3,10 @@
 #include "CameraManager.h"
 #include "TrailEffectManager.h"
 #include "GameObject.h"
+#include "TransformComponent.h"
+#include "ModelRendererComponent.h"
+#include <string>
+#include <Windows.h>
 
 void PlayerBulletNormal::Initialize(const Vector3& position, const Vector3& inheritedVelocity) {
 	// アクティブカメラの前方向(Z軸)を抽出
@@ -85,11 +89,12 @@ void PlayerBulletNormal::InitializeWithDirection(const Vector3& position, const 
 		projectileVelocity_.z = dir.z * speed;
 	}
 
-	// トレイルエフェクトの初期化
-	trailEffect = std::make_shared<TrailEffect>();
-	trailEffect->Initialize("Resource/trail/trail.png", transform, width, trailMaxLifeTime);
-	trailEffect->LoadCsv("Resource/trail/shot.csv");
-	TrailEffectManager::GetInstance()->AddTrail(trailEffect);
+	// オブジェクトを生成
+	std::string templateError;
+	if (!bulletTemplate_.Load("Player_NormalBullet", &templateError)) {
+		OutputDebugStringA(("Player_NormalBullet template: " + templateError + "\n").c_str());
+	}
+	bulletObject_ = bulletTemplate_.Instantiate("PlayerNormalBullet");
 }
 
 void PlayerBulletNormal::Update() {
@@ -117,8 +122,18 @@ void PlayerBulletNormal::Update() {
 		GetGameObject()->GetTransformComponent()->SetTransform(transform);
 	}
 
-	trailEffect->AddPoint(transform.translate);
-	trailEffect->SetTranslate(transform.translate);
+	auto* bulletTransform = bulletObject_->GetComponent<TransformComponent>();
+	if (bulletTransform) {
+		bulletTransform->SetTransform(transform);
+	}
+	bulletObject_->Update();
+}
+
+void PlayerBulletNormal::Draw() {
+	auto* bulletRender = bulletObject_->GetComponent<ModelRendererComponent>();
+	if (bulletRender) {
+		bulletRender->Draw();
+	}
 }
 
 OBB PlayerBulletNormal::GetOBB() {

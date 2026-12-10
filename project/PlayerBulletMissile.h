@@ -19,6 +19,7 @@ class PlayerBulletMissile : public PlayerBullet {
 public:
 	void Initialize(const Vector3 position, Enemy* target, const Vector3& inheritedVelocity);
 	void Update() override;
+	void Draw() override;
 
 	Vector3 GetTranslate() const override { return transform.translate; }
 	Vector3 GetPreviousTranslate() const override { return previousTranslate_; }

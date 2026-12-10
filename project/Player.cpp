@@ -85,6 +85,14 @@ void Player::ResetRailOffset() {
 	playerPositionOffset = {};
 	velocity = {};
 	launchVelocity_ = {};
+	avoidState_ = AvoidNone;
+	avoidTimer_ = 0.0f;
+	avoidStartX_ = 0.0f;
+	avoidTargetX_ = 0.0f;
+	avoidRollOffset_ = 0.0f;
+	avoidStartRoll_ = 0.0f;
+	avoidTargetRoll_ = 0.0f;
+	avoidRollTimer_ = 0.0f;
 
 	translate_ = basePos;
 	rotate_ = baseRot;
@@ -345,10 +353,27 @@ void Player::Move() {
 	playerInput.axisY = 0.0f;
 
 	// キーボード入力
-	if (input->PushKey(DIK_W)) playerInput.axisY = 1.0f;
-	if (input->PushKey(DIK_S)) playerInput.axisY = -1.0f;
-	if (input->PushKey(DIK_A)) playerInput.axisX = -1.0f;
-	if (input->PushKey(DIK_D)) playerInput.axisX = 1.0f;
+
+	// 回避
+	if (avoidState_ == AvoidNone) {
+		if (input->PushKey(DIK_A)) {
+			avoidState_ = AvoidLeft;
+			avoidTimer_ = 0.0f;
+			avoidRollTimer_ = 0.0f;
+			avoidStartX_ = playerPositionOffset.x;
+			avoidTargetX_ = std::clamp(playerPositionOffset.x - avoidDistance_, -maxAvoidOffsetX_, maxAvoidOffsetX_);
+			avoidStartRoll_ = avoidRollOffset_;
+			avoidTargetRoll_ = avoidRollAmount_;  // 左回避：反時計回り（+）
+		} else if (input->PushKey(DIK_D)) {
+			avoidState_ = AvoidRight;
+			avoidTimer_ = 0.0f;
+			avoidRollTimer_ = 0.0f;
+			avoidStartX_ = playerPositionOffset.x;
+			avoidTargetX_ = std::clamp(playerPositionOffset.x + avoidDistance_, -maxAvoidOffsetX_, maxAvoidOffsetX_);
+			avoidStartRoll_ = avoidRollOffset_;
+			avoidTargetRoll_ = -avoidRollAmount_; // 右回避：時計回り（-）
+		}
+	}
 
 	// マウス入力
 	float mouseDX = static_cast<float>(input->GetMouseX());
@@ -547,21 +572,52 @@ void Player::UpdateNormal(float deltaTime) {
 	float posT = 1.0f - std::exp(-positionSpeed * deltaTime);
 	currentLocalOffset = Lerp(currentLocalOffset, targetOffset, posT);
 
-	rotate_.x = baseRot.x + currentPitch;
-	rotate_.y = baseRot.y + currentYaw;
-	rotate_.z = baseRot.z + currentRoll;
+	// 回避
+	if (avoidState_ == AvoidLeft || avoidState_ == AvoidRight) {
+		avoidTimer_ += deltaTime;
+		float t = std::clamp(avoidTimer_ / avoidDuration_, 0.0f, 1.0f);
 
-	// 自機のローカル移動
-	float moveT = 1.0f - std::exp(-inertiaSpeed * deltaTime);
-	Vector2 targetVelocity = {
-		playerInput.axisX * moveSpeed,
-		playerInput.axisY * moveSpeed
-	};
-	velocity.x = Lerp(velocity.x, targetVelocity.x, moveT);
-	velocity.y = Lerp(velocity.y, targetVelocity.y, moveT);
+		// Ease-Out Cubic（初速が速く、終わり際に減速して緩急をつける）
+		float invT = 1.0f - t;
+		float easedT = 1.0f - (invT * invT * invT);
 
-	playerPositionOffset.x = std::clamp(playerPositionOffset.x + velocity.x * deltaTime, -moveLimitX, moveLimitX);
-	playerPositionOffset.y = std::clamp(playerPositionOffset.y + velocity.y * deltaTime, -moveLimitY, moveLimitY);
+		playerPositionOffset.x = Lerp(avoidStartX_, avoidTargetX_, easedT);
+
+		if (t >= 1.0f) {
+			avoidState_ = AvoidReturning; // 復帰状態へ移行（avoidRollTimer_はリセットしない）
+			avoidTimer_ = 0.0f;
+		}
+	} else if (avoidState_ == AvoidReturning) {
+		// 回避後はベースの座標（オフセット0）へ徐々に戻す
+		float returnT = 1.0f - std::exp(-avoidReturnSpeed_ * deltaTime);
+		playerPositionOffset.x = Lerp(playerPositionOffset.x, 0.0f, returnT);
+
+		constexpr float kReturnCompleteThreshold = 0.05f;
+		bool isPosReturned = (std::abs(playerPositionOffset.x) <= kReturnCompleteThreshold);
+		bool isRollFinished = (avoidRollTimer_ >= avoidRollDuration_);
+
+		if (isPosReturned) {
+			playerPositionOffset.x = 0.0f;
+		}
+
+		// 位置と1回転の両方が完了したら待機状態へ戻す
+		if (isPosReturned && isRollFinished) {
+			avoidRollOffset_ = 0.0f;
+			avoidState_ = AvoidNone;
+		}
+	}
+
+	// 回避ロール（開始から戻りきるまで1本のカーブで連続回転）
+	if (avoidState_ != AvoidNone) {
+		avoidRollTimer_ += deltaTime;
+		float rollT = std::clamp(avoidRollTimer_ / avoidRollDuration_, 0.0f, 1.0f);
+
+		// Ease-Out Quint（5乗）：sinよりも初速と終速の差が極端に大きくなる
+		float invT = 1.0f - rollT;
+		float easedRollT = 1.0f - (invT * invT * invT * invT * invT);
+
+		avoidRollOffset_ = Lerp(avoidStartRoll_, avoidTargetRoll_, easedRollT);
+	}
 
 	Vector3 combinedOffset = {
 		playerPositionOffset.x + currentLocalOffset.x,
@@ -623,7 +679,7 @@ void Player::UpdateNormal(float deltaTime) {
 	// 最終的な姿勢にアシスト角を加算
 	rotate_.x = baseRot.x + currentPitch + assistPitch_;
 	rotate_.y = baseRot.y + currentYaw + assistYaw_;
-	rotate_.z = baseRot.z + currentRoll;
+	rotate_.z = baseRot.z + currentRoll + avoidRollOffset_;
 
 	// 弾の更新
 	for (auto& bulletObject : bulletObjects_) {
@@ -643,13 +699,18 @@ void Player::UpdateNormal(float deltaTime) {
 	if (cockpitObject && cockpitModel) {
 		float cockpitRotT = 1.0f - std::exp(-cockpitRotFollowSpeed_ * deltaTime);
 		Vector3 targetLocalRot = { currentPitch + assistPitch_, currentYaw + assistYaw_, currentRoll };
-		cockpitLocalRotate_ = Lerp(cockpitLocalRotate_, targetLocalRot, cockpitRotT);
+		if (avoidState_ != AvoidNone) {
+			// 回避から復帰完了までは追従遅れをなくす。
+			cockpitLocalRotate_ = targetLocalRot;
+		} else {
+			cockpitLocalRotate_ = Lerp(cockpitLocalRotate_, targetLocalRot, cockpitRotT);
+		}
 
 		cockpitModel->SetTranslate(translate_);
 		cockpitModel->SetRotate({
-			baseRot.x + cockpitLocalRotate_.x - 0.2f,
+			baseRot.x + cockpitLocalRotate_.x,
 			baseRot.y + cockpitLocalRotate_.y,
-			baseRot.z + cockpitLocalRotate_.z
+			baseRot.z + cockpitLocalRotate_.z + avoidRollOffset_
 			});
 	}
 

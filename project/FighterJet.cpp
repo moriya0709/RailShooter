@@ -242,9 +242,11 @@ void FighterJet::Update(Vector3 playerPosition, float currentPlayerProgress) {
 	if (isShot) ++pathAttackCount;
 	isShot = false;
 	while (pathAttackCount-- > 0) {
+		bulletTranslate = transform.translate;
+		bulletTranslate.y -= 0.5f; // 弾の発射位置を調整（必要に応じて変更）
 		auto bulletObject = std::make_unique<GameObject>("EnemyBullet");
 		auto bullet = bulletObject->AddComponent<FighterJetBullet>();
-		bullet->Initialize(transform.translate, playerPosition);
+		bullet->Initialize(bulletTranslate, playerPosition);
 		bulletObject->Initialize();
 		bullets_.push_back(bullet);
 		bulletObjects_.push_back(std::move(bulletObject));

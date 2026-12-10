@@ -2,9 +2,9 @@
 #include <memory>
 
 #include "PlayerBullet.h"
-#include "TrailEffect.h"
 #include "Calc.h"
-#include "ParticleEmitter.h"
+#include "GameObject.h"
+#include "LevelObjectFactory.h"
 
 class Enemy;
 
@@ -19,7 +19,6 @@ class PlayerBulletMissile : public PlayerBullet {
 public:
 	void Initialize(const Vector3 position, Enemy* target, const Vector3& inheritedVelocity);
 	void Update() override;
-	void Draw() override;
 
 	Vector3 GetTranslate() const override { return transform.translate; }
 	Vector3 GetPreviousTranslate() const override { return previousTranslate_; }
@@ -48,12 +47,12 @@ private:
 	{ 0.0f, 0.0f, 0.0f }, // rotate
 	{ 1.0f, 1.0f, 1.0f }  // scale
 	};
+	ObjectTemplate bulletTemplate_;
+	std::unique_ptr<GameObject> bulletObject_;
 	Vector3 previousTranslate_ = { 0.0f, 0.0f, 0.0f };
 
 	LaunchDirection launchDirection = LaunchDirection::Right; // 発射方向
 
-	float width = 1.0f; // 弾の幅
-	float trailMaxLifeTime = 4.0f; // トレイルの寿命
 	Vector3 velocity = { 0.0f, 0.0f, 30.0f }; // 弾の速度
 	Vector3 projectileVelocity_ = { 0.0f, 0.0f, 0.5f };
 	Vector3 inheritedVelocity_ = { 0.0f, 0.0f, 0.0f };
@@ -73,8 +72,5 @@ private:
 	float spiralSpeed = 5.0f;                // 周囲を回る速度
 	float spiralRadius = 0.5f;                // 螺旋（竜巻）の太さ（半径）
 	float spiralDirection = 1.0f;				// 回転方向用フラグ（1.0f: 時計回り, -1.0f: 反時計回り）
-
-	std::shared_ptr<TrailEffect> trailEffect;
-	std::shared_ptr<ParticleEmitter> particle;
 };
 

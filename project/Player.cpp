@@ -802,6 +802,26 @@ void Player::UpdateDeath(float deltaTime) {
 	rotate_.x = Lerp(rotate_.x, 0.3f, 0.01f);
 	rotate_.z += spinSpeed * deltaTime;
 
+	// デス演出中は機体と一体で落下・回転させる。
+	if (cockpitObject && cockpitModel) {
+		cockpitModel->SetTranslate(translate_);
+		cockpitModel->SetRotate(rotate_);
+	}
+
+	// ゲージ更新
+	// hp
+	if (auto* object = GameObject::FindByName("HpGauge")) {
+		if (auto* sprite = object->GetComponent<SpriteRendererComponent>()) {
+			sprite->SetRadialGaugeProgress(0.0f);
+		}
+	}
+	// ダメージ
+	if (auto* object = GameObject::FindByName("HpGauge_Damage")) {
+		if (auto* sprite = object->GetComponent<SpriteRendererComponent>()) {
+			sprite->SetRadialGaugeProgress(0.0f);
+		}
+	}
+
 	if (GetGameObject()) {
 		GetGameObject()->GetTransformComponent()->SetTranslate(translate_);
 		GetGameObject()->GetTransformComponent()->SetRotate(rotate_);

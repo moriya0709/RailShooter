@@ -64,7 +64,26 @@ void DrawObjectTemplates(Level& level, std::vector<std::unique_ptr<GameObject>>&
 	static char templateName[128] = {};
 	static std::string status;
 	static std::filesystem::path templateToDelete;
+	static std::filesystem::path templateToOverwrite;
+	static ObjectData pendingTemplateObject;
 	bool openDeleteConfirmation = false;
+	bool openOverwriteConfirmation = false;
+	auto saveTemplate = [](const std::filesystem::path& path, const ObjectData& object) {
+		std::error_code createDirectoryError;
+		std::filesystem::create_directories(path.parent_path(), createDirectoryError);
+		if (createDirectoryError) {
+			status = "Could not create the template directory: " + createDirectoryError.message();
+			return;
+		}
+
+		LevelData data{};
+		data.name = "scene";
+		data.objects.push_back(object);
+		Level templateLevel;
+		templateLevel.SetLevelData(&data);
+		templateLevel.SaveJson(path.string());
+		status = std::filesystem::exists(path) ? "Template saved." : "Could not save template.";
+	};
 	ImGui::InputTextWithHint("##TemplateName", "Template name (letters, numbers, _ or -)",
 		templateName, IM_ARRAYSIZE(templateName));
 	if (ImGui::Button("Save Selected as Template")) {
@@ -86,13 +105,8 @@ void DrawObjectTemplates(Level& level, std::vector<std::unique_ptr<GameObject>>&
 			const std::filesystem::path path = std::filesystem::path("Resource/levels/object_templates") / (name + ".json");
 			if (index >= level.GetLevelData()->objects.size()) {
 				status = "The selected object has no level data.";
-			} else if (std::filesystem::exists(path)) {
-				status = "That template already exists; choose another name.";
 			} else {
-				LevelData data{};
-				data.name = "scene";
-				data.objects.push_back(level.GetLevelData()->objects[index]);
-				auto& object = data.objects.back();
+				ObjectData object = level.GetLevelData()->objects[index];
 				object.groupName.clear();
 				object.transform = selectedObject->GetTransformComponent()->GetTransform();
 				if (auto* rect = selectedObject->GetComponent<RectTransformComponent>()) {
@@ -100,10 +114,13 @@ void DrawObjectTemplates(Level& level, std::vector<std::unique_ptr<GameObject>>&
 					object.rectRotation = rect->GetRotation();
 					object.rectScale = rect->GetScale();
 				}
-				Level templateLevel;
-				templateLevel.SetLevelData(&data);
-				templateLevel.SaveJson(path.string());
-				status = std::filesystem::exists(path) ? "Template saved." : "Could not save template.";
+				if (std::filesystem::exists(path)) {
+					templateToOverwrite = path;
+					pendingTemplateObject = std::move(object);
+					openOverwriteConfirmation = true;
+				} else {
+					saveTemplate(path, object);
+				}
 			}
 		}
 	}
@@ -160,6 +177,22 @@ void DrawObjectTemplates(Level& level, std::vector<std::unique_ptr<GameObject>>&
 		ImGui::SameLine();
 		ImGui::TextUnformatted(name.c_str());
 		ImGui::PopID();
+	}
+	if (openOverwriteConfirmation) ImGui::OpenPopup("Overwrite Object Template?");
+	if (ImGui::BeginPopupModal("Overwrite Object Template?", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+		ImGui::Text("Overwrite template '%s'?", templateToOverwrite.stem().string().c_str());
+		ImGui::TextWrapped("Its current contents will be replaced with the selected object.");
+		if (ImGui::Button("Overwrite Template")) {
+			saveTemplate(templateToOverwrite, pendingTemplateObject);
+			templateToOverwrite.clear();
+			ImGui::CloseCurrentPopup();
+		}
+		ImGui::SameLine();
+		if (ImGui::Button("Cancel##OverwriteTemplate")) {
+			templateToOverwrite.clear();
+			ImGui::CloseCurrentPopup();
+		}
+		ImGui::EndPopup();
 	}
 	if (openDeleteConfirmation) ImGui::OpenPopup("Delete Object Template?");
 	if (ImGui::BeginPopupModal("Delete Object Template?", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {

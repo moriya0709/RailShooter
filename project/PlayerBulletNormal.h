@@ -4,7 +4,6 @@
 #include <cmath>
 
 #include "PlayerBullet.h"
-#include "TrailEffect.h"
 #include "GameObject.h"
 #include "LevelObjectFactory.h"
 #include "Calc.h"
@@ -19,7 +18,6 @@ public:
 	// ロックオン時（先読み座標へ発射）
 	void Initialize(const Vector3& position, const Vector3& targetPosition, const Vector3& inheritedVelocity);
 	void Update() override;
-	void Draw() override;
 
 	Vector3 GetTranslate() const override { return transform.translate; }
 	Vector3 GetPreviousTranslate() const override { return previousTranslate_; }

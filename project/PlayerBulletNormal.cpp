@@ -4,7 +4,6 @@
 #include "TrailEffectManager.h"
 #include "GameObject.h"
 #include "TransformComponent.h"
-#include "ModelRendererComponent.h"
 #include <string>
 #include <Windows.h>
 
@@ -94,7 +93,7 @@ void PlayerBulletNormal::InitializeWithDirection(const Vector3& position, const 
 	if (!bulletTemplate_.Load("Player_NormalBullet", &templateError)) {
 		OutputDebugStringA(("Player_NormalBullet template: " + templateError + "\n").c_str());
 	}
-	bulletObject_ = bulletTemplate_.Instantiate("PlayerNormalBullet");
+	bulletObject_ = bulletTemplate_.Instantiate("Player_NormalBullet");
 }
 
 void PlayerBulletNormal::Update() {
@@ -122,18 +121,12 @@ void PlayerBulletNormal::Update() {
 		GetGameObject()->GetTransformComponent()->SetTransform(transform);
 	}
 
+	// オブジェクトの更新
 	auto* bulletTransform = bulletObject_->GetComponent<TransformComponent>();
 	if (bulletTransform) {
 		bulletTransform->SetTransform(transform);
 	}
 	bulletObject_->Update();
-}
-
-void PlayerBulletNormal::Draw() {
-	auto* bulletRender = bulletObject_->GetComponent<ModelRendererComponent>();
-	if (bulletRender) {
-		bulletRender->Draw();
-	}
 }
 
 OBB PlayerBulletNormal::GetOBB() {

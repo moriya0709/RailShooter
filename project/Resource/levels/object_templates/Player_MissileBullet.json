@@ -1,0 +1,84 @@
+{
+    "active_rail_camera_group": "",
+    "groups": [],
+    "name": "scene",
+    "objects": [
+        {
+            "active": true,
+            "components": [
+                "Trail",
+                "Particle"
+            ],
+            "name": "Player_MissileBullet",
+            "particles": [
+                {
+                    "count": 8,
+                    "frequency": 0.10000000149011612,
+                    "group": "obj",
+                    "local_offset": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "override_emission_settings": false,
+                    "play_on_start": true,
+                    "preset": "Resource/particle/missile.csv"
+                }
+            ],
+            "trails": [
+                {
+                    "color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "color_change": [
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+                    "color_change_speed": 1.0,
+                    "emissive": 1.0,
+                    "final_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "lifetime": 4.0,
+                    "local_offset": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "local_offset_follows_rotation": true,
+                    "minimum_distance": 0.10000000149011612,
+                    "play_on_start": true,
+                    "texture": "Resource/trail/trail.png",
+                    "width": 1.0
+                }
+            ],
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    1.0,
+                    0.0,
+                    0.0
+                ]
+            },
+            "type": "EMPTY"
+        }
+    ],
+    "rail_camera_groups": []
+}

@@ -369,6 +369,7 @@ private:
 	float colorFadeElapsed_ = 0.0f;
 	bool isColorFading_ = false;
 
+
 	// レベルデータからオブジェクト生成、配置
 	void CreateLevel();
 	void ResetEnemySpawning();

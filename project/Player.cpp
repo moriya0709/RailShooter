@@ -147,7 +147,7 @@ void Player::UpdateReticle() {
 
 	const bool isLockedOn = (lockOnTimer >= requiredLockOnTime && lockedTarget != nullptr);
 	
-	Vector4 reticleColor = { 1.0f, 1.0f, 1.0f, 1.0f };
+	Vector4 reticleColor = { 0.58f, 0.58f, 1.0f, 1.0f };
 	if(isLockedOn){
 		reticleColor = { 1.0f, 0.0f, 0.0f, 1.0f };
 	}

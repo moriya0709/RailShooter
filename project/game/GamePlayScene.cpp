@@ -52,7 +52,7 @@ namespace {
 		constexpr float pi = 3.14159265358979323846f;
 		auto nearAngle = [pi](float value, float target) {
 			return target + std::remainder(value - target, 2.0f * pi);
-		};
+			};
 		const float sinX = std::clamp(-matrix.m[2][1], -1.0f, 1.0f);
 		const float cosX = std::hypot(matrix.m[2][0], matrix.m[2][2]);
 		Vector3 result{};
@@ -71,7 +71,7 @@ namespace {
 				const float y = std::remainder(value.y - reference.y, 2.0f * pi);
 				const float z = std::remainder(value.z - reference.z, 2.0f * pi);
 				return x * x + y * y + z * z;
-			};
+				};
 			if (distance(alternate) < distance(result)) result = alternate;
 		}
 		return { nearAngle(result.x, reference.x), nearAngle(result.y, reference.y), nearAngle(result.z, reference.z) };
@@ -651,11 +651,11 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 			isNoiseFadingOut_ = true;
 			noiseFadeElapsed_ = 0.0f;
 			noiseFadeStartIntensity_ = (std::max)(0.0f, randomNoiseIntensity);
-		
+
 			colorFadeStart_ = cgColorFilter;
 			colorFadeTarget_ = ultActive
 				? Vector3{ 1.0f, 0.6f, 0.6f }  // 強化中：赤系
-				: Vector3{ 1.0f, 1.0f, 1.0f }; // 通常時：緑系
+			: Vector3{ 1.0f, 1.0f, 1.0f }; // 通常時：緑系
 
 			colorFadeElapsed_ = 0.0f;
 			isColorFading_ = true;
@@ -666,7 +666,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 			noiseFadeElapsed_ += (std::max)(0.0f, deltaTime);
 			const float progress = (std::min)(noiseFadeElapsed_ / kNoiseFadeDuration, 1.0f);
 			randomNoiseIntensity = noiseFadeStartIntensity_ * (1.0f - progress);
-			
+
 			// カラーグレーディング変化
 			const Vector3 startColor = { 1.0f, 0.6f, 0.6f };
 			const Vector3 endColor = { 0.6f, 1.0f, 0.6f };
@@ -676,7 +676,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 				startColor.y + (endColor.y - startColor.y) * progress,
 				startColor.z + (endColor.z - startColor.z) * progress
 			};
-			
+
 			if (progress >= 1.0f) {
 				isNoiseFadingOut_ = false;
 				isRandomNoise = false;
@@ -740,7 +740,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 	}
 	std::erase_if(closingErrorWindows_, [](const ClosingErrorWindows& closing) {
 		return closing.index >= closing.windows.size();
-	});
+		});
 
 	auto* scoreObject = GameObject::FindByName("ScoreValueText");
 	auto* comboObject = GameObject::FindByName("ComboText");
@@ -926,7 +926,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 					isStartAction = false;
 					isRadialBlur = false;
 
-				
+
 					StartFadeIn(isFadeIn, isFadeOut);
 				} else {
 					// フェードアウト
@@ -1072,7 +1072,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 					auto* hpGauge_DamageObject = GameObject::FindByName("HpGauge_Damage");
 					auto* ultGaugeObject = GameObject::FindByName("UltGauge");
 					auto* lockOnGaugeObject = GameObject::FindByName("LockOnGauge");
-					
+
 					deactivate(reticle_1);
 					deactivate(reticle_2);
 					deactivate(reticle_3);
@@ -1110,7 +1110,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 				player->ResetRailOffset();
 
 				// 非表示にする
-				auto* cockpit = GameObject::FindByName("cockpit");	
+				auto* cockpit = GameObject::FindByName("cockpit");
 				deactivate(cockpit);
 
 			}
@@ -1154,7 +1154,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 
 					// フェードアウト
 					StartFadeOut(isFadeIn, isFadeOut);
-				}else {
+				} else {
 					// フェードイン
 					StartFadeIn(isFadeIn, isFadeOut);
 				}
@@ -1177,7 +1177,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 	for (auto it = enemies.begin(); it != enemies.end();) {
 		auto* enemy = (*it)->GetComponent<Enemy>();
 		if (enemy && enemy->IsDead()) {
-#if defined(_DEBUG) || defined(USE_IMGUI)
+		#if defined(_DEBUG) || defined(USE_IMGUI)
 			if (const auto found = spawnDiagnosticOwners.find(it->get()); found != spawnDiagnosticOwners.end()) {
 				const Vector3 position = enemy->GetTransform().translate;
 				char message[256];
@@ -1186,7 +1186,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 				OutputDebugStringA(message);
 				spawnDiagnosticOwners.erase(found);
 			}
-#endif
+		#endif
 			// 削除(erase)する直前に、プレイヤーと弾へ通知してポインタを外させる
 			player->RemoveBulletTarget(enemy);
 
@@ -1346,7 +1346,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 	PostEffect::GetInstance()->SetCRTScanlineCount(crtScanlineCount);
 	PostEffect::GetInstance()->SetCRTRGBShift(crtRGBShift);
 	PostEffect::GetInstance()->SetCRTVignette(crtVignette);
-	
+
 	// エフェクトの強さ
 	PostEffect::GetInstance()->SetIntensity(intensity);
 
@@ -2968,7 +2968,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 							level->GetLevelData()->objects[selectedIndex].objectRailPoints = points;
 							level->GetLevelData()->objects[selectedIndex].objectRailPointRotations = rotations;
 						}
-					};
+						};
 					ImGui::Text("Control Points: %d", static_cast<int>(points.size()));
 					for (size_t pointIndex = 0; pointIndex < points.size(); ++pointIndex) {
 						ImGui::PushID(static_cast<int>(pointIndex));
@@ -3052,7 +3052,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 						ImGui::Spacing();
 
 						// プルダウン（Combo）に表示する敵の種類のリスト
-						const char* enemyTypes[] = { "FighterJet","MachineGun", "Tank" , "BOSS"};
+						const char* enemyTypes[] = { "FighterJet","MachineGun", "Tank" , "BOSS" };
 						// プルダウン（Combo）に表示する移動パターンのリスト
 						const char* movePatterns[] = { "IDRE", "STRAIGHT", "WAVE", "HOMING", "PATH", "RAIL_FORWARD" };
 
@@ -3165,7 +3165,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 
 										sData.controlPoints.push_back(newPoint);
 										sData.pathAttackEvents.push_back(false);
-											sData.pathAttackDelays.push_back(0.0f);
+										sData.pathAttackDelays.push_back(0.0f);
 									}
 
 									// 各制御点の編集と削除
@@ -3180,16 +3180,16 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 										if (ImGui::Checkbox("Attack on Arrival", &attackOnArrival)) {
 											sData.pathAttackEvents[cpIdx] = attackOnArrival;
 										}
-											if (attackOnArrival) {
-												ImGui::DragFloat("Attack Delay (seconds)", &sData.pathAttackDelays[cpIdx], 0.05f, 0.0f, 3600.0f, "%.2f", ImGuiSliderFlags_AlwaysClamp);
-											}
+										if (attackOnArrival) {
+											ImGui::DragFloat("Attack Delay (seconds)", &sData.pathAttackDelays[cpIdx], 0.05f, 0.0f, 3600.0f, "%.2f", ImGuiSliderFlags_AlwaysClamp);
+										}
 
 										// 制御点削除ボタン
 										ImGui::SameLine();
 										if (ImGui::Button("Delete")) {
 											sData.controlPoints.erase(sData.controlPoints.begin() + cpIdx);
 											sData.pathAttackEvents.erase(sData.pathAttackEvents.begin() + cpIdx);
-												sData.pathAttackDelays.erase(sData.pathAttackDelays.begin() + cpIdx);
+											sData.pathAttackDelays.erase(sData.pathAttackDelays.begin() + cpIdx);
 											ImGui::PopID();
 											break;
 										}
@@ -3299,9 +3299,9 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 				if (!selectedObject->GetComponent<EasingComponent>() && ImGui::Button("Easing")) {
 					EasingData easingData{};
 					if (auto* rectTransform = selectedObject->GetComponent<RectTransformComponent>()) {
-						easingData.startPosition = easingData.goalPosition = { rectTransform->GetPosition().x, rectTransform->GetPosition().y, 0.0f};
-						easingData.startRotation = easingData.goalRotation = { 0.0f, 0.0f, rectTransform->GetRotation()};
-						easingData.startScale = easingData.goalScale = { rectTransform->GetScale().x, rectTransform->GetScale().y, 1.0f};
+						easingData.startPosition = easingData.goalPosition = { rectTransform->GetPosition().x, rectTransform->GetPosition().y, 0.0f };
+						easingData.startRotation = easingData.goalRotation = { 0.0f, 0.0f, rectTransform->GetRotation() };
+						easingData.startScale = easingData.goalScale = { rectTransform->GetScale().x, rectTransform->GetScale().y, 1.0f };
 					} else {
 						const Transform& transform = selectedObject->GetTransformComponent()->GetTransform();
 						easingData.startPosition = easingData.goalPosition = transform.translate;
@@ -3404,7 +3404,7 @@ void GamePlayScene::Draw2D() {
 				if (sprite->IsEnabled()) sprite->DrawSprite();
 			}
 		}
-	};
+		};
 	for (const auto& closing : closingErrorWindows_) drawErrorWindows(closing.windows);
 	drawErrorWindows(errorWindows_);
 }
@@ -3459,10 +3459,10 @@ void GamePlayScene::UpdateAttackWarnings(float deltaTime, float unscaledDeltaTim
 
 		const float x = (ndc.x + 1.0f) * 0.5f * WindowAPI::kClientWidth;
 		const float y = (1.0f - ndc.y) * 0.5f * WindowAPI::kClientHeight;
-		visibleWarnings.push_back({ object.get(), {
+		visibleWarnings.push_back({ object.get(),{
 			(std::clamp)(x + 100.0f, 100.0f, static_cast<float>(WindowAPI::kClientWidth) - 100.0f),
 			(std::clamp)(y + 100.0f, 100.0f, static_cast<float>(WindowAPI::kClientHeight) - 100.0f) } });
-	};
+		};
 	for (const auto& object : enemies) collectWarning(object);
 	for (const auto& object : levelObjects) collectWarning(object);
 
@@ -3470,7 +3470,7 @@ void GamePlayScene::UpdateAttackWarnings(float deltaTime, float unscaledDeltaTim
 	for (size_t i = 0; i < attackWarnings_.size(); ++i) {
 		const auto found = std::find_if(visibleWarnings.begin(), visibleWarnings.end(), [&](const VisibleWarning& visible) {
 			return visible.target == attackWarningTargets_[i];
-		});
+			});
 		if (found == visibleWarnings.end()) {
 			attackWarnings_[i]->SetActive(false);
 			attackWarningTargets_[i] = nullptr;
@@ -3870,7 +3870,7 @@ void GamePlayScene::CreateLevel() {
 		if (std::find(objectData.components.begin(), objectData.components.end(), "Trail") != objectData.components.end()) {
 			gameObject.AddComponent<TrailComponent>()->Configure(objectData.trails);
 		}
-	};
+		};
 	auto hideEditorOnlyModelInRelease = [](ModelRendererComponent& renderer, const ObjectData& objectData) {
 	#ifndef USE_IMGUI
 		const bool isRail = objectData.type == "RAIL" || objectData.type == "rail";
@@ -3922,7 +3922,7 @@ void GamePlayScene::CreateLevel() {
 			// 4. アタッチされたコンポーネントを一括初期化
 			configureEasing(*gameObject, objectData);
 			configureParticle(*gameObject, objectData);
-		configureTrail(*gameObject, objectData);
+			configureTrail(*gameObject, objectData);
 			gameObject->SetActive(objectData.active);
 			gameObject->SetEnablePostEffect(objectData.enablePostEffect);
 			gameObject->Initialize();
@@ -3968,7 +3968,7 @@ void GamePlayScene::CreateLevel() {
 
 			configureEasing(*gameObject, objectData);
 			configureParticle(*gameObject, objectData);
-		configureTrail(*gameObject, objectData);
+			configureTrail(*gameObject, objectData);
 			gameObject->SetActive(objectData.active);
 			gameObject->SetEnablePostEffect(objectData.enablePostEffect);
 			gameObject->Initialize();
@@ -4008,7 +4008,7 @@ void GamePlayScene::CreateLevel() {
 
 			configureEasing(*gameObject, objectData);
 			configureParticle(*gameObject, objectData);
-		configureTrail(*gameObject, objectData);
+			configureTrail(*gameObject, objectData);
 			gameObject->SetActive(objectData.active);
 			gameObject->SetEnablePostEffect(objectData.enablePostEffect);
 			gameObject->Initialize();
@@ -4116,7 +4116,7 @@ void GamePlayScene::CreateLevel() {
 
 			configureEasing(*gameObject, objectData);
 			configureParticle(*gameObject, objectData);
-		configureTrail(*gameObject, objectData);
+			configureTrail(*gameObject, objectData);
 			gameObject->SetActive(objectData.active);
 			gameObject->SetEnablePostEffect(objectData.enablePostEffect);
 			gameObject->Initialize();
@@ -4247,7 +4247,7 @@ void GamePlayScene::GizmoUpdate(bool showEditorControls) {
 			Matrix4x4 viewMat = isSpriteObject ? MakeIdentity4x4() : camera->GetViewMatrix();
 			Matrix4x4 projMat = isSpriteObject ? MakeOrthographicMatrix(0.0f, 0.0f, 1920.0f, 1080.0f, 0.0f, 100.0f) : camera->GetProjectionMatrix();
 			Matrix4x4 worldMat = isSpriteObject
-				? MakeAffineMatrix(Vector3{ rectTransform->GetScale().x, rectTransform->GetScale().y, 1.0f}, Vector3{0.0f, 0.0f, rectTransform->GetRotation()}, Vector3{rectTransform->GetPosition().x, rectTransform->GetPosition().y, 0.0f})
+				? MakeAffineMatrix(Vector3{ rectTransform->GetScale().x, rectTransform->GetScale().y, 1.0f }, Vector3{ 0.0f, 0.0f, rectTransform->GetRotation() }, Vector3{ rectTransform->GetPosition().x, rectTransform->GetPosition().y, 0.0f })
 				: transformComp->GetWorldMatrix();
 
 			// 動かした「差分」を受け取るための行列を用意
@@ -4308,10 +4308,10 @@ void GamePlayScene::GizmoUpdate(bool showEditorControls) {
 						ImGuizmo::DecomposeMatrixToComponents(&deltaMat.m[0][0], translation, rotation, scale);
 
 						// 差分(このフレームで動かした量)を、現在の角度に「足し算(+=)」する
-						transformComp->SetRotate({ 
+						transformComp->SetRotate({
 							transformComp->GetRotate().x + rotation[0] * (3.14159265f / 180.0f),
 							transformComp->GetRotate().y + rotation[1] * (3.14159265f / 180.0f) ,
-							transformComp->GetRotate().z + rotation[2] * (3.14159265f / 180.0f) 
+							transformComp->GetRotate().z + rotation[2] * (3.14159265f / 180.0f)
 							});
 					} else if (currentGizmoOperation == ImGuizmo::SCALE) {
 						// 拡縮も今まで通り全体の行列から取り出す

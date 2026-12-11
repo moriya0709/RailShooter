@@ -60,6 +60,7 @@ public:
     // 進行度 (railT) を取得する関数
     float GetRailT() const { return railT; }
 	float GetStartProgress() const { return startProgress_; }
+    float GetRailSpeed() const { return railSpeed; }
 
 	// 注視点を設定する関数
     void SetTargetPosition(const Vector3& target) { targetPosition = target; }

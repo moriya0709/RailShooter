@@ -56,6 +56,7 @@ public:
 	void SetUltPoint(float value) { ultPoint = std::clamp(value, 0.0f, ultPointMax); }
 	void AddUltPoint(float value) { SetUltPoint(ultPoint + value); }
 	bool GetAvoidActive() const { if(avoidState_ == AvoidLeft || avoidState_ == AvoidRight) return true; return false; }
+	float GetAvoidDuration() const { return avoidDuration_; }
 
 	const std::list<PlayerBullet*>& GetBullets() const { return bullets_; }
 

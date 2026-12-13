@@ -20,6 +20,8 @@
     <ClCompile Include="EnemyBoss.cpp" />
     <ClCompile Include="MachineGun.cpp" />
     <ClCompile Include="MachineGunBullet.cpp" />
+    <ClCompile Include="MissileEnemy.cpp" />
+    <ClCompile Include="MissileEnemyBullet.cpp" />
     <ClCompile Include="ObjectRailMovementComponent.cpp" />
     <ClCompile Include="application\bookUi\Book.cpp" />
     <ClCompile Include="application\bookUi\BookUi.cpp" />
@@ -399,6 +401,8 @@
     <ClInclude Include="LevelObjectFactory.h" />
     <ClInclude Include="MachineGun.h" />
     <ClInclude Include="MachineGunBullet.h" />
+    <ClInclude Include="MissileEnemy.h" />
+    <ClInclude Include="MissileEnemyBullet.h" />
     <ClInclude Include="ResultsScene.h" />
     <ClInclude Include="ScoreManager.h" />
     <ClInclude Include="SelectScene.h" />
@@ -444,6 +448,7 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <None Include="cpp.hint" />
     <None Include="Resource\shaders\Outline.hlsli" />
     <None Include="Resource\shaders\Object3d.hlsli">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Development|x64'">

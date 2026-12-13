@@ -425,6 +425,7 @@ void UpdateEnemyCollisions(Player& player,
 		if (!enemy) continue;
 		const OBB enemyObb = GetEnemyCollisionOBB(*enemyObject, *enemy);
 		for (const auto& bullet : playerBullets) {
+			if (enemy->IsDead()) break;
 			if (DidPlayerBulletHitEnemy(enemyObb, *bullet)) {
 				enemy->OnCollisionBullet(bullet->GetDamage());
 				bullet->OnCollision();
@@ -468,6 +469,7 @@ void UpdateEnemyCollisions(Player& player,
 		if (!enemy || !enemyObject->IsActive()) continue;
 		const OBB enemyObb = GetEnemyCollisionOBB(*enemyObject, *enemy);
 		for (const auto& bullet : playerBullets) {
+			if (enemy->IsDead()) break;
 			if (DidPlayerBulletHitEnemy(enemyObb, *bullet)) {
 				enemy->OnCollisionBullet(bullet->GetDamage());
 				bullet->OnCollision();
@@ -480,6 +482,10 @@ void UpdateEnemyCollisions(Player& player,
 		for (const auto& bullet : enemyBullets) {
 			if (bullet->IsDead()) continue;
 			if (CheckOBBToOBB(playerObb, bullet->GetOBB())) {
+				if (player.GetAvoidActive()) {
+					// 回避中はダメージを受けない
+					continue;
+				}
 				player.OnCollision(bullet->GetDamage());
 				bullet->OnCollision();
 			}

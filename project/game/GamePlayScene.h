@@ -26,6 +26,8 @@
 #include "Enemy.h"
 #include "CollisionManager.h"
 #include "Line.h"
+#include <limits>
+#include <Windows.h>
 
 using namespace DirectX;
 
@@ -51,7 +53,15 @@ private:
 	void UpdateAttackWarnings(float deltaTime, float unscaledDeltaTime);
 	ObjectTemplate attackWarningsTemplate_;
 	std::vector<std::unique_ptr<GameObject>> attackWarnings_;
+	ObjectTemplate attackWarningTextsTemplate_;
+	std::vector<std::unique_ptr<GameObject>> attackWarningTexts_;
 	std::vector<const GameObject*> attackWarningTargets_;
+	struct VisibleWarning {
+		const GameObject* target;
+		Vector2 position;
+		float remainingTime;
+	};
+	std::vector<VisibleWarning> visibleWarnings;
 	ObjectTemplate errorWindowTemplate_;
 	std::vector<std::unique_ptr<GameObject>> errorWindows_;
 	struct ClosingErrorWindows {
@@ -369,6 +379,13 @@ private:
 	float colorFadeElapsed_ = 0.0f;
 	bool isColorFading_ = false;
 
+	// 敵の攻撃誘導対象
+	Vector3 playerTranslate = { 0.0f, 0.0f, 0.0f };
+
+	// 最も近いミサイルの到達時間
+	float shortestMissileTime_ = 0.0f;
+	const float kMissileWarningTime_ = 2.0f; // 警告表示を出す時間の閾値
+	const float kDodgeWarningTime_ = 0.8f; // 回避警告表示を出す時間の閾値
 
 	// レベルデータからオブジェクト生成、配置
 	void CreateLevel();

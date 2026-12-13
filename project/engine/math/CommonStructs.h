@@ -367,6 +367,8 @@ struct ObjectData {
 	Vector2 spriteUVScale = { 1.0f, 1.0f };
 	Vector2 spriteUVOffset = { 0.0f, 0.0f };
 	float spriteUVRotation = 0.0f;
+	// スプライト単位のポストエフェクト対象設定。false の場合は最終合成後に UI として重ねる。
+	bool spriteEnablePostEffect = true;
 	std::string text = "New Text";
 	std::string textFontFamily = "Meiryo UI";
 	int textFontSize = 32;

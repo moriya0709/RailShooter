@@ -14,6 +14,7 @@
 #include "TrailComponent.h"
 #include "FighterJet.h"
 #include "MachineGun.h"
+#include "MissileEnemy.h"
 #include "Tank.h"
 #include "SpriteRendererComponent.h"
 #include "TextRendererComponent.h"
@@ -39,6 +40,8 @@
 #include <cstdio>
 #include <unordered_map>
 #include <string>
+#include <iomanip>
+#include <ios>
 namespace {
 	std::unordered_map<const GameObject*, std::string> spawnDiagnosticOwners;
 	float spawnDiagnosticStatusTimer = 0.0f;
@@ -161,7 +164,6 @@ void GamePlayScene::Initialize() {
 	if (!attackWarningsTemplate_.Load("Warning", &templateError)) {
 		OutputDebugStringA(("Warning template: " + templateError + "\n").c_str());
 	}
-
 	errorWindows_.clear();
 	closingErrorWindows_.clear();
 	nextErrorWindow_ = 0;
@@ -307,7 +309,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 
 		// レール開始時はデバッグカメラよりレールカメラを優先する。
 		if (isRailActive) {
-			isDebugCamera = false;
+			//isDebugCamera = false;
 			// Stop Rail Camera で停止した瞬間は、操作可能なデバッグカメラへ戻す。
 		}
 		wasRailCameraActive = isRailActive;
@@ -437,7 +439,6 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 		deathParticleElapsed_ = 0.0f;
 		isRadialBlur = true;
 		isGrayscale = true;
-		blurWidth = 0.0f;
 		if (deathParticle1) {
 			deathParticle1->SetActive(true);
 			if (auto* particle = deathParticle1->GetComponent<ParticleComponent>()) {
@@ -535,8 +536,44 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 			enemy->SetUpdateContext(player->GetTranslate(), cameraProgress);
 			enemy->SetPlayerMissileTargets(player->GetBullets());
 			enemy->SetDeltaTime(deltaTime);
+
+			// 回避中は誘導されない
+			enemy->SetHoming(!player->GetAvoidActive());
+
 			enemyObject->Update();
 		}
+	}
+
+	// 敵ミサイルの最短到達時間を計算
+	shortestMissileTime_ = (std::numeric_limits<float>::max)();
+
+	for (const auto& enemyObject : enemies) {
+		auto* missileEnemy = enemyObject->GetComponent<MissileEnemy>();
+		if (!missileEnemy || missileEnemy->IsDead()) {
+			continue;
+		}
+
+		const float timeToImpact =
+			missileEnemy->GetShortestTimeToPlayer(player->GetTranslate());
+
+		shortestMissileTime_ = (std::min)(shortestMissileTime_, timeToImpact);
+	}
+
+	// 敵ミサイルの警告表示
+	auto* warningObject = GameObject::FindByName("MissileWarning");
+	auto* missileDistanceObject = GameObject::FindByName("MissileWarningText");
+	if (shortestMissileTime_ <= kDodgeWarningTime_) {
+		warningObject->SetActive(true);
+		missileDistanceObject->SetActive(true);
+
+		auto* missileDistanceText = missileDistanceObject->GetComponent<TextRendererComponent>();
+		missileDistanceText->SetText("BREAK!");
+	}else if(shortestMissileTime_ <= kMissileWarningTime_) {
+		auto* missileDistanceText = missileDistanceObject->GetComponent<TextRendererComponent>();
+		missileDistanceText->SetText("WARNING");
+	} else {
+		warningObject->SetActive(false);
+		missileDistanceObject->SetActive(false);
 	}
 
 	// レベルオブジェクト
@@ -925,6 +962,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 					player->SetMoveEnabled(true); // プレイヤーの移動を有効化
 					isStartAction = false;
 					isRadialBlur = false;
+					blurWidth = 0.0f;
 
 
 					StartFadeIn(isFadeIn, isFadeOut);
@@ -947,6 +985,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 			player->SetMoveEnabled(true); // プレイヤーの移動を有効化
 			isStartAction = false;
 			isRadialBlur = false;
+			blurWidth = 0.0f;
 			isGlitch = false;
 			PostEffect::GetInstance()->SetGlitch(isGlitch);
 			fadeTime = 30.0f;
@@ -1176,7 +1215,8 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 	// --- 撃破された敵の削除 ---
 	for (auto it = enemies.begin(); it != enemies.end();) {
 		auto* enemy = (*it)->GetComponent<Enemy>();
-		if (enemy && enemy->IsDead()) {
+		if (enemy && enemy->IsDead() &&
+			(!dynamic_cast<MissileEnemy*>(enemy) || enemy->GetBullets().empty())) {
 		#if defined(_DEBUG) || defined(USE_IMGUI)
 			if (const auto found = spawnDiagnosticOwners.find(it->get()); found != spawnDiagnosticOwners.end()) {
 				const Vector3 position = enemy->GetTransform().translate;
@@ -1196,7 +1236,8 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 		}
 	}
 	for (auto& levelObject : levelObjects) {
-		if (auto* enemy = levelObject->GetComponent<Enemy>(); enemy && enemy->IsDead()) {
+		if (auto* enemy = levelObject->GetComponent<Enemy>(); enemy && enemy->IsDead() &&
+			(!dynamic_cast<MissileEnemy*>(enemy) || enemy->GetBullets().empty())) {
 			player->RemoveBulletTarget(enemy);
 			levelObject->SetActive(false);
 		}
@@ -2202,6 +2243,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 				spriteRenderer->SetUVScale(copyData.spriteUVScale);
 				spriteRenderer->SetUVOffset(copyData.spriteUVOffset);
 				spriteRenderer->SetUVRotation(copyData.spriteUVRotation);
+				spriteRenderer->SetEnablePostEffect(copyData.spriteEnablePostEffect);
 			}
 			if (sourceObject->GetComponent<TextRendererComponent>()) {
 				if (!copyObject->GetComponent<RectTransformComponent>()) copyObject->AddComponent<RectTransformComponent>();
@@ -2701,6 +2743,15 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 					if (ImGui::Checkbox("Enabled##SpriteRenderer", &enabled)) {
 						spriteRenderer->SetEnabled(enabled);
 					}
+					bool enablePostEffect = spriteRenderer->IsPostEffectEnabled();
+					if (ImGui::Checkbox("Enable Post Effect##SpriteRenderer", &enablePostEffect)) {
+						spriteRenderer->SetEnablePostEffect(enablePostEffect);
+						// OFF 時も 0 のマスクを書けるよう、オブジェクト側のマスク経路は有効に保つ。
+						selectedObject->SetEnablePostEffect(true);
+						if (selectedIndex != -1 && selectedIndex < level->GetLevelData()->objects.size()) {
+							level->GetLevelData()->objects[selectedIndex].spriteEnablePostEffect = enablePostEffect;
+						}
+					}
 
 					char texturePath[260]{};
 					strncpy_s(texturePath, spriteRenderer->GetTexturePath().c_str(), _TRUNCATE);
@@ -3052,7 +3103,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 						ImGui::Spacing();
 
 						// プルダウン（Combo）に表示する敵の種類のリスト
-						const char* enemyTypes[] = { "FighterJet","MachineGun", "Tank" , "BOSS" };
+						const char* enemyTypes[] = { "FighterJet","MachineGun", "Tank", "MissileEnemy", "BOSS" };
 						// プルダウン（Combo）に表示する移動パターンのリスト
 						const char* movePatterns[] = { "IDRE", "STRAIGHT", "WAVE", "HOMING", "PATH", "RAIL_FORWARD" };
 
@@ -3387,7 +3438,7 @@ void GamePlayScene::Draw2D() {
 	// スプライト描画
 	for (const auto& levelObject : levelObjects) {
 		if (auto* spriteRenderer = levelObject->GetComponent<SpriteRendererComponent>()) {
-			if (levelObject->IsActive() && spriteRenderer->IsEnabled()) {
+			if (levelObject->IsActive() && spriteRenderer->IsEnabled() && spriteRenderer->IsPostEffectEnabled()) {
 				spriteRenderer->DrawSprite();
 			}
 		}
@@ -3413,6 +3464,11 @@ void GamePlayScene::DrawPostEffectExcluded2D() {
 	// 対象外 UI は HDR シーンバッファへは描かない。最終合成後に描くことで、
 	// マスク方式では防げないブルームのにじみや画面全体エフェクトも受けなくなる。
 	for (const auto& levelObject : levelObjects) {
+		if (auto* spriteRenderer = levelObject->GetComponent<SpriteRendererComponent>()) {
+			if (levelObject->IsActive() && spriteRenderer->IsEnabled() && !spriteRenderer->IsPostEffectEnabled()) {
+				spriteRenderer->DrawSprite();
+			}
+		}
 		if (auto* textRenderer = levelObject->GetComponent<TextRendererComponent>()) {
 			if (levelObject->IsActive() && textRenderer->IsEnabled() && !textRenderer->IsPostEffectEnabled()) {
 				textRenderer->DrawTextSprite();
@@ -4063,6 +4119,7 @@ void GamePlayScene::CreateLevel() {
 				spriteRenderer->SetUVScale(objectData.spriteUVScale);
 				spriteRenderer->SetUVOffset(objectData.spriteUVOffset);
 				spriteRenderer->SetUVRotation(objectData.spriteUVRotation);
+				spriteRenderer->SetEnablePostEffect(objectData.spriteEnablePostEffect);
 			}
 			if (hasComponent("TextRenderer")) {
 				if (!gameObject->GetComponent<RectTransformComponent>()) {
@@ -4383,6 +4440,8 @@ void GamePlayScene::GizmoUpdate(bool showEditorControls) {
 					if (currentObjData.spawnDataList[i].type == "MachineGun")
 						renderer->SetModel("cube.gltf");
 					if (currentObjData.spawnDataList[i].type == "Tank")
+						renderer->SetModel("cube.gltf");
+					if (currentObjData.spawnDataList[i].type == "MissileEnemy")
 						renderer->SetModel("cube.gltf");
 					if (currentObjData.spawnDataList[i].type == "BOSS")
 						renderer->SetModel("F-16A_FightingFalcon.dat.obj");

@@ -1085,6 +1085,7 @@ void ResultsScene::Update(float deltaTime, [[maybe_unused]] float unscaledDeltaT
 				spriteRenderer->SetUVScale(copyData.spriteUVScale);
 				spriteRenderer->SetUVOffset(copyData.spriteUVOffset);
 				spriteRenderer->SetUVRotation(copyData.spriteUVRotation);
+				spriteRenderer->SetEnablePostEffect(copyData.spriteEnablePostEffect);
 			}
 			if (sourceObject->GetComponent<TextRendererComponent>()) {
 				if (!copyObject->GetComponent<RectTransformComponent>()) copyObject->AddComponent<RectTransformComponent>();
@@ -1577,6 +1578,14 @@ void ResultsScene::Update(float deltaTime, [[maybe_unused]] float unscaledDeltaT
 					bool enabled = spriteRenderer->IsEnabled();
 					if (ImGui::Checkbox("Enabled##SpriteRenderer", &enabled)) {
 						spriteRenderer->SetEnabled(enabled);
+					}
+					bool enablePostEffect = spriteRenderer->IsPostEffectEnabled();
+					if (ImGui::Checkbox("Enable Post Effect##SpriteRenderer", &enablePostEffect)) {
+						spriteRenderer->SetEnablePostEffect(enablePostEffect);
+						selectedObject->SetEnablePostEffect(true);
+						if (selectedIndex != -1 && selectedIndex < level->GetLevelData()->objects.size()) {
+							level->GetLevelData()->objects[selectedIndex].spriteEnablePostEffect = enablePostEffect;
+						}
 					}
 
 					char texturePath[260]{};
@@ -2195,7 +2204,7 @@ void ResultsScene::Draw2D() {
 	// スプライト描画
 	for (const auto& levelObject : levelObjects) {
 		if (auto* spriteRenderer = levelObject->GetComponent<SpriteRendererComponent>()) {
-			if (levelObject->IsActive() && spriteRenderer->IsEnabled()) {
+			if (levelObject->IsActive() && spriteRenderer->IsEnabled() && spriteRenderer->IsPostEffectEnabled()) {
 				spriteRenderer->DrawSprite();
 			}
 		}
@@ -2209,6 +2218,11 @@ void ResultsScene::Draw2D() {
 
 void ResultsScene::DrawPostEffectExcluded2D() {
 	for (const auto& levelObject : levelObjects) {
+		if (auto* spriteRenderer = levelObject->GetComponent<SpriteRendererComponent>()) {
+			if (levelObject->IsActive() && spriteRenderer->IsEnabled() && !spriteRenderer->IsPostEffectEnabled()) {
+				spriteRenderer->DrawSprite();
+			}
+		}
 		if (auto* textRenderer = levelObject->GetComponent<TextRendererComponent>()) {
 			if (levelObject->IsActive() && textRenderer->IsEnabled() && !textRenderer->IsPostEffectEnabled()) {
 				textRenderer->DrawTextSprite();

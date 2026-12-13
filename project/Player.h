@@ -55,7 +55,7 @@ public:
 	void  SetUltActiveTimerMax(float ultActiveTimerMax) {ultActiveTimerMax_ = ultActiveTimerMax; }
 	void SetUltPoint(float value) { ultPoint = std::clamp(value, 0.0f, ultPointMax); }
 	void AddUltPoint(float value) { SetUltPoint(ultPoint + value); }
-	bool GetAvoidActive() const { if(avoidState_ == AvoidLeft || avoidState_ == AvoidRight) return true; return false; }
+	bool GetAvoidActive() const { if(avoidState_ != AvoidNone) return true; return false; }
 	float GetAvoidDuration() const { return avoidDuration_; }
 
 	const std::list<PlayerBullet*>& GetBullets() const { return bullets_; }
@@ -181,7 +181,7 @@ private:
 	const float PadSensitivity = 1.0f; // ゲームパッド感度
 
 	// 強化状態
-	float ultPoint = 0.0f;
+	float ultPoint = 100.0f;
 	const float ultPointMax = 100.0f;
 	bool isUltActive_ = false;
 	float ultActiveTimerMax_ = 10.0f;
@@ -190,7 +190,7 @@ private:
 	// ゲージ
 	float hpGauge_ = 1.0f;
 	float hpDamage_ = 1.0f;
-	float ultGauge_ = 0.0f;
+	float ultGauge_ = 1.0f;
 	const float hpGaugeSpeed = 0.3f; // 1秒あたりに減る割合
 	const float ultGaugeSpeed = 0.1f; // 1秒あたりに減る割合
 	float lockOnRatio = 0.0f;

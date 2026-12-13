@@ -1,0 +1,56 @@
+{
+    "active_rail_camera_group": "",
+    "groups": [],
+    "name": "scene",
+    "objects": [
+        {
+            "active": true,
+            "components": [
+                "ModelRenderer",
+                "RailPoint"
+            ],
+            "file_name": "rail.obj",
+            "model_renderer": {
+                "color_override": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "color_override_enabled": false,
+                "color_override_unlit": false,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 0.009999999776482582,
+                "toon_shading": true
+            },
+            "name": "RailPoint_カーブ_120",
+            "transform": {
+                "rotation": [
+                    0.1396263837814331,
+                    2.384185791015625e-07,
+                    3.1415929794311523
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    857.1231079101563,
+                    -988.8914794921875,
+                    135.89974975585938
+                ]
+            },
+            "type": "RAIL"
+        }
+    ],
+    "rail_camera_groups": []
+}

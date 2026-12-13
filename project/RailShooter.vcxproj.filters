@@ -295,6 +295,8 @@
     <ClCompile Include="MachineGunBullet.cpp" />
     <ClCompile Include="Tank.cpp" />
     <ClCompile Include="TankBullet.cpp" />
+    <ClCompile Include="MissileEnemy.cpp" />
+    <ClCompile Include="MissileEnemyBullet.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="externals\imgui\imconfig.h">
@@ -510,6 +512,8 @@
     <ClInclude Include="MachineGunBullet.h" />
     <ClInclude Include="Tank.h" />
     <ClInclude Include="TankBullet.h" />
+    <ClInclude Include="MissileEnemy.h" />
+    <ClInclude Include="MissileEnemyBullet.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Resource\shaders\Object3d.hlsli">
@@ -605,6 +609,7 @@
     <None Include="Resource\shaders\postEffect\CRT.hlsli">
       <Filter>シェーダー ファイル\postEffect</Filter>
     </None>
+    <None Include="cpp.hint" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="ヘッダー ファイル">

@@ -31,7 +31,7 @@
                         1.0,
                         1.0,
                         1.0,
-                        1.0
+                        0.3921568691730499
                     ],
                     "color_change": [
                         0,
@@ -56,7 +56,7 @@
                     "local_offset_follows_rotation": true,
                     "minimum_distance": 0.10000000149011612,
                     "play_on_start": true,
-                    "texture": "Resource/trail/trail.png",
+                    "texture": "Resource/trail/trail2.png",
                     "width": 1.0
                 }
             ],

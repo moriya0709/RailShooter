@@ -62,6 +62,8 @@ public:
 		return *std::min_element(pendingPathAttacks_.begin(), pendingPathAttacks_.end());
 	}
 
+	// 誘導弾かどうかを設定
+	virtual void SetHoming(bool isHoming) {}
 
 	virtual const std::list<EnemyBullet*>& GetBullets() = 0;
 

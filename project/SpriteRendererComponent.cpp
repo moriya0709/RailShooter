@@ -2,6 +2,7 @@
 #include "GameObject.h"
 #include "RectTransformComponent.h"
 #include "Sprite.h"
+#include "SpriteCommon.h"
 #include <algorithm>
 
 void SpriteRendererComponent::Initialize() {
@@ -51,6 +52,15 @@ void SpriteRendererComponent::DrawSprite() {
 	if (sprite_) {
 		sprite_->Draw();
 	}
+}
+
+void SpriteRendererComponent::DrawPostEffectMask() {
+	if (!sprite_) {
+		return;
+	}
+	// OFF 時は透明部分を除いて 0 のマスクを書き、背後のマスク値を打ち消す。
+	SpriteCommon::GetInstance()->SetPostEffectMaskPipelineState(enablePostEffect_);
+	sprite_->DrawPostEffectMask();
 }
 
 void SpriteRendererComponent::SetTexture(const std::string& texturePath) {

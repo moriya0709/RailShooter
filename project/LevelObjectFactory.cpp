@@ -163,6 +163,7 @@ void LevelObjectFactory::CreateObjects(std::vector<ObjectData>& objectDataList,
 				spriteRenderer->SetUVScale(objectData.spriteUVScale);
 				spriteRenderer->SetUVOffset(objectData.spriteUVOffset);
 				spriteRenderer->SetUVRotation(objectData.spriteUVRotation);
+				spriteRenderer->SetEnablePostEffect(objectData.spriteEnablePostEffect);
 			}
 			if (HasComponent(objectData, "TextRenderer")) {
 				if (!gameObject->GetComponent<RectTransformComponent>()) {

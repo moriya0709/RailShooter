@@ -191,10 +191,11 @@ void TextRendererComponent::DrawTextSprite() {
 }
 
 void TextRendererComponent::DrawPostEffectMask() {
-	if (!sprite_ || !enablePostEffect_) {
+	if (!sprite_) {
 		return;
 	}
-	SpriteCommon::GetInstance()->SetPostEffectMaskPipelineState();
+	// OFF 時も透明部分を除いて 0 のマスクを書き、背後のマスク値を打ち消す。
+	SpriteCommon::GetInstance()->SetPostEffectMaskPipelineState(enablePostEffect_);
 	if (outlineEnabled_) {
 		for (const auto& outlineSprite : outlineSprites_) {
 			outlineSprite->DrawPostEffectMask();

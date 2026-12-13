@@ -7,7 +7,7 @@
 
 std::unique_ptr <TrailEffectManager> TrailEffectManager::instance = nullptr;
 // 最大頂点数（想定される全トレイルの頂点数の合計の最大値）
-constexpr UINT MAX_TOTAL_VERTICES = 10000;
+constexpr UINT MAX_TOTAL_VERTICES = 50000;
 
 // 初期化時にバッファを作成する（Deviceは外部から渡す想定）
 void TrailEffectManager::Initialize() {

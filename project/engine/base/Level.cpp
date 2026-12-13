@@ -140,6 +140,7 @@ void Level::LoadJson(const std::string fileName) {
 			}
 			if (object.contains("sprite_renderer")) {
 				const auto& spriteRenderer = object["sprite_renderer"];
+				newData.spriteEnablePostEffect = spriteRenderer.value("enable_post_effect", newData.spriteEnablePostEffect);
 				if (spriteRenderer.contains("radial_gauge") && spriteRenderer["radial_gauge"].is_object()) {
 					const auto& gauge = spriteRenderer["radial_gauge"];
 					newData.radialGauge.enabled = gauge.value("enabled", false);
@@ -565,6 +566,7 @@ void Level::SaveJson(const std::string fileName) {
 			newObjJson["sprite_renderer"]["uv_scale"] = { obj.spriteUVScale.x, obj.spriteUVScale.y };
 			newObjJson["sprite_renderer"]["uv_offset"] = { obj.spriteUVOffset.x, obj.spriteUVOffset.y };
 			newObjJson["sprite_renderer"]["uv_rotation"] = obj.spriteUVRotation;
+			newObjJson["sprite_renderer"]["enable_post_effect"] = obj.spriteEnablePostEffect;
 		}
 		if (std::find(obj.components.begin(), obj.components.end(), "RectTransform") != obj.components.end()) {
 			newObjJson["rect_transform"]["position"] = { obj.rectPosition.x, obj.rectPosition.y };

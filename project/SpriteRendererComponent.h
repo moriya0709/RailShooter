@@ -13,8 +13,12 @@ public:
 	// RectTransform を優先し、無い場合は 3D Transform の XY / Z 回転を UI 値として使う。
 	void Update() override;
 	void Draw() override {}
+	void DrawPostEffectMask() override;
 	// 2D 描画パスから呼び出す実描画処理。通常の Draw() とは分離している。
 	void DrawSprite();
+	// false のスプライトは最終合成後に UI として重ねて描画される。
+	void SetEnablePostEffect(bool enabled) { enablePostEffect_ = enabled; }
+	bool IsPostEffectEnabled() const { return enablePostEffect_; }
 
 	void SetTexture(const std::string& texturePath);
 	const std::string& GetTexturePath() const { return texturePath_; }
@@ -48,4 +52,5 @@ private:
 	Vector2 uvOffset_ = { 0.0f, 0.0f };
 	float uvRotation_ = 0.0f;
 	RadialGaugeData radialGauge_;
+	bool enablePostEffect_ = true;
 };

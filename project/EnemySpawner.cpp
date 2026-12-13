@@ -2,6 +2,7 @@
 #include "FighterJet.h"
 #include "MachineGun.h"
 #include "Tank.h"
+#include "MissileEnemy.h"
 #include "EnemyBoss.h"
 #include "ModelRendererComponent.h"
 #include "ParticleComponent.h"
@@ -210,6 +211,9 @@ Enemy* AddEnemyComponent(GameObject& enemyObject, const std::string& type) {
 	}
 	if (type == "Tank") {
 		return enemyObject.AddComponent<Tank>();
+	}
+	if (type == "MissileEnemy") {
+		return enemyObject.AddComponent<MissileEnemy>();
 	}
 
 	return nullptr;

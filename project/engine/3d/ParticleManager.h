@@ -81,9 +81,16 @@ struct ParticleForGPU {
 	float emissive;			// エミッシブ
 	Vector2 uvScrollSpeed;	// UVスクロール速度
 	int32_t isActive; // 0: 死んでいる, 1: 生きている
+	int32_t isBillboard; // 1: カメラ正面を向く, 0: エミッタの回転を使う
 
 	int32_t useNoise;		// 0:通常 1:ノイズテクスチャ 2:両方
+	int32_t isInfiniteLifetime; // 1: 寿命で消えない
 	Vector3 burnColor;		// ふちの色
+	Vector3 followEmitterPosition; // 前フレームの親エミッタ座標
+	uint32_t emitterId;
+	int32_t followsParent; // 1: 親の移動差分を加算する
+	Vector3 followEmitterRotation; // 前フレームの親エミッタ回転
+	float pad7;
 
 };
 
@@ -221,6 +228,8 @@ public:
 		Emitter* emitter,
 		BlendMode blendMode
 	);
+	// 親が移動した差分を、指定エミッタから発生した追従粒子だけへ反映する。
+	void UpdateFollowParticles(const std::string& groupName, const Emitter& emitter);
 
 	// OBJファイルからグループを作成
 	void CreateParticleGroup(const std::string& groupName, const std::string& directoryPath, const std::string& filename, const std::string textureFilePath, int priority = 100);
@@ -274,6 +283,7 @@ private:
 	// コンピュートパイプライン
 	Microsoft::WRL::ComPtr<ID3D12PipelineState> computePipelineState = nullptr;
 	Microsoft::WRL::ComPtr<ID3D12PipelineState> emitComputePipelineState = nullptr;
+	Microsoft::WRL::ComPtr<ID3D12PipelineState> followComputePipelineState = nullptr;
 
 	// Objファイルのデータ
 	ModelData modelData;

@@ -519,6 +519,45 @@ void ParticleManager::Emit(
 	commandList->ResourceBarrier(1, &barrier);
 }
 
+void ParticleManager::UpdateFollowParticles(const std::string& groupName, const Emitter& emitter) {
+	if (emitter.followsParent == 0 || emitter.emitterId == 0 ||
+		!particleGroups.contains(groupName) || emitDataAllocationCount_ >= kMaxEmitDispatchesPerFrame) {
+		return;
+	}
+
+	ParticleGroup& group = particleGroups[groupName];
+	const uint32_t emitDataIndex = emitDataAllocationCount_++;
+	Emitter* followData = reinterpret_cast<Emitter*>(emitDataMap_ + kEmitDataStride * emitDataIndex);
+	*followData = emitter;
+
+	auto commandList = dxCommon_->GetCommandList();
+	ID3D12DescriptorHeap* descriptorHeaps[] = { dxCommon_->GetSrvHeap() };
+	commandList->SetDescriptorHeaps(1, descriptorHeaps);
+
+	D3D12_RESOURCE_BARRIER barrier{};
+	barrier.Type = D3D12_RESOURCE_BARRIER_TYPE_TRANSITION;
+	barrier.Transition.pResource = group.instancingResource.Get();
+	barrier.Transition.StateBefore = group.isFirstUpdate
+		? D3D12_RESOURCE_STATE_COMMON
+		: D3D12_RESOURCE_STATE_GENERIC_READ;
+	barrier.Transition.StateAfter = D3D12_RESOURCE_STATE_UNORDERED_ACCESS;
+	commandList->ResourceBarrier(1, &barrier);
+	group.isFirstUpdate = false;
+
+	commandList->SetComputeRootSignature(computeRootSignature.Get());
+	commandList->SetPipelineState(followComputePipelineState.Get());
+	commandList->SetComputeRootConstantBufferView(
+		0, emitDataResource_->GetGPUVirtualAddress() + kEmitDataStride * emitDataIndex);
+	commandList->SetComputeRootDescriptorTable(1, srvManager_->GetGPUDescriptorHandle(group.uavIndex));
+	commandList->SetComputeRootDescriptorTable(2, srvManager_->GetGPUDescriptorHandle(group.counterUavIndex));
+	commandList->SetComputeRootDescriptorTable(3, srvManager_->GetGPUDescriptorHandle(group.freeListUavIndex));
+	commandList->Dispatch((kMaxParticleInstance + 1023) / 1024, 1, 1);
+
+	barrier.Transition.StateBefore = D3D12_RESOURCE_STATE_UNORDERED_ACCESS;
+	barrier.Transition.StateAfter = D3D12_RESOURCE_STATE_GENERIC_READ;
+	commandList->ResourceBarrier(1, &barrier);
+}
+
 void ParticleManager::CreateParticleGroup(const std::string& groupName, const std::string& directoryPath, const std::string& filename, const std::string textureFilePath, int priority) {
 	// すでに同じ名前のグループがあれば何もしない
 	if (particleGroups.contains(groupName)) return;
@@ -1480,5 +1519,13 @@ void ParticleManager::CreateComputePipeline() {
 	emitPipelineDesc.pRootSignature = computeRootSignature.Get(); // ルートシグネチャは共有か新規作成
 	emitPipelineDesc.CS = { computeShaderBlob->GetBufferPointer(), computeShaderBlob->GetBufferSize() };
 	hr = dxCommon_->GetDevice()->CreateComputePipelineState(&emitPipelineDesc, IID_PPV_ARGS(&emitComputePipelineState));
+	assert(SUCCEEDED(hr));
+
+	computeShaderBlob = dxCommon_->CompileShader(L"Resource/shaders/FollowParticle.CS.hlsl", L"cs_6_0");
+	assert(computeShaderBlob != nullptr);
+	D3D12_COMPUTE_PIPELINE_STATE_DESC followPipelineDesc{};
+	followPipelineDesc.pRootSignature = computeRootSignature.Get();
+	followPipelineDesc.CS = { computeShaderBlob->GetBufferPointer(), computeShaderBlob->GetBufferSize() };
+	hr = dxCommon_->GetDevice()->CreateComputePipelineState(&followPipelineDesc, IID_PPV_ARGS(&followComputePipelineState));
 	assert(SUCCEEDED(hr));
 }

@@ -37,7 +37,8 @@ void main(uint3 DTid : SV_DispatchThreadID)
 
     // 1. 寿命による消滅判定
     // 現在の時間は gParticles[index].currentTime、寿命は gParticles[index].lifeTime を参照しています[cite: 6]
-    if (gParticles[index].currentTime >= gParticles[index].lifeTime)
+    if (gParticles[index].isInfiniteLifetime == 0 &&
+        gParticles[index].currentTime >= gParticles[index].lifeTime)
     {
         gParticles[index].isActive = 0;
         gParticles[index].scale = float3(0.0f, 0.0f, 0.0f); // 描画サイズを0にする[cite: 6]

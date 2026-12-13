@@ -30,7 +30,8 @@ public:
 	void Editor(bool beginWindow = true, bool allowMeshSelection = true);
 
 	// setter
-	void SetTranslate(Vector3 translate) { if (emitter) emitter->translate = translate; }
+	void SetTranslate(Vector3 translate);
+	void SetParentRotation(Vector3 rotation);
 	// Component-side emission settings. These intentionally override a loaded
 	// preset so a level can keep timing/count data independently of its visual preset.
 	void SetEmissionSettings(uint32_t count, float frequency);

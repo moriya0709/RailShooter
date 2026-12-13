@@ -192,7 +192,7 @@ struct Emitter {
 
     float emissive;			// エミッシブ
     Vector2 uvScrollSpeed;	// UVスクロール速度
-    int pad10;
+    int32_t isBillboard = 1;	// 1: カメラ正面を向く, 0: エミッタの回転を使う
 
     int32_t useNoise;		// 0:通常 1:ノイズテクスチャ 2:両方
     Vector3 burnColor;		// ふちの色
@@ -200,7 +200,7 @@ struct Emitter {
     uint32_t count; //!< 発生数
     float frequency; //!< 発生頻度
     float frequencyTime; //!< 頻度用時刻
-    int pad11;
+    int32_t isInfiniteLifetime = 0; // 1: 寿命で消えない
 
     Vector2 randPosition;
     Vector2 randScale;
@@ -209,6 +209,14 @@ struct Emitter {
 
     Vector2 randLifeTime;
     Vector2 pad12;
+
+    // 親オブジェクト追従。emitterId は実行時に ParticleEmitter が割り当てる。
+    int32_t followsParent = 0;
+    uint32_t emitterId = 0;
+    Vector2 pad13;
+	// 親の回転。パーティクル固有の rotate とは分け、追従時の差分計算にだけ使う。
+	Vector3 parentRotation;
+	float pad14;
 
 };
 

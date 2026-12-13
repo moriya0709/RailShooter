@@ -36,7 +36,7 @@ cbuffer EmitData : register(b0)
 
     float emissive; // エミッシブ
     float2 uvScrollSpeed; // UVスクロール速度
-    int pad10;
+    int isBillboard;
 
     int useNoise; // 0:通常 1:ノイズテクスチャ 2:両方
     float3 burnColor; // ふちの色
@@ -44,7 +44,7 @@ cbuffer EmitData : register(b0)
     int count; //!< 発生数
     float frequency; //!< 発生頻度
     float frequencyTime; //!< 頻度用時刻
-    int pad11;
+    int isInfiniteLifetime;
     
     float2 randPosition;
     float2 randScale;
@@ -53,6 +53,13 @@ cbuffer EmitData : register(b0)
     
     float2 randLifeTime;
     float2 pad12;
+
+    int followsParent;
+    uint emitterId;
+    float2 pad13;
+
+    float3 parentRotation;
+    float pad14;
     
 };
 
@@ -223,7 +230,13 @@ void main(uint3 DTid : SV_DispatchThreadID)
     gParticles[particleIndex].scaleAdd = scaleAdd; // スケール変更量
     gParticles[particleIndex].emissive = emissive; // エミッシブ
     gParticles[particleIndex].uvScrollSpeed = uvScrollSpeed; // UVスクロール速度
+    gParticles[particleIndex].isBillboard = isBillboard;
     gParticles[particleIndex].useNoise = useNoise; // 0:通常 1:ノイズテクスチャ 2:両方
+    gParticles[particleIndex].isInfiniteLifetime = isInfiniteLifetime;
     gParticles[particleIndex].burnColor = burnColor; // ふちの色
+    gParticles[particleIndex].followEmitterPosition = translate;
+    gParticles[particleIndex].emitterId = emitterId;
+    gParticles[particleIndex].followsParent = followsParent;
+    gParticles[particleIndex].followEmitterRotation = parentRotation;
 
 }

@@ -2,6 +2,7 @@
 
 #include <cstdint>
 #include <memory>
+#include <string>
 #include <wrl.h>
 #include <d3d12.h>
 
@@ -25,6 +26,8 @@ private:
 	void CreateRenderTargets();
 	void DrawWindow();
 	void UpdatePreviewCamera();
+	void UpdatePreviewCameraControls();
+	void ResetPreviewCamera();
 	void TransitionColorTarget(D3D12_RESOURCE_STATES before, D3D12_RESOURCE_STATES after);
 
 	static constexpr uint32_t kPreviewWidth = 512;
@@ -33,7 +36,6 @@ private:
 	// プレビューは重複しない次のスロットを使う。
 	static constexpr uint32_t kPreviewRtvIndex = 16;
 	static constexpr uint32_t kPreviewDsvIndex = 1;
-	static constexpr char kPreviewGroupName[] = "ParticlePreview";
 
 	DirectXCommon* dxCommon_ = nullptr;
 	SrvManager* srvManager_ = nullptr;
@@ -48,7 +50,6 @@ private:
 
 	bool isOpen_ = true;
 	bool isPlaying_ = true;
-	float orbitYaw_ = 0.0f;
-	float orbitPitch_ = 0.0f;
-	float orbitDistance_ = 10.0f;
+	int previewMeshIndex_ = 0;
+	std::string previewGroupName_;
 };

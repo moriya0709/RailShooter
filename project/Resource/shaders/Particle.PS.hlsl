@@ -121,7 +121,9 @@ PixelShaderOutput main(VertexShaderOutput input)
     PixelShaderOutput output;
     
     // UV変換とテクスチャのサンプリング
-    float4 transformedUV = mul(float32_t4(input.texcoord, 0.0f, 1.0f), gMaterial.uvTransform);
+    // 頂点シェーダーでパーティクルごとの uvScale / uvOffset を反映済み。
+    // 元の texcoord を使うと、Compute Shader で更新した uvScrollSpeed が描画に反映されない。
+    float4 transformedUV = mul(float32_t4(input.uv, 0.0f, 1.0f), gMaterial.uvTransform);
     float32_t4 textureColor = gTexture.Sample(gSampler, transformedUV.xy);
     
     // ★修正：寿命によるアルファ減少の影響を受けない「ベースカラー」を作成

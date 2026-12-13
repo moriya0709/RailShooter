@@ -46,7 +46,14 @@ struct Particle
     float emissive;   
     float2 uvScrollSpeed;  
     int isActive; // 0: 死んでいる, 1: 生きている
+    int isBillboard; // 1: カメラ正面を向く, 0: エミッタの回転を使う
     
     int useNoise;
+    int isInfiniteLifetime; // 1: 寿命で消えない
     float3 burnColor;
+    float3 followEmitterPosition;
+    uint emitterId;
+    int followsParent;
+    float3 followEmitterRotation;
+    float pad7;
 };

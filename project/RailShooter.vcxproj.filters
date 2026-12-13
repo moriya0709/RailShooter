@@ -4,6 +4,9 @@
     <FxCompile Include="Resource\shaders\EmitParticle.CS.hlsl">
       <Filter>シェーダー ファイル</Filter>
     </FxCompile>
+    <FxCompile Include="Resource\shaders\FollowParticle.CS.hlsl">
+      <Filter>シェーダー ファイル</Filter>
+    </FxCompile>
     <FxCompile Include="Resource\shaders\Line.PS.hlsl">
       <Filter>シェーダー ファイル</Filter>
     </FxCompile>

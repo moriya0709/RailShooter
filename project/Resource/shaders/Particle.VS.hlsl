@@ -44,20 +44,47 @@ VertexShaderOutput main(VSInput input, uint instanceId : SV_InstanceID)
     };
 
 
-    float c = cos(p.rotate.z);
-    float s = sin(p.rotate.z);
+    const float cosX = cos(p.rotate.x);
+    const float sinX = sin(p.rotate.x);
+    const float cosY = cos(p.rotate.y);
+    const float sinY = sin(p.rotate.y);
+    const float cosZ = cos(p.rotate.z);
+    const float sinZ = sin(p.rotate.z);
 
-    // Z軸回転行列
+    // エミッタで設定した XYZ 回転をすべて反映する。
+    // 以前は Z 回転しか作っていなかったため、X/Y の編集値が描画に届いていなかった。
+    matrix particleRotX =
+    {
+        1, 0, 0, 0,
+        0, cosX, sinX, 0,
+        0, -sinX, cosX, 0,
+        0, 0, 0, 1
+    };
+
+    matrix particleRotY =
+    {
+        cosY, 0, -sinY, 0,
+        0, 1, 0, 0,
+        sinY, 0, cosY, 0,
+        0, 0, 0, 1
+    };
+
     matrix particleRotZ =
     {
-        c, s, 0, 0,
-       -s, c, 0, 0,
+        cosZ, sinZ, 0, 0,
+       -sinZ, cosZ, 0, 0,
         0, 0, 1, 0,
         0, 0, 0, 1
     };
 
-    // 回転行列
-    matrix rotateMatrix = mul(particleRotZ, billboardMatrix);
+    matrix particleRotation = mul(particleRotX, mul(particleRotY, particleRotZ));
+
+    // ビルボードONならカメラ正面を基準にし、OFFならエミッタの回転だけを使う。
+    matrix rotateMatrix = particleRotation;
+    if (p.isBillboard != 0)
+    {
+        rotateMatrix = mul(particleRotation, billboardMatrix);
+    }
 
     // 平行移動行列
     matrix translateMatrix =

@@ -2,7 +2,14 @@
 #include "particleManager.h"
 #include "ImGuiManager.h"
 #include <algorithm>
+#include <atomic>
 #include <iostream>
+
+namespace {
+
+std::atomic_uint32_t nextEmitterId{ 1 };
+
+}
 
 void ParticleEmitter::Initialize(std::string name, const Transform& transform, uint32_t count, float frequency) {
 	// 初期値を設定
@@ -26,11 +33,16 @@ void ParticleEmitter::Initialize(std::string name, const Transform& transform, u
 	emitter->scaleAdd = 0.0f;			// スケール変更量
 	emitter->emissive = 1.0f;			// エミッシブ
 	emitter->uvScrollSpeed = { 0.0f,0.0f };	// UVスクロール速度
+	emitter->isBillboard = 1;
 	emitter->useNoise = 0;		// 0:通常 1:ノイズテクスチャ 2:両方
 	emitter->burnColor = { 0.0f,0.0f,0.0f };		// ふちの色
 	emitter->count = (std::max)(1u, count); //!< 発生数
 	emitter->frequency = (std::max)(0.0f, frequency); //!< 発生頻度
 	emitter->frequencyTime = 0.0f; //!< 頻度用時刻
+	emitter->isInfiniteLifetime = 0;
+	emitter->followsParent = 0;
+	emitter->emitterId = nextEmitterId.fetch_add(1, std::memory_order_relaxed);
+	emitter->parentRotation = transform.rotate;
 	emitter->randPosition = { 0.0f,0.0f };
 	emitter->randScale = { 0.0f,0.0f };
 	emitter->randRotate = { 0.0f,0.0f };
@@ -49,6 +61,30 @@ void ParticleEmitter::SetEmissionSettings(uint32_t count, float frequency) {
 	}
 	emitter->count = (std::max)(1u, count);
 	emitter->frequency = (std::max)(0.0f, frequency);
+}
+
+void ParticleEmitter::SetTranslate(Vector3 translate) {
+	if (!emitter) {
+		return;
+	}
+	const bool moved = emitter->translate.x != translate.x ||
+		emitter->translate.y != translate.y || emitter->translate.z != translate.z;
+	emitter->translate = translate;
+	if (moved && emitter->followsParent != 0) {
+		ParticleManager::GetInstance()->UpdateFollowParticles(name, *emitter);
+	}
+}
+
+void ParticleEmitter::SetParentRotation(Vector3 rotation) {
+	if (!emitter) {
+		return;
+	}
+	const bool rotated = emitter->parentRotation.x != rotation.x ||
+		emitter->parentRotation.y != rotation.y || emitter->parentRotation.z != rotation.z;
+	emitter->parentRotation = rotation;
+	if (rotated && emitter->followsParent != 0) {
+		ParticleManager::GetInstance()->UpdateFollowParticles(name, *emitter);
+	}
 }
 
 void ParticleEmitter::Update() {
@@ -138,6 +174,12 @@ void ParticleEmitter::SaveParticle(const std::string& filePath) {
 	file << emitter->useNoise << "\n";
 	// ふちの色
 	file << emitter->burnColor.x << "," << emitter->burnColor.y << "," << emitter->burnColor.z << "\n";
+	// ビルボード化
+	file << emitter->isBillboard << "\n";
+	// 寿命なし
+	file << emitter->isInfiniteLifetime << "\n";
+	// 親オブジェクト追従
+	file << emitter->followsParent << "\n";
 	
 	
 	file.close();
@@ -315,6 +357,19 @@ void ParticleEmitter::LoadParticle(const std::string& filePath) {
 	// ふちの色
 	if (std::getline(file, line)) {
 		sscanf_s(line.c_str(), "%f,%f,%f", &emitter->burnColor.x, &emitter->burnColor.y, &emitter->burnColor.z);
+	}
+
+	// ビルボード化（既存CSVとの互換のため、末尾に存在するときだけ読み込む）
+	if (std::getline(file, line)) {
+		emitter->isBillboard = std::stoi(line) != 0 ? 1 : 0;
+	}
+	// 寿命なし（既存CSVとの互換のため、末尾に存在するときだけ読み込む）
+	if (std::getline(file, line)) {
+		emitter->isInfiniteLifetime = std::stoi(line) != 0 ? 1 : 0;
+	}
+	// 親オブジェクト追従（既存CSVとの互換のため、末尾に存在するときだけ読み込む）
+	if (std::getline(file, line)) {
+		emitter->followsParent = std::stoi(line) != 0 ? 1 : 0;
 	}
 
 	file.close();
@@ -541,12 +596,24 @@ void ParticleEmitter::Editor(bool beginWindow, bool allowMeshSelection) {
 	ImGui::SliderFloat2("randVelocity", &emitter->randVelocity.x, -100.0f, 100.0f);
 	// 寿命範囲
 	ImGui::SliderFloat2("randLifeTime", &emitter->randLifeTime.x, 0.0f, 10.0f);
+	bool isInfiniteLifetime = emitter->isInfiniteLifetime != 0;
+	if (ImGui::Checkbox("Infinite Lifetime", &isInfiniteLifetime)) {
+		emitter->isInfiniteLifetime = isInfiniteLifetime ? 1 : 0;
+	}
+	bool followsParent = emitter->followsParent != 0;
+	if (ImGui::Checkbox("Follow Parent", &followsParent)) {
+		emitter->followsParent = followsParent ? 1 : 0;
+	}
 	// パーティクルのサイズ追加数
 	ImGui::SliderFloat("scaleAdd", &emitter->scaleAdd, -0.1f, 0.1f);
 	// uvスケール
 	ImGui::SliderFloat2("uvScale", (float*)&emitter->uvScale, 0.0f, 10.0f);
 	ImGui::SliderFloat2("uvScrollSpeed", (float*)&emitter->uvScrollSpeed, 0.0f, 10.0f);
 	ImGui::SliderFloat2("uvOffset", (float*)&emitter->uvOffset, 0.0f, 10.0f);
+	bool isBillboard = emitter->isBillboard != 0;
+	if (ImGui::Checkbox("Billboard", &isBillboard)) {
+		emitter->isBillboard = isBillboard ? 1 : 0;
+	}
 	ImGui::SliderInt("useNoise", &emitter->useNoise, 0, 2);
 	// 燃えるエフェクトの色
 	ImGui::ColorEdit3("burnColor", &emitter->burnColor.x);

@@ -6,6 +6,7 @@
 #include "Enemy.h"
 #include "Camera.h"
 #include "CameraManager.h"
+#include "ParticleComponent.h"
 
 void Player::Initialize() {
 	// レティクル

@@ -134,6 +134,7 @@ void ParticleComponent::SyncEmitterPosition() {
 			ownerTransform.translate.y + worldOffset.y,
 			ownerTransform.translate.z + worldOffset.z,
 		});
+		emitter->SetParentRotation(ownerTransform.rotate);
 	}
 }
 

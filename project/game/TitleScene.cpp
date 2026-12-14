@@ -48,6 +48,7 @@ void TitleScene::Initialize() {
 	// CameraComponent のセッター経由にして、GameObject の Transform と Camera 本体を同期する。
 	camera->SetTranslate(cameraTransform.translate);
 	camera->SetRotate(cameraTransform.rotate);
+	camera->SetFovY(fovY_);
 
 	// カメラマネージャ登録
 	CameraManager::GetInstance()->AddCamera("main", camera->GetCamera());

@@ -303,6 +303,11 @@ private:
 	std::unique_ptr<GameObject> fallbackCameraObject = nullptr;
 	CameraComponent* camera = nullptr;
 	std::unique_ptr<RailCamera> railCamera = nullptr;
+	float fovY_ = 0.87f; // デフォルトの視野角（ラジアン）
+	const float kDefaultFovY_ = 0.87f; // デフォルトの視野角（ラジアン）
+	const float kAvoidFovY_ = 0.96; // 回避時の視野角（ラジアン）
+	const float kUltFovY_ = 1.13; // 回避時の視野角（ラジアン）
+	float fovSpeed_ = 0.0f; // 視野角の補間速度（ラジアン/秒）
 	// 空文字列は従来どおり未グループの RailPoint をレールとして使う。
 	std::string activeRailGroupName_;
 	// 3Dオブジェクト

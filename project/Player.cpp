@@ -94,6 +94,17 @@ void Player::ResetRailOffset() {
 	avoidStartRoll_ = 0.0f;
 	avoidTargetRoll_ = 0.0f;
 	avoidRollTimer_ = 0.0f;
+	cockpitLocalRotate_ = {};
+	currentLockOffset_ = {};
+	for (int i = 0; i < 3; ++i) {
+		currentCockpitReticleOffset_[i] = {};
+	}
+	cockpitLocalRotate_ = {};
+	currentLockOffset_ = {};
+	for (int i = 0; i < 3; ++i) {
+		currentCockpitReticleOffset_[i] = {};
+		currentReticleRotation_[i] = baseRot.z * reticleRotationMultiplier[i];
+	}
 
 	translate_ = basePos;
 	rotate_ = baseRot;
@@ -117,9 +128,36 @@ void Player::UpdateReticle() {
 	if (scaleSprite[1]) scaleSprite[1]->SetUVOffset({ rotate_.x, 0.0f });
 	if (scaleSprite[2]) scaleSprite[2]->SetUVOffset({ rotate_.x, 0.0f });
 
-	Vector3 targetReticlePos = { 960.0f, 540.0f, 0.0f };
+	// --- コックピットの傾き・G力ズレに応じた目標オフセット ---
+	const Vector2 targetCockpitOffset = {
+		cockpitLocalRotate_.y * reticleCockpitRotScale_.x - currentLocalOffset.x * reticleCockpitPosScale_.x,
+		cockpitLocalRotate_.x * reticleCockpitRotScale_.y + currentLocalOffset.y * reticleCockpitPosScale_.y
+	};
+
+	// コックピットの慣性に合わせて各レティクルを遅れて追従させる
+	for (int i = 0; i < 3; ++i) {
+		const float followT = 1.0f - std::exp(-reticleCockpitFollowSpeed_[i] * deltaTime_);
+		const Vector2 layerTarget = {
+			targetCockpitOffset.x * reticleParallaxMultiplier_[i],
+			targetCockpitOffset.y * reticleParallaxMultiplier_[i]
+		};
+		currentCockpitReticleOffset_[i].x = Lerp(currentCockpitReticleOffset_[i].x, layerTarget.x, followT);
+		currentCockpitReticleOffset_[i].y = Lerp(currentCockpitReticleOffset_[i].y, layerTarget.y, followT);
+	}
+
+	// 追従レティクル（2）の基準座標
+	const Vector2 baseReticlePos = {
+		960.0f + currentCockpitReticleOffset_[2].x,
+		540.0f + currentCockpitReticleOffset_[2].y
+	};
+
+	const bool isLockedOn = (lockOnTimer >= requiredLockOnTime && lockedTarget != nullptr);
+
+	// 基準位置（baseReticlePos）からのロックオン移動差分
+	Vector2 targetLockOffset = { 0.0f, 0.0f };
 	Vector3 targetReticleSize = { 700.0f, 700.0f, 0.0f };
 
+	// ※白ロック中も敵へ飛ばす場合は isLockedOn を (lockedTarget != nullptr) に変更
 	if (lockedTarget && !lockedTarget->IsDead()) {
 		const Vector3 targetPos = lockedTarget->GetTransform().translate;
 		const float clipX = targetPos.x * viewProjMat.m[0][0] + targetPos.y * viewProjMat.m[1][0] + targetPos.z * viewProjMat.m[2][0] + viewProjMat.m[3][0];
@@ -130,10 +168,12 @@ void Player::UpdateReticle() {
 			const float ndcX = clipX / clipW;
 			const float ndcY = clipY / clipW;
 
-			targetReticlePos = {
-				(ndcX + 1.0f) * 0.5f * 1920.0f,
-				(1.0f - ndcY) * 0.5f * 1080.0f,
-				0.0f
+			const float enemyScreenX = (ndcX + 1.0f) * 0.5f * 1920.0f;
+			const float enemyScreenY = (1.0f - ndcY) * 0.5f * 1080.0f;
+
+			targetLockOffset = {
+				enemyScreenX - baseReticlePos.x,
+				enemyScreenY - baseReticlePos.y
 			};
 			targetReticleSize = { 150.0f, 150.0f, 0.0f };
 		}
@@ -141,33 +181,50 @@ void Player::UpdateReticle() {
 
 	const float reticleSpeed = 15.0f;
 	const float reticleT = 1.0f - std::exp(-reticleSpeed * deltaTime_);
-	reticlePosition.x = Lerp(reticlePosition.x, targetReticlePos.x, reticleT);
-	reticlePosition.y = Lerp(reticlePosition.y, targetReticlePos.y, reticleT);
+	currentLockOffset_.x = Lerp(currentLockOffset_.x, targetLockOffset.x, reticleT);
+	currentLockOffset_.y = Lerp(currentLockOffset_.y, targetLockOffset.y, reticleT);
+
+	reticlePosition.x = baseReticlePos.x + currentLockOffset_.x;
+	reticlePosition.y = baseReticlePos.y + currentLockOffset_.y;
 	reticleSize.x = Lerp(reticleSize.x, targetReticleSize.x, reticleT);
 	reticleSize.y = Lerp(reticleSize.y, targetReticleSize.y, reticleT);
 
-	const bool isLockedOn = (lockOnTimer >= requiredLockOnTime && lockedTarget != nullptr);
-	
-	Vector4 reticleColor = { 0.58f, 0.58f, 1.0f, 1.0f };
-	if(isLockedOn){
-		reticleColor = { 1.0f, 0.0f, 0.0f, 1.0f };
+	Vector4 reticleColor = isLockedOn
+		? Vector4{ 1.0f, 0.0f, 0.0f, 1.0f }
+	: Vector4{ 0.58f, 0.58f, 1.0f, 1.0f };
+
+	// 外枠（0, 1）
+	for (int i = 0; i < 2; ++i) {
+		if (reticleTransform[i]) {
+			reticleTransform[i]->SetPosition({
+				960.0f + currentCockpitReticleOffset_[i].x,
+				540.0f + currentCockpitReticleOffset_[i].y
+				});
+		}
 	}
 
+	// 追従レティクル（2）
 	if (reticleTransform[2]) {
 		constexpr Vector2 kReticle2BaseSize = { 700.0f, 700.0f };
 		reticleTransform[2]->SetPosition({ reticlePosition.x, reticlePosition.y });
 		reticleTransform[2]->SetScale({
 			reticleSize.x / kReticle2BaseSize.x,
 			reticleSize.y / kReticle2BaseSize.y,
-		});
+			});
 	}
 
+	// コックピットのロール角をベースにした目標回転角
+	const float cockpitRoll = baseRot.z + cockpitLocalRotate_.z;
 	for (int i = 0; i < 3; ++i) {
 		if (!reticleSprite[i] || !reticleTransform[i]) {
 			continue;
 		}
+		const float rotFollowT = 1.0f - std::exp(-reticleRotFollowSpeed_[i] * deltaTime_);
+		const float targetRot = cockpitRoll * reticleRotationMultiplier[i];
+		currentReticleRotation_[i] = Lerp(currentReticleRotation_[i], targetRot, rotFollowT);
+
 		reticleSprite[i]->SetColor(reticleColor);
-		reticleTransform[i]->SetRotation(rotate_.z * reticleRotationMultiplier[i]);
+		reticleTransform[i]->SetRotation(currentReticleRotation_[i]);
 		reticleSprite[i]->Update();
 	}
 
@@ -210,8 +267,8 @@ void Player::UpdateReticle() {
 		bool isOutsideReticle = clipW <= 0.0f;
 		if (clipW > 0.0f) {
 			const Vector2 screenPos = {
-				(clipX / clipW + 1.0f) * targetReticlePos.x,
-				(1.0f - clipY / clipW) * targetReticlePos.y,
+				(clipX / clipW + 1.0f) * 0.5f * 1920.0f,
+				(1.0f - clipY / clipW) * 0.5f * 1080.0f,
 			};
 			isOutsideReticle =
 				std::abs(screenPos.x - center.x) > lockOnAreaX ||
@@ -260,9 +317,6 @@ void Player::UpdateLockOn(const std::vector<Enemy*>& enemies) {
 	indicatorTarget = nullptr;
 	float closestIndicatorDist = FLT_MAX;
 
-	// 追従する reticlePosition ではなく、画面中央の固定レティクル基準で判定する
-	constexpr float centerX = 960.0f;
-	constexpr float centerY = 540.0f;
 	const float lockOnRadiusSq = lockOnAreaX * lockOnAreaX;
 
 	for (Enemy* enemy : enemies) {
@@ -285,8 +339,8 @@ void Player::UpdateLockOn(const std::vector<Enemy*>& enemies) {
 			float screenX = (ndcX + 1.0f) * 0.5f * 1920.0f;
 			float screenY = (1.0f - ndcY) * 0.5f * 1080.0f;
 
-			const float dx = screenX - centerX;
-			const float dy = screenY - centerY;
+			const float dx = screenX - reticleTransform[1]->GetPosition().x;
+			const float dy = screenY - reticleTransform[1]->GetPosition().y;
 			if (dx * dx + dy * dy <= lockOnRadiusSq) {
 				float dist = std::sqrt(distSq);
 				if (dist < closestDist) {
@@ -593,7 +647,7 @@ void Player::UpdateNormal(float deltaTime) {
 		float returnT = 1.0f - std::exp(-avoidReturnSpeed_ * deltaTime);
 		playerPositionOffset.x = Lerp(playerPositionOffset.x, 0.0f, returnT);
 
-		constexpr float kReturnCompleteThreshold = 0.05f;
+		constexpr float kReturnCompleteThreshold = 0.1f;
 		bool isPosReturned = (std::abs(playerPositionOffset.x) <= kReturnCompleteThreshold);
 		bool isRollFinished = (avoidRollTimer_ >= avoidRollDuration_);
 
@@ -716,12 +770,23 @@ void Player::UpdateNormal(float deltaTime) {
 	}
 
 	// ゲージ更新
+	// 枠
+	if (auto* object = GameObject::FindByName("Gauge")) {
+		if (auto* sprite = object->GetComponent<RectTransformComponent>()) {
+			sprite->SetPosition(reticleTransform[1]->GetPosition());
+			sprite->SetRotation(reticleTransform[1]->GetRotation());
+		}
+	}
 	// hp
 	float hpRatio = static_cast<float>(hp_) / static_cast<float>(kHpMax_);
 	hpGauge_ = (std::max)(hpRatio, hpGauge_ - hpGaugeSpeed * deltaTime);
 	if (auto* object = GameObject::FindByName("HpGauge")) {
 		if (auto* sprite = object->GetComponent<SpriteRendererComponent>()) {
 			sprite->SetRadialGaugeProgress(hpGauge_);
+		}
+		if (auto* sprite = object->GetComponent<RectTransformComponent>()) {
+			sprite->SetPosition(reticleTransform[1]->GetPosition());
+			sprite->SetRotation(reticleTransform[1]->GetRotation());
 		}
 	}
 	// ダメージ
@@ -731,6 +796,12 @@ void Player::UpdateNormal(float deltaTime) {
 			if (auto* sprite = object->GetComponent<SpriteRendererComponent>()) {
 				sprite->SetRadialGaugeProgress(hpDamage_);
 			}
+		}
+	}
+	if (auto* object = GameObject::FindByName("HpGauge_Damage")) {
+		if (auto* sprite = object->GetComponent<RectTransformComponent>()) {
+			sprite->SetPosition(reticleTransform[1]->GetPosition());
+			sprite->SetRotation(reticleTransform[1]->GetRotation());
 		}
 	}
 
@@ -758,6 +829,10 @@ void Player::UpdateNormal(float deltaTime) {
 			}
 
 			sprite->SetEmissive({ 1.0f, 0.0f, 0.0f }, ultMaxEmiisive_);
+		}
+		if (auto* sprite = object->GetComponent<RectTransformComponent>()) {
+			sprite->SetPosition(reticleTransform[1]->GetPosition());
+			sprite->SetRotation(reticleTransform[1]->GetRotation());
 		}
 	}
 

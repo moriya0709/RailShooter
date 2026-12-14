@@ -55,7 +55,7 @@ public:
 	void  SetUltActiveTimerMax(float ultActiveTimerMax) {ultActiveTimerMax_ = ultActiveTimerMax; }
 	void SetUltPoint(float value) { ultPoint = std::clamp(value, 0.0f, ultPointMax); }
 	void AddUltPoint(float value) { SetUltPoint(ultPoint + value); }
-	bool GetAvoidActive() const { if(avoidState_ != AvoidNone) return true; return false; }
+	bool IsAvoidActive() const { if(avoidState_ != AvoidNone) return true; return false; }
 	float GetAvoidDuration() const { return avoidDuration_; }
 
 	const std::list<PlayerBullet*>& GetBullets() const { return bullets_; }
@@ -131,7 +131,16 @@ private:
 	RectTransformComponent* reticleTransform[3]{};
 	Vector3 reticlePosition = { 960.0f, 540.0f, 0.0f };
 	Vector3 reticleSize = { 700.0f, 700.0f, 0.0f };
-	float reticleRotationMultiplier[3] = { 5.0f, 1.0f, 3.0f };
+	float reticleRotationMultiplier[3] = { -1.0f, -1.0f, -1.0f };
+	// コックピット連動オフセット用（追加）
+	Vector2 reticleCockpitRotScale_ = { 300.0f, 300.0f }; // 回転角(rad)に対する最大移動ピクセル係数
+	Vector2 reticleCockpitPosScale_ = { 15.0f, 15.0f };  // G力オフセットに対する移動ピクセル係数
+	float reticleParallaxMultiplier_[3] = { 0.0f, -0.5f, -1.0f }; // 各パーツの移動量倍率
+	float reticleCockpitFollowSpeed_[3] = { 7.0f, 5.5f, 4.5f }; // コックピット(8.0f)より遅くして慣性遅れを出す
+	float reticleRotFollowSpeed_[3] = { 7.0f, 5.5f, 4.5f };     // 回転の追従速度
+	Vector2 currentCockpitReticleOffset_[3]{};
+	float currentReticleRotation_[3]{};                         // 現在のレティクル回転角
+	Vector2 currentLockOffset_ = { 0.0f, 0.0f };
 
 	// 赤ロックオン演出用
 	GameObject* rockOnObject_ = nullptr;

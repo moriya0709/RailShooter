@@ -206,6 +206,7 @@ void GamePlayScene::Initialize() {
 	// シーンで定義した初期位置・回転
 	camera->SetTranslate(cameraTransform.translate);
 	camera->SetRotate(cameraTransform.rotate);
+	camera->SetFovY(fovY_);
 
 	// カメラマネージャ登録
 	CameraManager::GetInstance()->AddCamera("main", camera->GetCamera());
@@ -309,7 +310,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 
 		// レール開始時はデバッグカメラよりレールカメラを優先する。
 		if (isRailActive) {
-			//isDebugCamera = false;
+			isDebugCamera = false;
 			// Stop Rail Camera で停止した瞬間は、操作可能なデバッグカメラへ戻す。
 		}
 		wasRailCameraActive = isRailActive;
@@ -430,6 +431,25 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 	// 当たり判定
 	LevelEditorCommon::UpdateEnemyCollisions(*player, enemies, levelObjects);
 
+	// 視野角
+	float targetFovY = kDefaultFovY_;
+	if (player->IsUltActive()) {
+		// リミッター解除中
+		targetFovY = kUltFovY_;
+	} else if (player->IsAvoidActive()) {
+		// 回避中
+		targetFovY = kAvoidFovY_;
+	}
+	// 視野角の補間速度を設定
+	if (targetFovY > fovY_) {
+		fovSpeed_ = 12.0f;
+	} else {
+		fovSpeed_ = 1.0f;
+	}
+	float t = 1.0f - std::exp(-fovSpeed_ * deltaTime);
+	fovY_ = Lerp(fovY_, targetFovY, t);
+	camera->SetFovY(fovY_);
+
 	// プレイヤーの死亡判定
 	auto* deathParticle1 = GameObject::FindByName("DeathParticle1");
 	auto* deathParticle2 = GameObject::FindByName("DeathParticle2");
@@ -538,7 +558,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 			enemy->SetDeltaTime(deltaTime);
 
 			// 回避中は誘導されない
-			enemy->SetHoming(!player->GetAvoidActive());
+			enemy->SetHoming(!player->IsAvoidActive());
 
 			enemyObject->Update();
 		}
@@ -3448,16 +3468,6 @@ void GamePlayScene::Draw2D() {
 			}
 		}
 	}
-	auto drawErrorWindows = [](const auto& windows) {
-		for (const auto& window : windows) {
-			if (!window->IsActive()) continue;
-			if (auto* sprite = window->GetComponent<SpriteRendererComponent>()) {
-				if (sprite->IsEnabled()) sprite->DrawSprite();
-			}
-		}
-		};
-	for (const auto& closing : closingErrorWindows_) drawErrorWindows(closing.windows);
-	drawErrorWindows(errorWindows_);
 }
 
 void GamePlayScene::DrawPostEffectExcluded2D() {
@@ -3475,12 +3485,24 @@ void GamePlayScene::DrawPostEffectExcluded2D() {
 			}
 		}
 	}
+
 	for (const auto& warning : attackWarnings_) {
 		if (!warning->IsActive()) continue;
 		if (auto* sprite = warning->GetComponent<SpriteRendererComponent>(); sprite && sprite->IsEnabled()) {
 			sprite->DrawSprite();
 		}
 	}
+
+	auto drawErrorWindows = [](const auto& windows) {
+		for (const auto& window : windows) {
+			if (!window->IsActive()) continue;
+			if (auto* sprite = window->GetComponent<SpriteRendererComponent>()) {
+				if (sprite->IsEnabled()) sprite->DrawSprite();
+			}
+		}
+		};
+	for (const auto& closing : closingErrorWindows_) drawErrorWindows(closing.windows);
+	drawErrorWindows(errorWindows_);
 }
 
 void GamePlayScene::UpdateAttackWarnings(float deltaTime, float unscaledDeltaTime) {

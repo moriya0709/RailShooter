@@ -48,6 +48,7 @@ void SelectScene::Initialize() {
 	// シーンで定義した初期位置・回転
 	camera->SetTranslate(cameraTransform.translate);
 	camera->SetRotate(cameraTransform.rotate);
+	camera->SetFovY(fovY_);
 
 	// カメラマネージャ登録
 	CameraManager::GetInstance()->AddCamera("main", camera->GetCamera());

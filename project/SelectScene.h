@@ -186,6 +186,7 @@ private:
 	std::unique_ptr<GameObject> fallbackCameraObject = nullptr;
 	CameraComponent* camera = nullptr;
 	std::unique_ptr<RailCamera> railCamera = nullptr;
+	float fovY_ = 0.45f;
 	// 空文字列は従来どおり未グループの RailPoint をレールとして使う。
 	std::string activeRailGroupName_;
 	// 3Dオブジェクト

@@ -482,7 +482,7 @@ void UpdateEnemyCollisions(Player& player,
 		for (const auto& bullet : enemyBullets) {
 			if (bullet->IsDead()) continue;
 			if (CheckOBBToOBB(playerObb, bullet->GetOBB())) {
-				if (player.GetAvoidActive()) {
+				if (player.IsAvoidActive()) {
 					// 回避中はダメージを受けない
 					continue;
 				}

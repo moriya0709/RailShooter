@@ -756,6 +756,9 @@ void SelectScene::Update(float deltaTime, float unscaledDeltaTime) {
 		std::string groupToDelete;
 		int objectToDuplicate = -1;
 		int objectToDelete = -1;
+		size_t reorderSource = levelObjects.size();
+		size_t reorderTarget = levelObjects.size();
+		bool reorderAfter = false;
 		auto drawHierarchyObject = [&](size_t index) {
 			auto* object = levelObjects[index].get();
 			const bool isEmpty = !object->GetComponent<ModelRendererComponent>() &&
@@ -769,9 +772,23 @@ void SelectScene::Update(float deltaTime, float unscaledDeltaTime) {
 			if (ImGui::Selectable(label.c_str(), selectedObject == object)) {
 				selectedObject = object;
 			}
+			if (ImGui::BeginDragDropTarget()) {
+				if (const ImGuiPayload* payload = ImGui::AcceptDragDropPayload("DND_OBJECT_TO_GROUP")) {
+					const size_t sourceIndex = *static_cast<const size_t*>(payload->Data);
+					if (sourceIndex < levelObjects.size() && sourceIndex != index) {
+						reorderSource = sourceIndex;
+						reorderTarget = index;
+						const ImVec2 itemMin = ImGui::GetItemRectMin();
+						const ImVec2 itemMax = ImGui::GetItemRectMax();
+						reorderAfter = ImGui::GetMousePos().y >= (itemMin.y + itemMax.y) * 0.5f;
+					}
+				}
+				ImGui::EndDragDropTarget();
+			}
 			if (ImGui::BeginDragDropSource()) {
 				ImGui::SetDragDropPayload("DND_OBJECT_TO_GROUP", &index, sizeof(index));
 				ImGui::Text("Move %s", object->GetName().c_str());
+				ImGui::TextDisabled("Drop on upper/lower half to place before/after.");
 				ImGui::EndDragDropSource();
 			}
 			// 右クリックでオブジェクト操作メニューを開く。
@@ -892,6 +909,9 @@ void SelectScene::Update(float deltaTime, float unscaledDeltaTime) {
 				}
 			}
 			ImGui::TreePop();
+		}
+		if (reorderSource < levelObjects.size() && reorderTarget < levelObjects.size()) {
+			LevelEditorCommon::MoveLevelObject(*level, levelObjects, reorderSource, reorderTarget, reorderAfter);
 		}
 		if (!groupToDelete.empty()) {
 			if (activeRailGroupName_ == groupToDelete) {

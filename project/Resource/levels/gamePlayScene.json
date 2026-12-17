@@ -26,9 +26,9 @@
             "name": "MainCamera",
             "transform": {
                 "rotation": [
-                    0.2969350814819336,
-                    3.6643226146698,
-                    1.747694730758667
+                    0.21287421882152557,
+                    -0.29972177743911743,
+                    3.4413137435913086
                 ],
                 "scaling": [
                     1.0,
@@ -36,9 +36,9 @@
                     1.0
                 ],
                 "translation": [
-                    799.487548828125,
-                    -391.5005187988281,
-                    120.86576080322266
+                    259.1428527832031,
+                    751.35498046875,
+                    344.21405029296875
                 ]
             },
             "type": "EMPTY"
@@ -399,144 +399,6 @@
                         0.9624999761581421
                     ],
                     "control_point_2": [
-                        0.46173468232154846,
-                        0.9937499761581421
-                    ],
-                    "duration": 2.0,
-                    "goal_color": [
-                        1.0,
-                        1.0,
-                        1.0,
-                        1.0
-                    ],
-                    "goal_position": [
-                        960.0,
-                        540.0,
-                        0.0
-                    ],
-                    "goal_rotation": [
-                        0.0,
-                        0.0,
-                        0.0
-                    ],
-                    "goal_scale": [
-                        1.0,
-                        1.0,
-                        1.0
-                    ],
-                    "loop": false,
-                    "play_on_start": true,
-                    "position": false,
-                    "rotation": true,
-                    "scale": false,
-                    "start_color": [
-                        1.0,
-                        1.0,
-                        1.0,
-                        0.0
-                    ],
-                    "start_position": [
-                        960.0,
-                        540.0,
-                        0.0
-                    ],
-                    "start_rotation": [
-                        0.0,
-                        0.0,
-                        0.699999988079071
-                    ],
-                    "start_scale": [
-                        0.800000011920929,
-                        0.800000011920929,
-                        0.800000011920929
-                    ],
-                    "use_game_time": true
-                }
-            ],
-            "group": "PlayerHUD",
-            "name": "reticle_2",
-            "rect_transform": {
-                "position": [
-                    971.32275390625,
-                    534.7060546875
-                ],
-                "rotation": -0.10630194842815399,
-                "scale": [
-                    1.0,
-                    1.0
-                ]
-            },
-            "sprite_file_name": "Resource/reticle/reticle.png",
-            "sprite_renderer": {
-                "color": [
-                    0.7220077514648438,
-                    0.5017814636230469,
-                    0.5017814636230469,
-                    1.0
-                ],
-                "emissive_color": [
-                    0.0,
-                    1.0,
-                    0.0
-                ],
-                "emissive_intensity": 0.0,
-                "enable_post_effect": false,
-                "radial_gauge": {
-                    "clockwise": true,
-                    "enabled": false,
-                    "inner_radius": 0.699999988079071,
-                    "progress": 1.0,
-                    "start_degrees": 0.0,
-                    "sweep_degrees": 360.0
-                },
-                "size": [
-                    600.0,
-                    600.0
-                ],
-                "uv_offset": [
-                    0.0,
-                    0.0
-                ],
-                "uv_rotation": 0.0,
-                "uv_scale": [
-                    1.0,
-                    1.0
-                ]
-            },
-            "transform": {
-                "rotation": [
-                    0.0,
-                    0.0,
-                    0.0
-                ],
-                "scaling": [
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "translation": [
-                    0.0,
-                    0.0,
-                    0.0
-                ]
-            },
-            "type": "EMPTY"
-        },
-        {
-            "active": true,
-            "components": [
-                "RectTransform",
-                "SpriteRenderer",
-                "Easing"
-            ],
-            "easings": [
-                {
-                    "color": true,
-                    "control_point_1": [
-                        0.2321428507566452,
-                        0.9624999761581421
-                    ],
-                    "control_point_2": [
                         0.4620000123977661,
                         0.9940000176429749
                     ],
@@ -598,7 +460,7 @@
                     960.0,
                     540.0
                 ],
-                "rotation": -0.10630200803279877,
+                "rotation": -0.18712036311626434,
                 "scale": [
                     0.8000000715255737,
                     0.8000000715255737
@@ -704,6 +566,144 @@
                     "play_on_start": true,
                     "position": false,
                     "rotation": true,
+                    "scale": false,
+                    "start_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.0
+                    ],
+                    "start_position": [
+                        960.0,
+                        540.0,
+                        0.0
+                    ],
+                    "start_rotation": [
+                        0.0,
+                        0.0,
+                        0.699999988079071
+                    ],
+                    "start_scale": [
+                        0.800000011920929,
+                        0.800000011920929,
+                        0.800000011920929
+                    ],
+                    "use_game_time": true
+                }
+            ],
+            "group": "PlayerHUD",
+            "name": "reticle_2",
+            "rect_transform": {
+                "position": [
+                    988.6613159179688,
+                    570.5465698242188
+                ],
+                "rotation": -0.18347583711147308,
+                "scale": [
+                    1.0,
+                    1.0
+                ]
+            },
+            "sprite_file_name": "Resource/reticle/reticle.png",
+            "sprite_renderer": {
+                "color": [
+                    0.7220077514648438,
+                    0.5017814636230469,
+                    0.5017814636230469,
+                    1.0
+                ],
+                "emissive_color": [
+                    0.0,
+                    1.0,
+                    0.0
+                ],
+                "emissive_intensity": 0.0,
+                "enable_post_effect": false,
+                "radial_gauge": {
+                    "clockwise": true,
+                    "enabled": false,
+                    "inner_radius": 0.699999988079071,
+                    "progress": 1.0,
+                    "start_degrees": 0.0,
+                    "sweep_degrees": 360.0
+                },
+                "size": [
+                    600.0,
+                    600.0
+                ],
+                "uv_offset": [
+                    0.0,
+                    0.0
+                ],
+                "uv_rotation": 0.0,
+                "uv_scale": [
+                    1.0,
+                    1.0
+                ]
+            },
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ]
+            },
+            "type": "EMPTY"
+        },
+        {
+            "active": true,
+            "components": [
+                "RectTransform",
+                "SpriteRenderer",
+                "Easing"
+            ],
+            "easings": [
+                {
+                    "color": true,
+                    "control_point_1": [
+                        0.2321428507566452,
+                        0.9624999761581421
+                    ],
+                    "control_point_2": [
+                        0.46173468232154846,
+                        0.9937499761581421
+                    ],
+                    "duration": 2.0,
+                    "goal_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "goal_position": [
+                        960.0,
+                        540.0,
+                        0.0
+                    ],
+                    "goal_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "loop": false,
+                    "play_on_start": true,
+                    "position": false,
+                    "rotation": true,
                     "scale": true,
                     "start_color": [
                         1.0,
@@ -733,13 +733,13 @@
             "name": "reticle_3",
             "rect_transform": {
                 "position": [
-                    848.8809204101563,
-                    658.4651489257813
+                    1016.5196533203125,
+                    599.998291015625
                 ],
-                "rotation": -0.10630164295434952,
+                "rotation": -0.177935391664505,
                 "scale": [
-                    0.2142857164144516,
-                    0.2142857164144516
+                    1.0,
+                    1.0
                 ]
             },
             "sprite_file_name": "Resource/reticle/reticle3.png",
@@ -829,9 +829,9 @@
             "name": "cockpit",
             "transform": {
                 "rotation": [
-                    0.2969350814819336,
-                    3.6643226146698,
-                    1.747694730758667
+                    -0.20977528393268585,
+                    0.1894001066684723,
+                    2.9521918296813965
                 ],
                 "scaling": [
                     1.0,
@@ -839,9 +839,9 @@
                     1.0
                 ],
                 "translation": [
-                    799.487548828125,
-                    -391.5005187988281,
-                    120.86576080322266
+                    259.0370178222656,
+                    751.35498046875,
+                    344.1986999511719
                 ]
             },
             "type": "EMPTY"
@@ -870,9 +870,9 @@
             ],
             "transform": {
                 "rotation": [
-                    0.2969350814819336,
-                    3.6643226146698,
-                    1.747694730758667
+                    0.2999979257583618,
+                    10.210041999816895,
+                    3.213397741317749
                 ],
                 "scaling": [
                     1.0,
@@ -880,9 +880,9 @@
                     1.0
                 ],
                 "translation": [
-                    799.487548828125,
-                    -391.5005187988281,
-                    120.86576080322266
+                    257.6446533203125,
+                    138.01242065429688,
+                    323.2780456542969
                 ]
             },
             "type": "EMPTY"
@@ -911,9 +911,9 @@
             ],
             "transform": {
                 "rotation": [
-                    0.2969350814819336,
-                    3.6643226146698,
-                    1.747694730758667
+                    0.2999979257583618,
+                    10.210041999816895,
+                    3.213397741317749
                 ],
                 "scaling": [
                     1.0,
@@ -921,9 +921,9 @@
                     1.0
                 ],
                 "translation": [
-                    799.487548828125,
-                    -391.5005187988281,
-                    120.86576080322266
+                    257.6446533203125,
+                    138.01242065429688,
+                    323.2780456542969
                 ]
             },
             "type": "EMPTY"
@@ -3569,8 +3569,8 @@
                 ],
                 "rotation": 0.0,
                 "scale": [
-                    1.000006914138794,
-                    1.000006914138794
+                    2.288818359375e-05,
+                    2.288818359375e-05
                 ]
             },
             "text_renderer": {
@@ -3823,10 +3823,10 @@
                     1536.5489501953125,
                     152.92396545410156
                 ],
-                "rotation": 2.086162567138672e-06,
+                "rotation": -0.2999931573867798,
                 "scale": [
-                    1.000006914138794,
-                    1.000006914138794
+                    2.288818359375e-05,
+                    2.288818359375e-05
                 ]
             },
             "text_renderer": {
@@ -4076,13 +4076,13 @@
             "name": "KillScore",
             "rect_transform": {
                 "position": [
-                    1536.5489501953125,
-                    320.0
+                    426.859375,
+                    151.39385986328125
                 ],
                 "rotation": 0.0,
                 "scale": [
-                    1.000006914138794,
-                    1.000006914138794
+                    0.5000114440917969,
+                    0.5000114440917969
                 ]
             },
             "text_renderer": {
@@ -4864,8 +4864,8 @@
                 ],
                 "rotation": 0.0,
                 "scale": [
-                    1.000006914138794,
-                    1.000006914138794
+                    2.288818359375e-05,
+                    2.288818359375e-05
                 ]
             },
             "text_renderer": {
@@ -5116,12 +5116,12 @@
             "rect_transform": {
                 "position": [
                     450.0,
-                    350.0
+                    151.39454650878906
                 ],
                 "rotation": 0.0,
                 "scale": [
-                    1.000006914138794,
-                    1.000006914138794
+                    0.5000114440917969,
+                    0.5000114440917969
                 ]
             },
             "text_renderer": {
@@ -8277,231 +8277,6 @@
             "type": "EMPTY"
         },
         {
-            "active": false,
-            "components": [
-                "RectTransform",
-                "SpriteRenderer"
-            ],
-            "group": "PlayerHUD",
-            "name": "scale_1",
-            "rect_transform": {
-                "position": [
-                    960.0,
-                    90.0
-                ],
-                "rotation": 0.0,
-                "scale": [
-                    1.0,
-                    1.0
-                ]
-            },
-            "sprite_file_name": "Resource/reticle/scale.png",
-            "sprite_renderer": {
-                "color": [
-                    0.5882353186607361,
-                    0.5882353186607361,
-                    1.0,
-                    1.0
-                ],
-                "emissive_color": [
-                    0.0,
-                    1.0,
-                    0.0
-                ],
-                "emissive_intensity": 0.0,
-                "enable_post_effect": false,
-                "radial_gauge": {
-                    "clockwise": true,
-                    "enabled": false,
-                    "inner_radius": 0.699999988079071,
-                    "progress": 1.0,
-                    "start_degrees": 0.0,
-                    "sweep_degrees": 360.0
-                },
-                "size": [
-                    700.0,
-                    700.0
-                ],
-                "uv_offset": [
-                    0.0,
-                    0.0
-                ],
-                "uv_rotation": 0.0,
-                "uv_scale": [
-                    1.0,
-                    1.0
-                ]
-            },
-            "transform": {
-                "rotation": [
-                    0.0,
-                    0.0,
-                    0.0
-                ],
-                "scaling": [
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "translation": [
-                    0.0,
-                    0.0,
-                    0.0
-                ]
-            },
-            "type": "EMPTY"
-        },
-        {
-            "active": false,
-            "components": [
-                "RectTransform",
-                "SpriteRenderer"
-            ],
-            "group": "PlayerHUD",
-            "name": "scale_2",
-            "rect_transform": {
-                "position": [
-                    1700.0,
-                    540.0
-                ],
-                "rotation": 1.5700000524520874,
-                "scale": [
-                    1.0,
-                    1.0
-                ]
-            },
-            "sprite_file_name": "Resource/reticle/scale.png",
-            "sprite_renderer": {
-                "color": [
-                    0.5882353186607361,
-                    0.5882353186607361,
-                    1.0,
-                    1.0
-                ],
-                "emissive_color": [
-                    0.0,
-                    1.0,
-                    0.0
-                ],
-                "emissive_intensity": 0.0,
-                "enable_post_effect": false,
-                "radial_gauge": {
-                    "clockwise": true,
-                    "enabled": false,
-                    "inner_radius": 0.699999988079071,
-                    "progress": 1.0,
-                    "start_degrees": 0.0,
-                    "sweep_degrees": 360.0
-                },
-                "size": [
-                    700.0,
-                    700.0
-                ],
-                "uv_offset": [
-                    0.0,
-                    0.0
-                ],
-                "uv_rotation": 0.0,
-                "uv_scale": [
-                    1.0,
-                    1.0
-                ]
-            },
-            "transform": {
-                "rotation": [
-                    0.0,
-                    0.0,
-                    0.0
-                ],
-                "scaling": [
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "translation": [
-                    1.0,
-                    0.0,
-                    0.0
-                ]
-            },
-            "type": "EMPTY"
-        },
-        {
-            "active": false,
-            "components": [
-                "RectTransform",
-                "SpriteRenderer"
-            ],
-            "group": "PlayerHUD",
-            "name": "scale_3",
-            "rect_transform": {
-                "position": [
-                    220.0,
-                    540.0
-                ],
-                "rotation": -1.5700000524520874,
-                "scale": [
-                    1.0,
-                    1.0
-                ]
-            },
-            "sprite_file_name": "Resource/reticle/scale.png",
-            "sprite_renderer": {
-                "color": [
-                    0.5882353186607361,
-                    0.5882353186607361,
-                    1.0,
-                    1.0
-                ],
-                "emissive_color": [
-                    0.0,
-                    1.0,
-                    0.0
-                ],
-                "emissive_intensity": 0.0,
-                "enable_post_effect": false,
-                "radial_gauge": {
-                    "clockwise": true,
-                    "enabled": false,
-                    "inner_radius": 0.699999988079071,
-                    "progress": 1.0,
-                    "start_degrees": 0.0,
-                    "sweep_degrees": 360.0
-                },
-                "size": [
-                    700.0,
-                    700.0
-                ],
-                "uv_offset": [
-                    0.0,
-                    0.0
-                ],
-                "uv_rotation": 0.0,
-                "uv_scale": [
-                    1.0,
-                    1.0
-                ]
-            },
-            "transform": {
-                "rotation": [
-                    0.0,
-                    0.0,
-                    0.0
-                ],
-                "scaling": [
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "translation": [
-                    2.0,
-                    0.0,
-                    0.0
-                ]
-            },
-            "type": "EMPTY"
-        },
-        {
             "active": true,
             "components": [
                 "RectTransform",
@@ -8574,13 +8349,13 @@
             "name": "arrow",
             "rect_transform": {
                 "position": [
-                    1342.80126953125,
-                    423.9687805175781
+                    814.6071166992188,
+                    912.6404418945313
                 ],
-                "rotation": -0.2943084239959717,
+                "rotation": 1.9427993297576904,
                 "scale": [
-                    0.9987441301345825,
-                    0.9987441301345825
+                    0.8125967979431152,
+                    0.8125967979431152
                 ]
             },
             "sprite_file_name": "Resource/arrow/arrow.png",
@@ -8670,9 +8445,9 @@
             "name": "FighterJet_Death",
             "transform": {
                 "rotation": [
-                    0.011643688194453716,
-                    0.006067067384719849,
-                    1.6916648149490356
+                    -0.013005297631025314,
+                    0.30866119265556335,
+                    1.5684559345245361
                 ],
                 "scaling": [
                     0.5,
@@ -8680,9 +8455,9 @@
                     0.5
                 ],
                 "translation": [
-                    439.4849853515625,
-                    -298.6472473144531,
-                    179.84938049316406
+                    342.97979736328125,
+                    -299.53875732421875,
+                    179.8502655029297
                 ]
             },
             "type": "EMPTY"
@@ -9138,7 +8913,7 @@
             "type": "EMPTY"
         },
         {
-            "active": true,
+            "active": false,
             "components": [
                 "RectTransform",
                 "SpriteRenderer",
@@ -9207,11 +8982,11 @@
                 }
             ],
             "group": "PlayerHUD",
-            "name": "RockOn_Reticle",
+            "name": "LockOn_Reticle",
             "rect_transform": {
                 "position": [
-                    973.7584838867188,
-                    566.8768920898438
+                    945.1925659179688,
+                    599.6366577148438
                 ],
                 "rotation": 0.0,
                 "scale": [
@@ -9463,231 +9238,6 @@
                     3.0,
                     0.0,
                     100.0
-                ]
-            },
-            "type": "EMPTY"
-        },
-        {
-            "active": false,
-            "components": [
-                "RectTransform",
-                "SpriteRenderer"
-            ],
-            "group": "PlayerHUD",
-            "name": "scaleLine_1",
-            "rect_transform": {
-                "position": [
-                    960.0,
-                    90.0
-                ],
-                "rotation": 0.0,
-                "scale": [
-                    1.0,
-                    1.0
-                ]
-            },
-            "sprite_file_name": "Resource/reticle/scaleLine.png",
-            "sprite_renderer": {
-                "color": [
-                    0.5882353186607361,
-                    0.5882353186607361,
-                    1.0,
-                    1.0
-                ],
-                "emissive_color": [
-                    0.0,
-                    1.0,
-                    0.0
-                ],
-                "emissive_intensity": 0.0,
-                "enable_post_effect": false,
-                "radial_gauge": {
-                    "clockwise": true,
-                    "enabled": false,
-                    "inner_radius": 0.699999988079071,
-                    "progress": 1.0,
-                    "start_degrees": 0.0,
-                    "sweep_degrees": 360.0
-                },
-                "size": [
-                    700.0,
-                    700.0
-                ],
-                "uv_offset": [
-                    0.0,
-                    0.0
-                ],
-                "uv_rotation": 0.0,
-                "uv_scale": [
-                    1.0,
-                    1.0
-                ]
-            },
-            "transform": {
-                "rotation": [
-                    0.0,
-                    0.0,
-                    0.0
-                ],
-                "scaling": [
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "translation": [
-                    1.0,
-                    0.0,
-                    0.0
-                ]
-            },
-            "type": "EMPTY"
-        },
-        {
-            "active": false,
-            "components": [
-                "RectTransform",
-                "SpriteRenderer"
-            ],
-            "group": "PlayerHUD",
-            "name": "scaleLine_2",
-            "rect_transform": {
-                "position": [
-                    1700.0,
-                    540.0
-                ],
-                "rotation": 1.5700000524520874,
-                "scale": [
-                    1.0,
-                    1.0
-                ]
-            },
-            "sprite_file_name": "Resource/reticle/scaleLine.png",
-            "sprite_renderer": {
-                "color": [
-                    0.5882353186607361,
-                    0.5882353186607361,
-                    1.0,
-                    1.0
-                ],
-                "emissive_color": [
-                    0.0,
-                    1.0,
-                    0.0
-                ],
-                "emissive_intensity": 0.0,
-                "enable_post_effect": false,
-                "radial_gauge": {
-                    "clockwise": true,
-                    "enabled": false,
-                    "inner_radius": 0.699999988079071,
-                    "progress": 1.0,
-                    "start_degrees": 0.0,
-                    "sweep_degrees": 360.0
-                },
-                "size": [
-                    700.0,
-                    700.0
-                ],
-                "uv_offset": [
-                    0.0,
-                    0.0
-                ],
-                "uv_rotation": 0.0,
-                "uv_scale": [
-                    1.0,
-                    1.0
-                ]
-            },
-            "transform": {
-                "rotation": [
-                    0.0,
-                    0.0,
-                    0.0
-                ],
-                "scaling": [
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "translation": [
-                    2.0,
-                    0.0,
-                    0.0
-                ]
-            },
-            "type": "EMPTY"
-        },
-        {
-            "active": false,
-            "components": [
-                "RectTransform",
-                "SpriteRenderer"
-            ],
-            "group": "PlayerHUD",
-            "name": "scaleLine_3",
-            "rect_transform": {
-                "position": [
-                    220.0,
-                    540.0
-                ],
-                "rotation": -1.5700000524520874,
-                "scale": [
-                    1.0,
-                    1.0
-                ]
-            },
-            "sprite_file_name": "Resource/reticle/scaleLine.png",
-            "sprite_renderer": {
-                "color": [
-                    0.5882353186607361,
-                    0.5882353186607361,
-                    1.0,
-                    1.0
-                ],
-                "emissive_color": [
-                    0.0,
-                    1.0,
-                    0.0
-                ],
-                "emissive_intensity": 0.0,
-                "enable_post_effect": false,
-                "radial_gauge": {
-                    "clockwise": true,
-                    "enabled": false,
-                    "inner_radius": 0.699999988079071,
-                    "progress": 1.0,
-                    "start_degrees": 0.0,
-                    "sweep_degrees": 360.0
-                },
-                "size": [
-                    700.0,
-                    700.0
-                ],
-                "uv_offset": [
-                    0.0,
-                    0.0
-                ],
-                "uv_rotation": 0.0,
-                "uv_scale": [
-                    1.0,
-                    1.0
-                ]
-            },
-            "transform": {
-                "rotation": [
-                    0.0,
-                    0.0,
-                    0.0
-                ],
-                "scaling": [
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "translation": [
-                    3.0,
-                    0.0,
-                    0.0
                 ]
             },
             "type": "EMPTY"
@@ -11430,87 +10980,13 @@
                 "SpriteRenderer"
             ],
             "group": "PlayerHUD",
-            "name": "HpGauge_Damage",
-            "rect_transform": {
-                "position": [
-                    971.6884155273438,
-                    535.7081298828125
-                ],
-                "rotation": -0.10431460291147232,
-                "scale": [
-                    1.0,
-                    1.0
-                ]
-            },
-            "sprite_renderer": {
-                "color": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    0.3921568691730499
-                ],
-                "emissive_color": [
-                    1.0,
-                    0.0,
-                    0.0
-                ],
-                "emissive_intensity": 0.0,
-                "enable_post_effect": false,
-                "radial_gauge": {
-                    "clockwise": true,
-                    "enabled": true,
-                    "inner_radius": 0.9200000166893005,
-                    "progress": 0.49000000953674316,
-                    "start_degrees": 190.0,
-                    "sweep_degrees": 80.0
-                },
-                "size": [
-                    505.0,
-                    505.0
-                ],
-                "uv_offset": [
-                    0.0,
-                    0.0
-                ],
-                "uv_rotation": 0.0,
-                "uv_scale": [
-                    1.0,
-                    1.0
-                ]
-            },
-            "transform": {
-                "rotation": [
-                    0.0,
-                    0.0,
-                    0.0
-                ],
-                "scaling": [
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "translation": [
-                    5.0,
-                    0.0,
-                    0.0
-                ]
-            },
-            "type": "EMPTY"
-        },
-        {
-            "active": true,
-            "components": [
-                "RectTransform",
-                "SpriteRenderer"
-            ],
-            "group": "PlayerHUD",
             "name": "Gauge",
             "rect_transform": {
                 "position": [
-                    971.6884155273438,
-                    535.7081298828125
+                    988.6631469726563,
+                    570.4180908203125
                 ],
-                "rotation": -0.10431460291147232,
+                "rotation": -0.18275177478790283,
                 "scale": [
                     1.0,
                     1.0
@@ -11579,13 +11055,87 @@
                 "SpriteRenderer"
             ],
             "group": "PlayerHUD",
+            "name": "HpGauge_Damage",
+            "rect_transform": {
+                "position": [
+                    988.6631469726563,
+                    570.4180908203125
+                ],
+                "rotation": -0.18275177478790283,
+                "scale": [
+                    1.0,
+                    1.0
+                ]
+            },
+            "sprite_renderer": {
+                "color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.3921568691730499
+                ],
+                "emissive_color": [
+                    1.0,
+                    0.0,
+                    0.0
+                ],
+                "emissive_intensity": 0.0,
+                "enable_post_effect": false,
+                "radial_gauge": {
+                    "clockwise": true,
+                    "enabled": true,
+                    "inner_radius": 0.9200000166893005,
+                    "progress": 0.49000000953674316,
+                    "start_degrees": 190.0,
+                    "sweep_degrees": 80.0
+                },
+                "size": [
+                    505.0,
+                    505.0
+                ],
+                "uv_offset": [
+                    0.0,
+                    0.0
+                ],
+                "uv_rotation": 0.0,
+                "uv_scale": [
+                    1.0,
+                    1.0
+                ]
+            },
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    5.0,
+                    0.0,
+                    0.0
+                ]
+            },
+            "type": "EMPTY"
+        },
+        {
+            "active": true,
+            "components": [
+                "RectTransform",
+                "SpriteRenderer"
+            ],
+            "group": "PlayerHUD",
             "name": "HpGauge",
             "rect_transform": {
                 "position": [
-                    971.6884155273438,
-                    535.7081298828125
+                    988.6631469726563,
+                    570.4180908203125
                 ],
-                "rotation": -0.10431460291147232,
+                "rotation": -0.18275177478790283,
                 "scale": [
                     1.0,
                     1.0
@@ -11656,10 +11206,10 @@
             "name": "UltGauge",
             "rect_transform": {
                 "position": [
-                    971.6884155273438,
-                    535.7081298828125
+                    988.6631469726563,
+                    570.4180908203125
                 ],
-                "rotation": -0.10431460291147232,
+                "rotation": -0.18275177478790283,
                 "scale": [
                     1.0,
                     1.0
@@ -11730,13 +11280,13 @@
             "name": "LockOnGauge",
             "rect_transform": {
                 "position": [
-                    1017.6942138671875,
-                    614.3525390625
+                    1016.4432373046875,
+                    599.6820068359375
                 ],
                 "rotation": 0.0,
                 "scale": [
-                    0.2142857164144516,
-                    0.2142857164144516
+                    1.0,
+                    1.0
                 ]
             },
             "sprite_renderer": {

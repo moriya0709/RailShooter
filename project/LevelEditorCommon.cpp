@@ -898,6 +898,29 @@ void DrawColliderInspector(ColliderComponent& collider, ObjectData& objectData) 
 #endif
 }
 
+bool MoveLevelObject(Level& level, std::vector<std::unique_ptr<GameObject>>& levelObjects,
+	size_t sourceIndex, size_t targetIndex, bool placeAfter) {
+	auto* levelData = level.GetLevelData();
+	if (!levelData || sourceIndex == targetIndex ||
+		sourceIndex >= levelObjects.size() || targetIndex >= levelObjects.size() ||
+		levelObjects.size() != levelData->objects.size()) {
+		return false;
+	}
+
+	// Erasing an item before its destination shifts that destination left.
+	const size_t destinationAfterErase = targetIndex - (sourceIndex < targetIndex ? 1 : 0);
+	const size_t insertIndex = destinationAfterErase + (placeAfter ? 1 : 0);
+
+	auto runtimeObject = std::move(levelObjects[sourceIndex]);
+	levelObjects.erase(levelObjects.begin() + static_cast<std::ptrdiff_t>(sourceIndex));
+	levelObjects.insert(levelObjects.begin() + static_cast<std::ptrdiff_t>(insertIndex), std::move(runtimeObject));
+
+	ObjectData serializedObject = std::move(levelData->objects[sourceIndex]);
+	levelData->objects.erase(levelData->objects.begin() + static_cast<std::ptrdiff_t>(sourceIndex));
+	levelData->objects.insert(levelData->objects.begin() + static_cast<std::ptrdiff_t>(insertIndex), std::move(serializedObject));
+	return true;
+}
+
 void DrawToolbar(Level& level, const std::vector<std::unique_ptr<GameObject>>& levelObjects,
 	char* levelFileName, size_t levelFileNameCapacity) {
 #ifdef USE_IMGUI

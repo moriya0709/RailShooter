@@ -459,6 +459,10 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 		deathParticleElapsed_ = 0.0f;
 		isRadialBlur = true;
 		isGrayscale = true;
+		// HUD非表示
+		HudInactive();
+		// 矢印の処理無効化
+		player->SetArrowActive(false);
 		if (deathParticle1) {
 			deathParticle1->SetActive(true);
 			if (auto* particle = deathParticle1->GetComponent<ParticleComponent>()) {
@@ -548,6 +552,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 				transform->SetRotate(player->GetRotate());
 			}
 		}
+
 	}
 
 	// シーンに存在するすべての敵の更新処理
@@ -580,20 +585,22 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 	}
 
 	// 敵ミサイルの警告表示
-	auto* warningObject = GameObject::FindByName("MissileWarning");
-	auto* missileDistanceObject = GameObject::FindByName("MissileWarningText");
-	if (shortestMissileTime_ <= kDodgeWarningTime_) {
-		warningObject->SetActive(true);
-		missileDistanceObject->SetActive(true);
+	if (isMissileWarningActive) {
+		auto* warningObject = GameObject::FindByName("MissileWarning");
+		auto* missileDistanceObject = GameObject::FindByName("MissileWarningText");
+		if (shortestMissileTime_ <= kDodgeWarningTime_) {
+			warningObject->SetActive(true);
+			missileDistanceObject->SetActive(true);
 
-		auto* missileDistanceText = missileDistanceObject->GetComponent<TextRendererComponent>();
-		missileDistanceText->SetText("BREAK!");
-	}else if(shortestMissileTime_ <= kMissileWarningTime_) {
-		auto* missileDistanceText = missileDistanceObject->GetComponent<TextRendererComponent>();
-		missileDistanceText->SetText("WARNING");
-	} else {
-		warningObject->SetActive(false);
-		missileDistanceObject->SetActive(false);
+			auto* missileDistanceText = missileDistanceObject->GetComponent<TextRendererComponent>();
+			missileDistanceText->SetText("BREAK!");
+		} else if (shortestMissileTime_ <= kMissileWarningTime_) {
+			auto* missileDistanceText = missileDistanceObject->GetComponent<TextRendererComponent>();
+			missileDistanceText->SetText("WARNING");
+		} else {
+			warningObject->SetActive(false);
+			missileDistanceObject->SetActive(false);
+		}
 	}
 
 	// レベルオブジェクト
@@ -1098,9 +1105,6 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 	}
 
 	if (isClearAction) {
-		auto* arrowObject = GameObject::FindByName("arrow");
-		deactivate(arrowObject);
-
 		if (activeRailGroupName_ == "StageRailCamera") {
 			if (clearActiveTime_ > 0.0f) {
 				clearActiveTime_ -= 1.0f / 60.0f;
@@ -1115,45 +1119,10 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 					// プレイヤーの強化状態を解除
 					player->SetUltActive(false);
 
-					auto* reticle_1 = GameObject::FindByName("reticle_1");
-					auto* reticle_2 = GameObject::FindByName("reticle_2");
-					auto* reticle_3 = GameObject::FindByName("reticle_3");
-					auto* scoreLabelObject = GameObject::FindByName("ScoreText");
-					auto* scoreLineObject = GameObject::FindByName("ScoreLine");
-					auto* scaleObject1 = GameObject::FindByName("scale_1");
-					auto* scaleObject2 = GameObject::FindByName("scale_2");
-					auto* scaleObject3 = GameObject::FindByName("scale_3");
-					auto* scaleLineObject1 = GameObject::FindByName("scaleLine_1");
-					auto* scaleLineObject2 = GameObject::FindByName("scaleLine_2");
-					auto* scaleLineObject3 = GameObject::FindByName("scaleLine_3");
-					auto* gaugeObject = GameObject::FindByName("Gauge");
-					auto* hpGaugeObject = GameObject::FindByName("HpGauge");
-					auto* hpGauge_DamageObject = GameObject::FindByName("HpGauge_Damage");
-					auto* ultGaugeObject = GameObject::FindByName("UltGauge");
-					auto* lockOnGaugeObject = GameObject::FindByName("LockOnGauge");
-
-					deactivate(reticle_1);
-					deactivate(reticle_2);
-					deactivate(reticle_3);
-					deactivate(scoreLabelObject);
-					deactivate(scoreObject);
-					deactivate(comboObject);
-					deactivate(comboValueObject);
-					deactivate(killScoreObject);
-					deactivate(ratingObject);
-					deactivate(ratingScoreObject);
-					deactivate(scoreLineObject);
-					deactivate(scaleObject1);
-					deactivate(scaleObject2);
-					deactivate(scaleObject3);
-					deactivate(scaleLineObject1);
-					deactivate(scaleLineObject2);
-					deactivate(scaleLineObject3);
-					deactivate(gaugeObject);
-					deactivate(hpGaugeObject);
-					deactivate(hpGauge_DamageObject);
-					deactivate(ultGaugeObject);
-					deactivate(lockOnGaugeObject);
+					// HUD非表示
+					HudInactive();
+					// 矢印の処理無効化
+					player->SetArrowActive(false);
 
 				}
 			} else {
@@ -1170,7 +1139,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 
 				// 非表示にする
 				auto* cockpit = GameObject::FindByName("cockpit");
-				deactivate(cockpit);
+				ActiveSwicth(cockpit,false);
 
 			}
 		} else if (activeRailGroupName_ == "Clear") {
@@ -2038,6 +2007,9 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 		std::string groupToDelete;
 		int objectToDuplicate = -1;
 		int objectToDelete = -1;
+		size_t reorderSource = levelObjects.size();
+		size_t reorderTarget = levelObjects.size();
+		bool reorderAfter = false;
 		bool playerIsInHierarchy = false;
 		for (const auto& object : levelObjects) {
 			if (object.get() == playerObject) {
@@ -2066,9 +2038,23 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 			if (ImGui::Selectable(label.c_str(), selectedObject == object)) {
 				selectedObject = object;
 			}
+			if (ImGui::BeginDragDropTarget()) {
+				if (const ImGuiPayload* payload = ImGui::AcceptDragDropPayload("DND_OBJECT_TO_GROUP")) {
+					const size_t sourceIndex = *static_cast<const size_t*>(payload->Data);
+					if (sourceIndex < levelObjects.size() && sourceIndex != index) {
+						reorderSource = sourceIndex;
+						reorderTarget = index;
+						const ImVec2 itemMin = ImGui::GetItemRectMin();
+						const ImVec2 itemMax = ImGui::GetItemRectMax();
+						reorderAfter = ImGui::GetMousePos().y >= (itemMin.y + itemMax.y) * 0.5f;
+					}
+				}
+				ImGui::EndDragDropTarget();
+			}
 			if (ImGui::BeginDragDropSource()) {
 				ImGui::SetDragDropPayload("DND_OBJECT_TO_GROUP", &index, sizeof(index));
 				ImGui::Text("Move %s", object->GetName().c_str());
+				ImGui::TextDisabled("Drop on upper/lower half to place before/after.");
 				ImGui::EndDragDropSource();
 			}
 			const bool isPlayerObject = object->GetComponent<Player>() != nullptr;
@@ -2193,6 +2179,9 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 				}
 			}
 			ImGui::TreePop();
+		}
+		if (reorderSource < levelObjects.size() && reorderTarget < levelObjects.size()) {
+			LevelEditorCommon::MoveLevelObject(*level, levelObjects, reorderSource, reorderTarget, reorderAfter);
 		}
 		if (!groupToDelete.empty()) {
 			if (activeRailGroupName_ == groupToDelete) {
@@ -3486,23 +3475,25 @@ void GamePlayScene::DrawPostEffectExcluded2D() {
 		}
 	}
 
-	for (const auto& warning : attackWarnings_) {
-		if (!warning->IsActive()) continue;
-		if (auto* sprite = warning->GetComponent<SpriteRendererComponent>(); sprite && sprite->IsEnabled()) {
-			sprite->DrawSprite();
-		}
-	}
-
-	auto drawErrorWindows = [](const auto& windows) {
-		for (const auto& window : windows) {
-			if (!window->IsActive()) continue;
-			if (auto* sprite = window->GetComponent<SpriteRendererComponent>()) {
-				if (sprite->IsEnabled()) sprite->DrawSprite();
+	if (!isClearAction || !player->IsDeath()) {
+		for (const auto& warning : attackWarnings_) {
+			if (!warning->IsActive()) continue;
+			if (auto* sprite = warning->GetComponent<SpriteRendererComponent>(); sprite && sprite->IsEnabled()) {
+				sprite->DrawSprite();
 			}
 		}
-		};
-	for (const auto& closing : closingErrorWindows_) drawErrorWindows(closing.windows);
-	drawErrorWindows(errorWindows_);
+
+		auto drawErrorWindows = [](const auto& windows) {
+			for (const auto& window : windows) {
+				if (!window->IsActive()) continue;
+				if (auto* sprite = window->GetComponent<SpriteRendererComponent>()) {
+					if (sprite->IsEnabled()) sprite->DrawSprite();
+				}
+			}
+			};
+		for (const auto& closing : closingErrorWindows_) drawErrorWindows(closing.windows);
+		drawErrorWindows(errorWindows_);
+	}
 }
 
 void GamePlayScene::UpdateAttackWarnings(float deltaTime, float unscaledDeltaTime) {
@@ -4532,9 +4523,56 @@ void GamePlayScene::GizmoUpdate([[maybe_unused]] bool showEditorControls) {}
 #endif
 
 // ゲーム進行中にも使うため、エディタ専用の USE_IMGUI ブロック外で定義する。
-void GamePlayScene::deactivate(GameObject* object) {
+void GamePlayScene::ActiveSwicth(GameObject* object,bool isActive) {
 	if (object) {
-		object->SetActive(false);
+		object->SetActive(isActive);
 	}
+}
+
+void GamePlayScene::HudInactive() {
+	// hud非表示
+	auto* reticle_1 = GameObject::FindByName("reticle_1");
+	auto* reticle_2 = GameObject::FindByName("reticle_2");
+	auto* reticle_3 = GameObject::FindByName("reticle_3");
+	auto* LockOn_Reticle = GameObject::FindByName("LockOn_Reticle");
+	auto* arrow = GameObject::FindByName("arrow");
+	auto* gauge = GameObject::FindByName("Gauge");
+	auto* hpGauge = GameObject::FindByName("HpGauge");
+	auto* hpGauge_Damage = GameObject::FindByName("HpGauge_Damage");
+	auto* ultGauge = GameObject::FindByName("UltGauge");
+	auto* lockOnGauge = GameObject::FindByName("LockOnGauge");
+	auto* missileWarning = GameObject::FindByName("MissileWarning");
+	auto* missileWarningText = GameObject::FindByName("MissileWarningText");
+	auto* scoreText = GameObject::FindByName("ScoreText");
+	auto* scoreValueText = GameObject::FindByName("ScoreValueText");
+	auto* comboTex = GameObject::FindByName("ComboTex");
+	auto* comboValueText = GameObject::FindByName("ComboValueText");
+	auto* killScore = GameObject::FindByName("KillScore");
+	auto* scoreLine = GameObject::FindByName("ScoreLine");
+	auto* rating = GameObject::FindByName("Rating");
+	auto* ratingScore = GameObject::FindByName("RatingScore");
+
+	ActiveSwicth(reticle_1, false);
+	ActiveSwicth(reticle_2, false);
+	ActiveSwicth(reticle_3, false);
+	ActiveSwicth(LockOn_Reticle, false);
+	ActiveSwicth(arrow, false);
+	ActiveSwicth(gauge, false);
+	ActiveSwicth(hpGauge, false);
+	ActiveSwicth(hpGauge_Damage, false);
+	ActiveSwicth(ultGauge, false);
+	ActiveSwicth(lockOnGauge, false);
+	ActiveSwicth(missileWarning, false);
+	ActiveSwicth(missileWarningText, false);
+	ActiveSwicth(scoreText, false);
+	ActiveSwicth(scoreValueText, false);
+	ActiveSwicth(comboTex, false);
+	ActiveSwicth(comboValueText, false);
+	ActiveSwicth(killScore, false);
+	ActiveSwicth(scoreLine, false);
+	ActiveSwicth(rating, false);
+	ActiveSwicth(ratingScore, false);
+
+	isMissileWarningActive = false;
 }
 

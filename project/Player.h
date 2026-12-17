@@ -57,6 +57,7 @@ public:
 	void AddUltPoint(float value) { SetUltPoint(ultPoint + value); }
 	bool IsAvoidActive() const { if(avoidState_ != AvoidNone) return true; return false; }
 	float GetAvoidDuration() const { return avoidDuration_; }
+	void SetArrowActive(bool isArrowActive) { isArrowActive_ = isArrowActive; }
 
 	const std::list<PlayerBullet*>& GetBullets() const { return bullets_; }
 
@@ -143,9 +144,9 @@ private:
 	Vector2 currentLockOffset_ = { 0.0f, 0.0f };
 
 	// 赤ロックオン演出用
-	GameObject* rockOnObject_ = nullptr;
-	RectTransformComponent* rockOnTransform_ = nullptr;
-	EasingComponent* rockOnEasing_ = nullptr;
+	GameObject* lockOnObject_ = nullptr;
+	RectTransformComponent* lockOnTransform_ = nullptr;
+	EasingComponent* lockOnEasing_ = nullptr;
 
 	// 目盛り
 	GameObject* scaleObject[3]{};
@@ -155,6 +156,7 @@ private:
 	Enemy* indicatorTarget = nullptr;
 	GameObject* arrowObject = nullptr;
 	RectTransformComponent* arrowTransform = nullptr;
+	bool isArrowActive_ = true;
 
 	// コックピット
 	GameObject* cockpitObject = nullptr;

@@ -269,8 +269,8 @@ private:
 	float thunderFrequency = 0.3f;
 	float thunderBrightness = 120.0f;
 	float horizonHeight = 0.2f;
-	float fogDensity = 0.005;
-	float fogHeight = 500.000;
+	float fogDensity = 0.005f;
+	float fogHeight = 500.000f;
 	float fogScattering = 0.5f;
 	Vector3 fogColor = { 0.8f, 0.85f, 0.9f };
 
@@ -305,8 +305,8 @@ private:
 	std::unique_ptr<RailCamera> railCamera = nullptr;
 	float fovY_ = 0.87f; // デフォルトの視野角（ラジアン）
 	const float kDefaultFovY_ = 0.87f; // デフォルトの視野角（ラジアン）
-	const float kAvoidFovY_ = 0.96; // 回避時の視野角（ラジアン）
-	const float kUltFovY_ = 1.13; // 回避時の視野角（ラジアン）
+	const float kAvoidFovY_ = 0.96f; // 回避時の視野角（ラジアン）
+	const float kUltFovY_ = 1.13f; // 回避時の視野角（ラジアン）
 	float fovSpeed_ = 0.0f; // 視野角の補間速度（ラジアン/秒）
 	// 空文字列は従来どおり未グループの RailPoint をレールとして使う。
 	std::string activeRailGroupName_;
@@ -391,6 +391,7 @@ private:
 	float shortestMissileTime_ = 0.0f;
 	const float kMissileWarningTime_ = 2.0f; // 警告表示を出す時間の閾値
 	const float kDodgeWarningTime_ = 0.8f; // 回避警告表示を出す時間の閾値
+	bool isMissileWarningActive = true;
 
 	// レベルデータからオブジェクト生成、配置
 	void CreateLevel();
@@ -406,7 +407,9 @@ private:
 	void GizmoUpdate(bool showEditorControls);
 
 	// レベルに含まれていなくてもエラーにならないよう
-	void deactivate(GameObject* object);
+	void ActiveSwicth(GameObject* object,bool isActive);
+	// HUD非表示
+	void HudInactive();
 
 
 };

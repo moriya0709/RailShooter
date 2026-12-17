@@ -22,6 +22,12 @@ void DrawRadialGaugeInspector(SpriteRendererComponent& sprite, ObjectData* objec
 void DrawObjectTemplates(Level& level, std::vector<std::unique_ptr<GameObject>>& levelObjects,
 	GameObject*& selectedObject, RailCamera& railCamera);
 
+// Moves an object immediately before or after another hierarchy entry. Runtime
+// objects and their serialized ObjectData are moved together so Draw2D and
+// SaveJson keep using the same order.
+bool MoveLevelObject(Level& level, std::vector<std::unique_ptr<GameObject>>& levelObjects,
+	size_t sourceIndex, size_t targetIndex, bool placeAfter);
+
 // Shared toolbar for every level-editing scene. Keeping it here prevents UI drift.
 void DrawToolbar(Level& level, const std::vector<std::unique_ptr<GameObject>>& levelObjects,
 	char* levelFileName, size_t levelFileNameCapacity);

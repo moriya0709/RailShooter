@@ -24,10 +24,10 @@ void Player::Initialize() {
 	}
 
 	// 赤ロックオン用レティクル
-	rockOnObject_ = GameObject::FindByName("RockOn_Reticle");
-	if (rockOnObject_) {
-		rockOnTransform_ = rockOnObject_->GetComponent<RectTransformComponent>();
-		rockOnEasing_ = rockOnObject_->GetComponent<EasingComponent>();
+	lockOnObject_ = GameObject::FindByName("RockOn_Reticle");
+	if (lockOnObject_) {
+		lockOnTransform_ = lockOnObject_->GetComponent<RectTransformComponent>();
+		lockOnEasing_ = lockOnObject_->GetComponent<EasingComponent>();
 	}
 
 	// 目盛り
@@ -229,22 +229,22 @@ void Player::UpdateReticle() {
 	}
 
 	// 赤ロックオン時
-	if (rockOnObject_) {
+	if (lockOnObject_) {
 		if (isLockedOn) {
-			rockOnObject_->SetActive(true);
-			if (rockOnTransform_ && reticleTransform[2]) {
-				rockOnTransform_->SetPosition(reticleTransform[2]->GetPosition());
+			lockOnObject_->SetActive(true);
+			if (lockOnTransform_ && reticleTransform[2]) {
+				lockOnTransform_->SetPosition(reticleTransform[2]->GetPosition());
 			}
 		} else {
-			rockOnObject_->SetActive(false);
-			if (rockOnEasing_) {
-				rockOnEasing_->Play(0);
+			lockOnObject_->SetActive(false);
+			if (lockOnEasing_) {
+				lockOnEasing_->Play(0);
 			}
 		}
 	}
 
 	// 矢印はロックオン完了前だけ、レティクル範囲外の最寄りの敵を指す
-	if (!arrowObject || !arrowTransform) {
+	if (!arrowObject || !arrowTransform || !isArrowActive_) {
 		return;
 	}
 

@@ -447,6 +447,10 @@ struct ObjectData {
 	float spawnDistance = 20.0f;
 	// スポナー専用の敵配置データリスト
     std::vector<SpawnData> spawnDataList;
+
+	// ボタン
+	Vector2 buttonSize = { 100.0f,100.0f };
+	float buttonRotation = 0.0f;
 };
 
 

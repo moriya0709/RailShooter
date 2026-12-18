@@ -1,4 +1,4 @@
-#include "Level.h"
+﻿#include "Level.h"
 #include "Logger.h"
 #include <stdexcept>
 
@@ -455,6 +455,17 @@ void Level::LoadJson(const std::string fileName) {
 				}
 			}
 
+			// ボタン
+			if (object.contains("button") && object["button"].contains("size")) {
+				newData.buttonSize = {
+					object["button"]["size"][0].get<float>(),
+					object["button"]["size"][1].get<float>()
+				};
+				newData.buttonRotation = {
+					object["button"]["rotation"].get<float>(),
+				};
+			}
+
 			levelData->objects.push_back(newData);
 		}
 	}
@@ -751,6 +762,15 @@ void Level::SaveJson(const std::string fileName) {
 
 			// オブジェクトに "spawnDataList" というキーで追加
 			newObjJson["spawnDataList"] = spawnArray;
+		}
+
+		// ボタン
+		if (std::find(obj.components.begin(), obj.components.end(), "Button") != obj.components.end()) {
+			newObjJson["button"]["size"] = {
+				obj.buttonSize.x,
+				obj.buttonSize.y
+			};
+			newObjJson["button"]["rotation"] = obj.buttonRotation;
 		}
 
 		deserialized["objects"].push_back(newObjJson);

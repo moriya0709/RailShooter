@@ -12,6 +12,7 @@
 #include "EasingComponent.h"
 #include "ParticleComponent.h"
 #include "TrailComponent.h"
+#include "ButtonComponent.h"
 #include "FighterJet.h"
 #include "MachineGun.h"
 #include "MissileEnemy.h"
@@ -3076,6 +3077,25 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 				}
 			}
 
+			// ボタンのエディタ
+			if (auto* button = selectedObject->GetComponent<ButtonComponent>()) {
+				if (ImGui::CollapsingHeader("Button", ImGuiTreeNodeFlags_DefaultOpen)) {
+					auto* rectTransform = selectedObject->GetComponent<RectTransformComponent>();
+					button->SetPosition(rectTransform->GetPosition());
+					Vector2 size = button->GetSize();
+					float rotation = rectTransform->GetRotation();
+
+					if (ImGui::DragFloat2("Button Size", &size.x)) {
+						button->SetSize(size);
+					}
+					if (ImGui::DragFloat("Button Rotation", &rotation,0.01f)) {
+						button->SetRotation(rotation);
+					}
+
+					ImGui::Text("Mouse: %s",button->IsMouseInside() ? "Inside" : "Outside");
+				}
+			}
+
 
 			// =========================================================================
 			// SPAWNER 専用のタイムライン編集 UI
@@ -3419,6 +3439,13 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 					auto* enemy = selectedObject->AddComponent<FighterJet>();
 					enemy->SetTransform(selectedObject->GetTransformComponent()->GetTransform());
 					addSerializedComponent("FighterJet");
+				}
+				if (!selectedObject->GetComponent<ButtonComponent>() && ImGui::Button("Button")) {
+					auto* button = selectedObject->AddComponent<ButtonComponent>();
+					auto* rectTransform = selectedObject->AddComponent<RectTransformComponent>();
+					button->SetPosition(rectTransform->GetPosition());
+					button->SetSize({ 100.0f, 100.0f });
+					button->SetRotation(rectTransform->GetRotation());
 				}
 			}
 
@@ -4291,6 +4318,11 @@ void GamePlayScene::GizmoUpdate(bool showEditorControls) {
 
 	// ★修正1: ImGuizmoに入力の受付を開始させる（毎フレーム必ず呼ぶ必要があります）
 	ImGuizmo::BeginFrame();
+	if (selectedObject) {
+		if (const auto* button = selectedObject->GetComponent<ButtonComponent>()) {
+			button->DrawDebugRange(gameViewPosition, gameViewSize);
+		}
+	}
 
 	if (selectedObject) {
 		auto transformComp = selectedObject->GetComponent<TransformComponent>();
@@ -4439,7 +4471,7 @@ void GamePlayScene::GizmoUpdate(bool showEditorControls) {
 						spawnerTransform->GetTranslate().x + currentObjData.spawnDataList[i].offset.x,
 						spawnerTransform->GetTranslate().y + currentObjData.spawnDataList[i].offset.y,
 						spawnerTransform->GetTranslate().z + currentObjData.spawnDataList[i].offset.z
-						});
+					});
 
 					// 回転・スケールはスポナーに合わせる（または固定値）
 					previewTransform->SetRotate(spawnerTransform->GetRotate());

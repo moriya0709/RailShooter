@@ -300,6 +300,7 @@
     <ClCompile Include="TankBullet.cpp" />
     <ClCompile Include="MissileEnemy.cpp" />
     <ClCompile Include="MissileEnemyBullet.cpp" />
+    <ClCompile Include="ButtonComponent.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="externals\imgui\imconfig.h">
@@ -517,6 +518,7 @@
     <ClInclude Include="TankBullet.h" />
     <ClInclude Include="MissileEnemy.h" />
     <ClInclude Include="MissileEnemyBullet.h" />
+    <ClInclude Include="ButtonComponent.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Resource\shaders\Object3d.hlsli">

@@ -16,6 +16,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="AnimatorComponent.cpp" />
+    <ClCompile Include="ButtonComponent.cpp" />
     <ClCompile Include="CameraComponent.cpp" />
     <ClCompile Include="EnemyBoss.cpp" />
     <ClCompile Include="MachineGun.cpp" />
@@ -343,6 +344,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AnimatorComponent.h" />
+    <ClInclude Include="ButtonComponent.h" />
     <ClInclude Include="CameraComponent.h" />
     <ClInclude Include="application\bookUi\Book.h" />
     <ClInclude Include="application\bookUi\BookUi.h" />

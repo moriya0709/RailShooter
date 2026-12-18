@@ -12,6 +12,7 @@
 #include "EasingComponent.h"
 #include "ParticleComponent.h"
 #include "TrailComponent.h"
+#include "ButtonComponent.h"
 #include "FighterJet.h"
 #include "SpriteRendererComponent.h"
 #include "TextRendererComponent.h"
@@ -1950,6 +1951,25 @@ void TitleScene::Update(float deltaTime, [[maybe_unused]] float unscaledDeltaTim
 				}
 			}
 
+			// ボタンのエディタ
+			if (auto* button = selectedObject->GetComponent<ButtonComponent>()) {
+				if (ImGui::CollapsingHeader("Button", ImGuiTreeNodeFlags_DefaultOpen)) {
+					auto* RectTransform = selectedObject->GetComponent<RectTransformComponent>();
+					button->SetPosition(RectTransform->GetPosition());
+					Vector2 size = button->GetSize();
+					float rotation = button->GetRotation();
+
+					if (ImGui::DragFloat2("Button Size", &size.x)) {
+						button->SetSize(size);
+					}
+					if (ImGui::DragFloat("Button Rotation", &rotation)) {
+						button->SetRotation(rotation);
+					}
+
+					ImGui::Text("Mouse: %s", button->IsMouseInside() ? "Inside" : "Outside");
+				}
+			}
+
 
 			// =========================================================================
 			// SPAWNER 専用のタイムライン編集 UI
@@ -2238,6 +2258,13 @@ void TitleScene::Update(float deltaTime, [[maybe_unused]] float unscaledDeltaTim
 					enemy->SetTransform(selectedObject->GetTransformComponent()->GetTransform());
 					addSerializedComponent("FighterJet");
 				}
+				if (!selectedObject->GetComponent<ButtonComponent>() && ImGui::Button("Button")) {
+					auto* button = selectedObject->AddComponent<ButtonComponent>();
+					auto* rectTransform = selectedObject->AddComponent<RectTransformComponent>();
+					button->SetPosition(rectTransform->GetPosition());
+					button->SetSize({ 100.0f, 100.0f });
+					button->SetRotation(rectTransform->GetRotation());
+				}
 			}
 
 
@@ -2492,6 +2519,11 @@ void TitleScene::GizmoUpdate(bool showEditorControls) {
 
 	// ★修正1: ImGuizmoに入力の受付を開始させる（毎フレーム必ず呼ぶ必要があります）
 	ImGuizmo::BeginFrame();
+	if (selectedObject) {
+		if (const auto* button = selectedObject->GetComponent<ButtonComponent>()) {
+			button->DrawDebugRange(gameViewPosition, gameViewSize);
+		}
+	}
 
 	if (selectedObject) {
 		auto transformComp = selectedObject->GetComponent<TransformComponent>();

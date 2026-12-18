@@ -5,6 +5,7 @@
 #include "Level.h"
 #include "LevelEditorCommon.h"
 #include "PostEffect.h"
+#include "Input.h"
 #include <array>
 #include <cstring>
 #include <fstream>
@@ -165,6 +166,7 @@ SceneEditorLayout ImGuiFunction::BeginSceneEditor(Level& level,
 
 	layout.gameWindowPosition = gameViewPosition;
 	layout.gameWindowSize = gameViewSize;
+	Input::GetInstance()->SetGameViewport(gameViewPosition, gameViewSize);
 	return layout;
 }
 

@@ -42,6 +42,9 @@ public:
 	bool IsMouseButtonPressed(int button);
 	bool IsMouseButtonTrigger(int button);
 	bool TriggerMouseSimultaneous(int buttonA, int buttonB, int graceFrames = 5);
+	void SetGameViewport(Vector2 position, Vector2 size) {gameViewportPosition_ = position;gameViewportSize_ = size;}
+	bool TryGetMouseGameScreen(Vector2& outMouse) const;
+
 
 	// ゲームパッド
 	bool IsPadButtonPressed(int padIndex, int button);// プッシュ(A:0, B:1, X:2, Y:3, LB:4, RB:5, View:6, Menu:7,左スティック押し込み:8, 右スティック押し込み:9)
@@ -77,6 +80,8 @@ private:
 	int mousePressFrames[4] = { -1, -1, -1, -1 }; // 押されてからの経過フレーム（-1は未入力）
 	int mouseScreenX; // マウスのスクリーン座標X
 	int mouseScreenY; // マウスのスクリーン座標Y
+	Vector2 gameViewportPosition_; // ゲームウインドウの座標
+	Vector2 gameViewportSize_; // ゲームウインドウのサイズ
 
 	// ゲームパッド
 	std::vector<ComPtr<IDirectInputDevice8>> gamepads;

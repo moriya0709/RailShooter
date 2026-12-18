@@ -285,6 +285,25 @@ bool Input::TriggerMouseSimultaneous(int buttonA, int buttonB, int graceFrames) 
 	return triggerAWithB || triggerBWithA;
 }
 
+bool Input::TryGetMouseGameScreen(Vector2& outMouse) const {
+	const Vector2 mouse = GetMouseScreen();
+
+	const float localX = mouse.x - gameViewportPosition_.x;
+	const float localY = mouse.y - gameViewportPosition_.y;
+
+	if (localX < 0.0f || localY < 0.0f ||
+		localX >= gameViewportSize_.x ||
+		localY >= gameViewportSize_.y) {
+		return false; // Game ウィンドウ外
+	}
+
+	outMouse = {
+		localX * WindowAPI::kClientWidth / gameViewportSize_.x,
+		localY * WindowAPI::kClientHeight / gameViewportSize_.y
+	};
+	return true;
+}
+
 // Xbox トリガーは左右を別々のアナログ値として扱う。
 float Input::GetXboxLT(int padIndex) const {
 	if (padIndex < 0 || padIndex >= XUSER_MAX_COUNT) return 0.0f;

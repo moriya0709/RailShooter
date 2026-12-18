@@ -17,6 +17,7 @@
 #include "ParticleComponent.h"
 #include "TrailComponent.h"
 #include "EnemySpawnerComponent.h"
+#include "ButtonComponent.h"
 #include "FighterJet.h"
 #include "MachineGun.h"
 #include "PlayerBulletMissile.h"
@@ -409,6 +410,10 @@ void SaveLevel(Level& level, const std::vector<std::unique_ptr<GameObject>>& lev
 			levelData->objects[index].rectPosition = rectTransform->GetPosition();
 			levelData->objects[index].rectRotation = rectTransform->GetRotation();
 			levelData->objects[index].rectScale = rectTransform->GetScale();
+		}
+		if (auto* button = levelObjects[index]->GetComponent<ButtonComponent>()) {
+			levelData->objects[index].buttonSize = button->GetSize();
+			levelData->objects[index].buttonRotation = button->GetRotation();
 		}
 	}
 	level.SaveJson(fileName);

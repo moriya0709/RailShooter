@@ -3083,13 +3083,21 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 					auto* rectTransform = selectedObject->GetComponent<RectTransformComponent>();
 					button->SetPosition(rectTransform->GetPosition());
 					Vector2 size = button->GetSize();
-					float rotation = rectTransform->GetRotation();
+					float rotation = button->GetRotation();
 
 					if (ImGui::DragFloat2("Button Size", &size.x)) {
 						button->SetSize(size);
+
+						if (selectedIndex != -1) {
+							level->GetLevelData()->objects[selectedIndex].buttonSize = size;
+						}
 					}
 					if (ImGui::DragFloat("Button Rotation", &rotation,0.01f)) {
 						button->SetRotation(rotation);
+
+						if (selectedIndex != -1) {
+							level->GetLevelData()->objects[selectedIndex].buttonRotation = rotation;
+						}
 					}
 
 					ImGui::Text("Mouse: %s",button->IsMouseInside() ? "Inside" : "Outside");
@@ -3446,6 +3454,10 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 					button->SetPosition(rectTransform->GetPosition());
 					button->SetSize({ 100.0f, 100.0f });
 					button->SetRotation(rectTransform->GetRotation());
+
+					objectData.buttonSize = button->GetSize();
+					objectData.buttonRotation = button->GetRotation();
+					addSerializedComponent("Button");
 				}
 			}
 

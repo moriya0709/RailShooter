@@ -19,6 +19,7 @@
 #include "SpriteRendererComponent.h"
 #include "Sprite.h"
 #include "TextRendererComponent.h"
+#include "buttonComponent.h"
 
 namespace {
 
@@ -202,6 +203,18 @@ void LevelObjectFactory::CreateObjects(std::vector<ObjectData>& objectDataList,
 			if (HasComponent(objectData, "FighterJet")) {
 				auto* enemy = gameObject->AddComponent<FighterJet>();
 				enemy->SetTransform(objectData.transform);
+			}
+			if (HasComponent(objectData, "Button")) {
+				if (!gameObject->GetComponent<RectTransformComponent>()) {
+					ConfigureRectTransform(*gameObject, objectData);
+				}
+
+				auto* button = gameObject->AddComponent<ButtonComponent>();
+				const auto* rect = gameObject->GetComponent<RectTransformComponent>();
+
+				button->SetPosition(rect->GetPosition());
+				button->SetRotation(objectData.buttonRotation);
+				button->SetSize(objectData.buttonSize);
 			}
 		}
 

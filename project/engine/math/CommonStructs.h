@@ -453,4 +453,9 @@ struct ObjectData {
 	float buttonRotation = 0.0f;
 };
 
+enum InputState {
+	Keyboard,
+	Pad
+};
+
 

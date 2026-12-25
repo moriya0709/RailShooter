@@ -6,6 +6,7 @@
 #include "LevelEditorCommon.h"
 #include "PostEffect.h"
 #include "Input.h"
+#include <algorithm>
 #include <array>
 #include <cstring>
 #include <fstream>
@@ -48,6 +49,7 @@ void ImGuiFunction::SetDockLayoutScope(const char* scope) {
 	dockWindowInfos.clear();
 	mergedWindowTabs.clear();
 	activeMergedWindow.clear();
+	mergedTabDragWindow.clear();
 }
 
 void ImGuiFunction::EnsureDockLayoutLoaded() {
@@ -253,6 +255,16 @@ void ImGuiFunction::DrawMergedWindowTabs(const char* windowName) {
 			activeMergedWindow = tabName;
 			SaveDockLayout();
 		}
+		if (mergedTabDragWindow.empty() && ImGui::IsItemActive() && ImGui::IsMouseDragging(0, 4.0f)) {
+			const ImVec2 mousePosition = ImGui::GetMousePos();
+			const ImVec2 itemMin = ImGui::GetItemRectMin();
+			const ImVec2 sourcePosition = ImGui::GetWindowPos();
+			const ImVec2 sourceSize = ImGui::GetWindowSize();
+			mergedTabDragWindow = tabName;
+			mergedTabDragOffset = { mousePosition.x - itemMin.x, mousePosition.y - itemMin.y };
+			mergedTabDragSourcePosition = { sourcePosition.x, sourcePosition.y };
+			mergedTabDragSourceSize = { sourceSize.x, sourceSize.y };
+		}
 		if (isSelected) {
 			ImGui::PopStyleColor();
 		}
@@ -262,6 +274,31 @@ void ImGuiFunction::DrawMergedWindowTabs(const char* windowName) {
 		}
 	}
 	ImGui::Separator();
+}
+
+void ImGuiFunction::DetachMergedWindow(const std::string& windowName, const Vector2& position, const Vector2& size) {
+	const auto tab = std::find(mergedWindowTabs.begin(), mergedWindowTabs.end(), windowName);
+	if (tab == mergedWindowTabs.end()) {
+		return;
+	}
+
+	mergedWindowTabs.erase(tab);
+	if (mergedWindowTabs.size() < 2) {
+		mergedWindowTabs.clear();
+		activeMergedWindow.clear();
+	} else if (activeMergedWindow == windowName) {
+		activeMergedWindow = mergedWindowTabs.front();
+	}
+
+	const ImVec2 displaySize = ImGui::GetIO().DisplaySize;
+	const float maxX = (std::max)(0.0f, displaySize.x - size.x);
+	const float maxY = (std::max)(0.0f, displaySize.y - size.y);
+	const ImVec2 detachedPosition(
+		(std::clamp)(position.x, 0.0f, maxX),
+		(std::clamp)(position.y, 0.0f, maxY));
+	ImGui::SetWindowPos(windowName.c_str(), detachedPosition, ImGuiCond_Always);
+	ImGui::SetWindowSize(windowName.c_str(), ImVec2(size.x, size.y), ImGuiCond_Always);
+	SaveDockLayout();
 }
 
 void ImGuiFunction::MergeDockableWindows(const char* targetWindow, const char* sourceWindow) {
@@ -289,6 +326,23 @@ void ImGuiFunction::MergeDockableWindows(const char* targetWindow, const char* s
 }
 
 void ImGuiFunction::UpdateDockingGuide() {
+	if (!mergedTabDragWindow.empty() && !ImGui::IsMouseDown(0)) {
+		if (ImGui::IsMouseReleased(0)) {
+			const ImVec2 mousePosition = ImGui::GetMousePos();
+			const bool droppedOutsideSource =
+				mousePosition.x < mergedTabDragSourcePosition.x ||
+				mousePosition.x >= mergedTabDragSourcePosition.x + mergedTabDragSourceSize.x ||
+				mousePosition.y < mergedTabDragSourcePosition.y ||
+				mousePosition.y >= mergedTabDragSourcePosition.y + mergedTabDragSourceSize.y;
+			if (droppedOutsideSource) {
+				DetachMergedWindow(mergedTabDragWindow,
+					{ mousePosition.x - mergedTabDragOffset.x, mousePosition.y - mergedTabDragOffset.y },
+					mergedTabDragSourceSize);
+			}
+		}
+		mergedTabDragWindow.clear();
+	}
+
 	if (dockDragWindow.empty()) {
 		return;
 	}

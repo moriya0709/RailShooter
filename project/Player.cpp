@@ -151,7 +151,7 @@ void Player::UpdateReticle() {
 		540.0f + currentCockpitReticleOffset_[2].y
 	};
 
-	const bool isLockedOn = (lockOnTimer >= requiredLockOnTime && lockedTarget != nullptr);
+	const bool isLockedOn = (lockOnTimer >= requiredLockOnTime_ && lockedTarget != nullptr);
 
 	// 基準位置（baseReticlePos）からのロックオン移動差分
 	Vector2 targetLockOffset = { 0.0f, 0.0f };
@@ -296,7 +296,7 @@ void Player::UpdateLockOn(const std::vector<Enemy*>& enemies) {
 	Matrix4x4 viewProjMat = Multiply(camera->GetViewMatrix(), camera->GetProjectionMatrix());
 
 	// 赤ロックオン完了状態なら、生存＆カメラ前方にいる限りターゲットを維持する
-	bool isLockOnCompleted = (lockOnTimer >= requiredLockOnTime) && (lockedTarget != nullptr);
+	bool isLockOnCompleted = (lockOnTimer >= requiredLockOnTime_) && (lockedTarget != nullptr);
 	if (isLockOnCompleted) {
 		if (!lockedTarget->IsDead()) {
 			Vector3 targetPos = lockedTarget->GetTransform().translate;
@@ -411,7 +411,7 @@ void Player::Move() {
 
 	// 回避
 	if (avoidState_ == AvoidNone) {
-		if (input->PushKey(DIK_A)) {
+		if (input->PushKey(DIK_A) || input->TriggerPadButton(0,4)) {
 			avoidState_ = AvoidLeft;
 			avoidTimer_ = 0.0f;
 			avoidRollTimer_ = 0.0f;
@@ -419,7 +419,7 @@ void Player::Move() {
 			avoidTargetX_ = std::clamp(playerPositionOffset.x - avoidDistance_, -maxAvoidOffsetX_, maxAvoidOffsetX_);
 			avoidStartRoll_ = avoidRollOffset_;
 			avoidTargetRoll_ = avoidRollAmount_;  // 左回避：反時計回り（+）
-		} else if (input->PushKey(DIK_D)) {
+		} else if (input->PushKey(DIK_D) || input->TriggerPadButton(0, 5)) {
 			avoidState_ = AvoidRight;
 			avoidTimer_ = 0.0f;
 			avoidRollTimer_ = 0.0f;
@@ -447,64 +447,70 @@ void Player::Move() {
 	}
 
 	// 弾の生成(通常)
-	if (input->IsMouseButtonPressed(0) || input->IsXboxRTPressed(0)) {
-		if (bulletCoolTime <= 0.0f) {
-			Camera* camera = CameraManager::GetInstance()->GetActiveCamera();
-			Matrix4x4 cameraWorld = camera->GetWorldMatrix();
+	if (isShotEnabled_) {
+		if (input->IsMouseButtonPressed(0) || input->IsXboxRTPressed(0)) {
+			if (bulletCoolTime <= 0.0f) {
+				Camera* camera = CameraManager::GetInstance()->GetActiveCamera();
+				Matrix4x4 cameraWorld = camera->GetWorldMatrix();
 
-			Vector3 right = { cameraWorld.m[0][0], cameraWorld.m[0][1], cameraWorld.m[0][2] };
-			Vector3 up = { cameraWorld.m[1][0], cameraWorld.m[1][1], cameraWorld.m[1][2] };
-			Vector3 forward = { cameraWorld.m[2][0], cameraWorld.m[2][1], cameraWorld.m[2][2] };
+				Vector3 right = { cameraWorld.m[0][0], cameraWorld.m[0][1], cameraWorld.m[0][2] };
+				Vector3 up = { cameraWorld.m[1][0], cameraWorld.m[1][1], cameraWorld.m[1][2] };
+				Vector3 forward = { cameraWorld.m[2][0], cameraWorld.m[2][1], cameraWorld.m[2][2] };
 
-			const float offsetRight = 1.5f;
-			const float offsetDown = 0.8f;
-			const float offsetBack = 1.0f;
-			const float sideSign = isNextNormalRight ? 1.0f : -1.0f;
+				const float offsetRight = 1.5f;
+				const float offsetDown = 0.8f;
+				const float offsetBack = 1.0f;
+				const float sideSign = isNextNormalRight ? 1.0f : -1.0f;
 
-			const Vector3 muzzlePos = {
-				translate_.x - up.x * offsetDown - forward.x * offsetBack + right.x * offsetRight * sideSign,
-				translate_.y - up.y * offsetDown - forward.y * offsetBack + right.y * offsetRight * sideSign,
-				translate_.z - up.z * offsetDown - forward.z * offsetBack + right.z * offsetRight * sideSign
-			};
+				const Vector3 muzzlePos = {
+					translate_.x - up.x * offsetDown - forward.x * offsetBack + right.x * offsetRight * sideSign,
+					translate_.y - up.y * offsetDown - forward.y * offsetBack + right.y * offsetRight * sideSign,
+					translate_.z - up.z * offsetDown - forward.z * offsetBack + right.z * offsetRight * sideSign
+				};
 
-			auto bulletObject = std::make_unique<GameObject>("PlayerBullet");
-			auto* bullet = bulletObject->AddComponent<PlayerBulletNormal>();
+				auto bulletObject = std::make_unique<GameObject>("PlayerBullet");
+				auto* bullet = bulletObject->AddComponent<PlayerBulletNormal>();
 
-			if (lockedTarget && !lockedTarget->IsDead()) {
-				const Vector3 leadTargetPos = CalculateLeadTargetPosition(muzzlePos, bullet->GetSpeedperSecond());
-				bullet->Initialize(muzzlePos, leadTargetPos, launchVelocity_);
-			} else {
-				bullet->Initialize(muzzlePos, launchVelocity_);
+				if (lockedTarget && !lockedTarget->IsDead()) {
+					const Vector3 leadTargetPos = CalculateLeadTargetPosition(muzzlePos, bullet->GetSpeedperSecond());
+					bullet->Initialize(muzzlePos, leadTargetPos, launchVelocity_);
+				} else {
+					bullet->Initialize(muzzlePos, launchVelocity_);
+				}
+
+				bulletObject->Initialize();
+				bullets_.push_back(bullet);
+				bulletObjects_.push_back(std::move(bulletObject));
+
+				isNextNormalRight = !isNextNormalRight;
+				bulletCoolTime = kBulletCoolTime;
 			}
-
-			bulletObject->Initialize();
-			bullets_.push_back(bullet);
-			bulletObjects_.push_back(std::move(bulletObject));
-
-			isNextNormalRight = !isNextNormalRight;
-			bulletCoolTime = kBulletCoolTime;
 		}
 	}
 	
 	// 弾の生成(ミサイル)
-	if (input->IsMouseButtonTrigger(1) || input->IsXboxLTTrigger(0)) {
-		if (lockOnTimer >= requiredLockOnTime && lockedTarget != nullptr) {
-			remainingMissiles = 6;
-			missileBurstTimer = 0.0f;
-			isNextRight = true;
-			burstTarget = lockedTarget;
-			lockOnTimer = 0.0f;
+	if (isMissileEnabled_) {
+		if (input->IsMouseButtonTrigger(1) || input->IsXboxLTTrigger(0)) {
+			if (lockOnTimer >= requiredLockOnTime_ && lockedTarget != nullptr) {
+				remainingMissiles = 6;
+				missileBurstTimer = 0.0f;
+				isNextRight = true;
+				burstTarget = lockedTarget;
+				lockOnTimer = 0.0f;
+			}
+			bulletCoolTime = kBulletCoolTime;
 		}
-		bulletCoolTime = kBulletCoolTime;
 	}
 
 	// 強化状態の発動
-	if (input->TriggerMouseSimultaneous(0, 1) || input->TriggerLTRTSimultaneous(0)) {
-		if (ultPoint >= ultPointMax) {
-			if (!isUltActive_) {
-				isUltActive_ = true;
-				ultPoint = 0;
-				requiredLockOnTime = 0.0f;
+	if (isUltEnabled_) {
+		if (input->TriggerMouseSimultaneous(0, 1) || input->TriggerLTRTSimultaneous(0)) {
+			if (ultPoint >= ultPointMax) {
+				if (!isUltActive_) {
+					isUltActive_ = true;
+					ultPoint = 0;
+					requiredLockOnTime_ = 0.0f;
+				}
 			}
 		}
 	}
@@ -527,7 +533,7 @@ void Player::UpdateNormal(float deltaTime) {
 		if (ultActiveTimer_ <= 0.0f) {
 			isUltActive_ = false;
 			ultActiveTimer_ = ultActiveTimerMax_;
-			requiredLockOnTime = 2.0f;
+			requiredLockOnTime_ = 2.0f;
 		}
 	}
 
@@ -536,7 +542,7 @@ void Player::UpdateNormal(float deltaTime) {
 		const Vector3 currentTargetPos = lockedTarget->GetTransform().translate;
 
 		if (lockedTarget == previousLockedTarget) {
-			lockOnTimer = (std::min)(requiredLockOnTime, lockOnTimer + deltaTime);
+			lockOnTimer = (std::min)(requiredLockOnTime_, lockOnTimer + deltaTime);
 			if (hasPreviousLockedTargetPos_ && deltaTime > 0.0001f) {
 				lockedTargetVelocity_ = {
 					(currentTargetPos.x - previousLockedTargetPos_.x) / deltaTime,
@@ -837,7 +843,7 @@ void Player::UpdateNormal(float deltaTime) {
 	}
 
 	// ロックオン
-	float lockOnRatio = lockOnTimer / requiredLockOnTime;
+	float lockOnRatio = lockOnTimer / requiredLockOnTime_;
 	constexpr Vector2 kReticle2BaseSize = { 700.0f, 700.0f };
 	if (auto* object = GameObject::FindByName("LockOnGauge")) {
 		if (auto* sprite = object->GetComponent<SpriteRendererComponent>()) {

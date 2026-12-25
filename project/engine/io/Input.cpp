@@ -177,6 +177,61 @@ void Input::Update() {
 			xboxRTPressFrames_[i] = -1;
 		}
 	}
+
+	// 入力の検知
+	// キーボード
+	for (int i = 0; i < 256; ++i) {
+		if ((key[i] & 0x80) && !(keyPre[i] & 0x80)) {
+			inputState = Keyboard;
+			break;
+		}
+	}
+	// マウス
+	if (mouseState.lX != 0 || mouseState.lY != 0 || mouseState.lZ != 0) {
+		inputState = Keyboard;
+	}
+	for (int i = 0; i < 4; ++i) {
+		if (IsMouseButtonTrigger(i)) {
+			inputState = Keyboard;
+		}
+	}
+
+	// DirectInput のボタンとスティック
+	for (size_t i = 0; i < padStates.size(); ++i) {
+		const DIJOYSTATE& current = padStates[i];
+		const DIJOYSTATE& previous = padStatesPre[i];
+
+		// ボタンが押された瞬間
+		for (int button = 0; button < 32; ++button) {
+			if ((current.rgbButtons[button] & 0x80) &&
+				!(previous.rgbButtons[button] & 0x80)) {
+				inputState = Pad;
+				break;
+			}
+		}
+
+		// スティックがデッドゾーンを超えた瞬間
+		const float threshold = STICK_MAX * DEAD_ZONE;
+
+		auto crossedDeadZone = [threshold](LONG currentAxis, LONG previousAxis) {
+			return std::abs(static_cast<float>(currentAxis)) > threshold &&
+				std::abs(static_cast<float>(previousAxis)) <= threshold;
+			};
+
+		if (crossedDeadZone(current.lX, previous.lX) ||
+			crossedDeadZone(current.lY, previous.lY) ||
+			crossedDeadZone(current.lRx, previous.lRx) ||
+			crossedDeadZone(current.lRy, previous.lRy)) {
+			inputState = Pad;
+		}
+	}
+
+	// XInput の LT・RT が押された瞬間
+	for (int i = 0; i < XUSER_MAX_COUNT; ++i) {
+		if (IsXboxLTTrigger(i) || IsXboxRTTrigger(i)) {
+			inputState = Pad;
+		}
+	}
 }
 
 Input* Input::GetInstance() {

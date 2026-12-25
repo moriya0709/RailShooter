@@ -176,9 +176,29 @@ void GamePlayScene::Initialize() {
 	railCamera = std::make_unique<RailCamera>();
 	railCamera->Initialize();
 
+	// ステージ
+	if (stage == Tutorial) {
+		stageFilePath = "Tutorial";
+
+		rayMarchingSunDir = { 0.02f, -0.17f, 1.0f };
+		rayMarchingCloudCoverage = 0.23f;
+		rayMarchingCloudBottom = 360.0f;
+		rayMarchingCloudTop = -360.0f;
+		fogDensity = 0.0f;
+	} else if (stage == Stage1) {
+		stageFilePath = "Stage1";
+
+		rayMarchingSunDir = { -0.13f, -0.15f, 1.0f };
+		rayMarchingCloudCoverage = 0.16f;
+		rayMarchingCloudBottom = 5000.0f;
+		rayMarchingCloudTop = 4000.0f;
+		fogDensity = 0.005f;
+	}
+
 	// レベル
 	level = std::make_unique<Level>();
-	level->LoadJson("gamePlayScene");
+	level->LoadJson(stageFilePath);
+
 	// プリセットの読み込み
 	level->LoadRailPresetsJson();
 	activeRailGroupName_ = level->GetLevelData()->activeRailCameraGroup;
@@ -643,7 +663,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 		errorWindows_.clear();
 		nextErrorWindow_ = 0;
 		static std::mt19937 randomEngine{ std::random_device{}() };
-		for (int i = 0; i < 10; ++i) {
+		for (int i = 0; i < 5; ++i) {
 			auto window = errorWindowTemplate_.Instantiate("UltErrorWindow_" + std::to_string(i + 1));
 			if (!window) break;
 			window->SetActive(false);
@@ -1027,6 +1047,226 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 		}
 	}
 
+	// チュートリアル
+	if (stage == Tutorial) {
+		auto* cameraMissionText = GameObject::FindByName("CameraMissionText");
+		auto* shotMissionText = GameObject::FindByName("ShotMissionText");
+		auto* missileMissionText = GameObject::FindByName("MissileMissionText");
+		auto* avoidMissionText = GameObject::FindByName("AvoidMissionText");
+		auto* ultMissionText = GameObject::FindByName("UltMissionText");
+		
+		auto* cameraIconMouse = GameObject::FindByName("CameraIconMouse");
+		auto* shotIconMouse = GameObject::FindByName("ShotIconMouse");
+		auto* missileIconMouse = GameObject::FindByName("MissileIconMouse");
+		auto* avoidIconMouse = GameObject::FindByName("AvoidIconMouse");
+		auto* ultIconMouse = GameObject::FindByName("UltIconMouse");
+
+		auto* cameraIconPad = GameObject::FindByName("CameraIconPad");
+		auto* shotIconPad = GameObject::FindByName("ShotIconPad");
+		auto* missileIconPad = GameObject::FindByName("MissileIconPad");
+		auto* avoidIconPad_L = GameObject::FindByName("AvoidIconPad_L");
+		auto* avoidIconPad_R = GameObject::FindByName("AvoidIconPad_R");
+		auto* ultIconPad_L = GameObject::FindByName("UltIconPad_L");
+		auto* ultIconPad_R = GameObject::FindByName("UltIconPad_R");
+
+
+
+		if (input->GetInputState() == Keyboard) {
+			ActiveSwicth(cameraIconMouse, tutorialState == CameraAction);
+			ActiveSwicth(shotIconMouse, tutorialState == ShotAction);
+			ActiveSwicth(missileIconMouse, tutorialState == MissileAction);
+			ActiveSwicth(avoidIconMouse, tutorialState == AvoidAction);
+			ActiveSwicth(ultIconMouse, tutorialState == UltAction);
+
+			ActiveSwicth(cameraIconPad, false);
+			ActiveSwicth(shotIconPad, false);
+			ActiveSwicth(missileIconPad, false);
+			ActiveSwicth(avoidIconPad_L, false);
+			ActiveSwicth(avoidIconPad_R, false);
+			ActiveSwicth(ultIconPad_L, false);
+			ActiveSwicth(ultIconPad_R, false);
+		}
+		if (input->GetInputState() == Pad) {
+			ActiveSwicth(cameraIconMouse, false);
+			ActiveSwicth(shotIconMouse, false);
+			ActiveSwicth(missileIconMouse, false);
+			ActiveSwicth(avoidIconMouse, false);
+			ActiveSwicth(ultIconMouse, false);
+
+			ActiveSwicth(cameraIconPad, tutorialState == CameraAction);
+			ActiveSwicth(shotIconPad, tutorialState == ShotAction);
+			ActiveSwicth(missileIconPad, tutorialState == MissileAction);
+			ActiveSwicth(avoidIconPad_L, tutorialState == AvoidAction);
+			ActiveSwicth(avoidIconPad_R, tutorialState == AvoidAction);
+			ActiveSwicth(ultIconPad_L, tutorialState == UltAction);
+			ActiveSwicth(ultIconPad_R, tutorialState == UltAction);
+		}
+
+		if (isActionClear) {
+			auto* cameraText = GameObject::FindByName("CameraText");
+			auto* shotText = GameObject::FindByName("ShotText");
+			auto* missileText = GameObject::FindByName("MissileText");
+			auto* avoidText = GameObject::FindByName("AvoidText");
+			auto* ultText = GameObject::FindByName("UltText");
+			auto* frameText = GameObject::FindByName("Frame");
+			auto* missionFrameText = GameObject::FindByName("MissionFrame");
+
+			ActiveSwicth(cameraText, tutorialState == CameraAction);
+			ActiveSwicth(shotText, tutorialState == ShotAction);
+			ActiveSwicth(missileText, tutorialState == MissileAction);
+			ActiveSwicth(avoidText, tutorialState == AvoidAction);
+			ActiveSwicth(ultText, tutorialState == UltAction);
+			ActiveSwicth(frameText, tutorialState != Clear);
+
+			ActiveSwicth(cameraMissionText, tutorialState == CameraAction);
+			ActiveSwicth(shotMissionText, tutorialState == ShotAction);
+			ActiveSwicth(missileMissionText, tutorialState == MissileAction);
+			ActiveSwicth(avoidMissionText, tutorialState == AvoidAction);
+			ActiveSwicth(ultMissionText, tutorialState == UltAction);
+			ActiveSwicth(missionFrameText, tutorialState != Clear);
+
+			// 操作を制限
+			if (tutorialState == ShotAction || tutorialState == UltAction) {
+				player->SetShotEnabled(true);
+			} else {
+				player->SetShotEnabled(false);
+			}
+			if (tutorialState == MissileAction || tutorialState == UltAction) {
+				player->SetMissileEnabled(true);
+			} else {
+				player->SetMissileEnabled(false);
+			}
+			player->SetUltEnabled(tutorialState == UltAction);
+
+			// ロックオン完了時間
+			if (tutorialState == CameraAction) {
+				player->SetRequiredLockOnTime(kClearlockOnTime);
+			} else {
+				player->SetRequiredLockOnTime(2.0f);
+			}
+
+			isActionClear = false;
+
+		} else {
+			switch (tutorialState) {
+			case CameraAction:
+			if (railCamera->GetRailT() >= restartDistance[0]) {
+				if (player->GetLockOnTimer() >= kClearlockOnTime) {
+					tutorialState = ShotAction;
+					isActionClear = true;
+				} else {
+					railCamera->StartRail();
+				}
+			}
+			if (player->GetLockOnTimer() >= kClearlockOnTime) {
+				auto* missionText = cameraMissionText->GetComponent<TextRendererComponent>();
+				if (missionText) {
+					missionText->SetColor({ 1.0f,1.0f,0.0f,1.0f });
+				}
+
+			}
+			break;
+
+			case ShotAction:
+			for (const auto& enemyObject : enemies) {
+				auto* enemy = enemyObject->GetComponent<Enemy>();
+				if (enemy && enemy->IsDefeated()) {
+					isEnemyKill = true;
+
+					auto* missionText = shotMissionText->GetComponent<TextRendererComponent>();
+					if (missionText) {
+						missionText->SetColor({ 1.0f,1.0f,0.0f,1.0f });
+					}
+				}
+			}
+
+			if (railCamera->GetRailT() >= restartDistance[1]) {
+				if (isEnemyKill) {
+					tutorialState = MissileAction;
+					isActionClear = true;
+					isEnemyKill = false;
+				} else {
+					railCamera->StartRail(restartDistance[0]);
+				}
+			}
+			break;
+
+			case MissileAction:
+			for (const auto& enemyObject : enemies) {
+				auto* enemy = enemyObject->GetComponent<Enemy>();
+				if (enemy && enemy->IsDefeated()) {
+					isEnemyKill = true;
+
+					auto* missionText = missileMissionText->GetComponent<TextRendererComponent>();
+					if (missionText) {
+						missionText->SetColor({ 1.0f,1.0f,0.0f,1.0f });
+					}
+				}
+			}
+
+			if (railCamera->GetRailT() >= restartDistance[2]) {
+				if (isEnemyKill) {
+					tutorialState = AvoidAction;
+					isActionClear = true;
+					isEnemyKill = false;
+				} else {
+					railCamera->StartRail(restartDistance[1]);
+				}
+			}
+			break;
+
+			case AvoidAction:
+			if (railCamera->GetRailT() >= restartDistance[3]) {
+				if (player->GetHp() == player->GetMaxHp()) {
+					tutorialState = UltAction;
+					isActionClear = true;
+				} else {
+					railCamera->StartRail(restartDistance[2]);
+					player->SetHp(player->GetMaxHp());
+				}
+			}
+
+			if (player->GetHp() == player->GetMaxHp()) {
+				auto* missionText = avoidMissionText->GetComponent<TextRendererComponent>();
+				if (missionText) {
+					missionText->SetColor({ 1.0f,1.0f,0.0f,1.0f });
+				}
+			} else {
+				auto* missionText = avoidMissionText->GetComponent<TextRendererComponent>();
+				if (missionText) {
+					missionText->SetColor({ 0.58f,0.58f,1.0f,1.0f });
+				}
+			}
+			break;
+
+			case UltAction:
+			if (player->IsUltActive()) {
+				isUltActive = true;
+				auto* missionText = ultMissionText->GetComponent<TextRendererComponent>();
+				if (missionText) {
+					missionText->SetColor({ 1.0f,1.0f,0.0f,1.0f });
+				}
+			}
+
+			if (railCamera->GetRailT() >= restartDistance[4]) {
+				if (isUltActive) {
+					tutorialState = Clear;
+					isActionClear = true;
+					isUltActive = false;
+				} else {
+					railCamera->StartRail(restartDistance[3]);
+				}
+			}
+			break;
+
+			case Clear:
+			isClearAction = true;
+			break;
+
+			};
+		}
+	}
+
 	// クリア演出
 	for (const auto& enemyObject : enemies) {
 		auto* boss = enemyObject->GetComponent<EnemyBoss>();
@@ -1140,7 +1380,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 
 				// 非表示にする
 				auto* cockpit = GameObject::FindByName("cockpit");
-				ActiveSwicth(cockpit,false);
+				ActiveSwicth(cockpit, false);
 
 			}
 		} else if (activeRailGroupName_ == "Clear") {
@@ -1190,12 +1430,17 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 
 				auto* clearPlayerAnimation = clearPlayerObject->GetComponent<ObjectRailMovementComponent>();
 				if (clearPlayerAnimation && !clearPlayerAnimation->IsPlaying()) {
-					// スコアを保存
-					ScoreManager::GetInstance()->AddHighScore("PLAYER", ScoreManager::GetInstance()->GetScore());
-					ScoreManager::GetInstance()->SaveJSON("score");
+					if (stage != Tutorial) {
+						// スコアを保存
+						ScoreManager::GetInstance()->AddHighScore("PLAYER", ScoreManager::GetInstance()->GetScore());
+						ScoreManager::GetInstance()->SaveJSON("score");
 
-					// リザルト画面へ遷移
-					SceneManager::GetInstance()->ChangeScene("RESULTS");
+						// リザルト画面へ遷移
+						SceneManager::GetInstance()->ChangeScene("RESULTS");
+					} else {
+						// セレクト画面へ遷移
+						SceneManager::GetInstance()->ChangeScene("SELECT");
+					}
 				}
 			}
 		}
@@ -1408,7 +1653,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 
 #ifdef USE_IMGUI
 	const SceneEditorLayout editorLayout = ImGuiFunction::GetInstance()->BeginSceneEditor(
-		*level, levelObjects, "gamePlayScene", gameViewPosition, gameViewSize, isGameViewHovered);
+		*level, levelObjects, stageFilePath.c_str(), gameViewPosition, gameViewSize, isGameViewHovered);
 	ImGuiIO& editorIO = ImGui::GetIO();
 	const float editorTopBarHeight = editorLayout.topBarHeight;
 	const float editorLeftPaneWidth = editorLayout.leftPaneWidth;
@@ -3092,7 +3337,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 							level->GetLevelData()->objects[selectedIndex].buttonSize = size;
 						}
 					}
-					if (ImGui::DragFloat("Button Rotation", &rotation,0.01f)) {
+					if (ImGui::DragFloat("Button Rotation", &rotation, 0.01f)) {
 						button->SetRotation(rotation);
 
 						if (selectedIndex != -1) {
@@ -3100,7 +3345,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 						}
 					}
 
-					ImGui::Text("Mouse: %s",button->IsMouseInside() ? "Inside" : "Outside");
+					ImGui::Text("Mouse: %s", button->IsMouseInside() ? "Inside" : "Outside");
 				}
 			}
 
@@ -4483,7 +4728,7 @@ void GamePlayScene::GizmoUpdate(bool showEditorControls) {
 						spawnerTransform->GetTranslate().x + currentObjData.spawnDataList[i].offset.x,
 						spawnerTransform->GetTranslate().y + currentObjData.spawnDataList[i].offset.y,
 						spawnerTransform->GetTranslate().z + currentObjData.spawnDataList[i].offset.z
-					});
+						});
 
 					// 回転・スケールはスポナーに合わせる（または固定値）
 					previewTransform->SetRotate(spawnerTransform->GetRotate());
@@ -4567,7 +4812,7 @@ void GamePlayScene::GizmoUpdate([[maybe_unused]] bool showEditorControls) {}
 #endif
 
 // ゲーム進行中にも使うため、エディタ専用の USE_IMGUI ブロック外で定義する。
-void GamePlayScene::ActiveSwicth(GameObject* object,bool isActive) {
+void GamePlayScene::ActiveSwicth(GameObject* object, bool isActive) {
 	if (object) {
 		object->SetActive(isActive);
 	}

@@ -424,7 +424,7 @@ void UpdateEnemyCollisions(Player& player,
 	const std::vector<std::unique_ptr<GameObject>>& levelObjects) {
 	const auto& playerBullets = player.GetBullets();
 	const OBB playerObb = GetPlayerCollisionOBB(player);
-	// Spawned enemies are owned outside LevelData, so process them separately.
+	// スポナーから出現した敵
 	for (const auto& enemyObject : spawnedEnemies) {
 		auto* enemy = enemyObject->GetComponent<Enemy>();
 		if (!enemy) continue;
@@ -462,13 +462,18 @@ void UpdateEnemyCollisions(Player& player,
 		for (const auto& bullet : enemyBullets) {
 			if (bullet->IsDead()) continue;
 			if (CheckOBBToOBB(playerObb, bullet->GetOBB())) {
+				if (player.IsInvincible()) {
+					// 回避中はダメージを受けない
+					continue;
+				}
+
 				player.OnCollision(bullet->GetDamage());
 				bullet->OnCollision();
 			}
 		}
 	}
 
-	// Enemies placed as Empty components are stored in the level object list.
+	// 直接配置の敵
 	for (const auto& enemyObject : levelObjects) {
 		auto* enemy = enemyObject->GetComponent<Enemy>();
 		if (!enemy || !enemyObject->IsActive()) continue;
@@ -487,7 +492,7 @@ void UpdateEnemyCollisions(Player& player,
 		for (const auto& bullet : enemyBullets) {
 			if (bullet->IsDead()) continue;
 			if (CheckOBBToOBB(playerObb, bullet->GetOBB())) {
-				if (player.IsAvoidActive()) {
+				if (player.IsInvincible()) {
 					// 回避中はダメージを受けない
 					continue;
 				}

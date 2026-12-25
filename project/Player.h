@@ -42,6 +42,10 @@ public:
 	void SetRotate(const Vector3& rotate) { baseRot = rotate; }
 	void SetTranslate(const Vector3& translate) { basePos = translate; }
 	void SetMoveEnabled(bool isMoveEnabled) { isMoveEnabled_ = isMoveEnabled; }
+	void SetShotEnabled(bool isShotEnabled) { isShotEnabled_ = isShotEnabled; }
+	void SetMissileEnabled(bool isMissileEnabled) { isMissileEnabled_ = isMissileEnabled; }
+	void SetUltEnabled(bool isUltEnabled) { isUltEnabled_ = isUltEnabled; }
+	
 	void ResetRailOffset();
 	Vector3 GetRotate() const { return rotate_; }
 	Vector3 GetTranslate() const { return translate_; }
@@ -56,8 +60,14 @@ public:
 	void SetUltPoint(float value) { ultPoint = std::clamp(value, 0.0f, ultPointMax); }
 	void AddUltPoint(float value) { SetUltPoint(ultPoint + value); }
 	bool IsAvoidActive() const { if(avoidState_ != AvoidNone) return true; return false; }
+	bool IsInvincible() const { if(avoidState_ == AvoidLeft || avoidState_ == AvoidRight) return true; return false; }
 	float GetAvoidDuration() const { return avoidDuration_; }
 	void SetArrowActive(bool isArrowActive) { isArrowActive_ = isArrowActive; }
+	float GetLockOnTimer() const {return lockOnTimer;}
+	void SetRequiredLockOnTime(float requiredLockOnTime) { requiredLockOnTime_ = requiredLockOnTime; }
+	int GetHp() const { return hp_; }
+	void SetHp(int hp) { hp_ = hp; }
+	int GetMaxHp() const { return kHpMax_; }
 
 	const std::list<PlayerBullet*>& GetBullets() const { return bullets_; }
 
@@ -178,7 +188,7 @@ private:
 	// 6連射ミサイル制御用
 	Enemy* previousLockedTarget = nullptr;
 	float lockOnTimer = 0.0f; // ロックオン時間の計測
-	float requiredLockOnTime = 2.0f; // ロックオンに必要な時間（秒）
+	float requiredLockOnTime_ = 2.0f; // ロックオンに必要な時間（秒）
 	int remainingMissiles = 0;
 	float missileBurstTimer = 0.0f;
 	float missileInterval = 0.3f;
@@ -186,10 +196,16 @@ private:
 	Enemy* burstTarget = nullptr;
 	float deltaTime_ = 1.0f / 60.0f;
 
+	// 操作
+	bool isMoveEnabled_ = true; // 操作入力を受け付けるかどうか
+	bool isShotEnabled_ = true; // 通常射撃入力を受け付けるか
+	bool isMissileEnabled_ = true; // ミサイル入力を受け付けるか
+	bool isUltEnabled_ = true; // リミッター解除を受け付けるか
 
-	bool isMoveEnabled_ = true; // 移動入力を受け付けるかどうか
+
 	const float MouseSensitivity = 0.1f; // マウス感度
-	const float PadSensitivity = 1.0f; // ゲームパッド感度
+	const float PadSensitivity = 2.0f; // ゲームパッド感度
+
 
 	// 強化状態
 	float ultPoint = 100.0f;

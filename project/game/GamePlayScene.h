@@ -274,10 +274,6 @@ private:
 	float fogScattering = 0.5f;
 	Vector3 fogColor = { 0.8f, 0.85f, 0.9f };
 
-	// コントローラー
-	int padX;
-	int padY;
-
 	// カメラモード
 	bool isDebugCamera = true;
 	// 直前フレームのレール再生状態。停止遷移の検出に使う。
@@ -392,6 +388,30 @@ private:
 	const float kMissileWarningTime_ = 2.0f; // 警告表示を出す時間の閾値
 	const float kDodgeWarningTime_ = 0.8f; // 回避警告表示を出す時間の閾値
 	bool isMissileWarningActive = true;
+
+	// ステージ
+	enum Stage {
+		Tutorial,
+		Stage1
+	};
+	Stage stage = Stage1;
+	std::string stageFilePath = "Stage1";
+
+	// チュートリアル
+	enum TutorialState {
+		CameraAction,
+		ShotAction,
+		MissileAction,
+		AvoidAction,
+		UltAction,
+		Clear
+	};
+	TutorialState tutorialState = CameraAction;
+	bool isActionClear = true; // 条件クリアしたか
+	const float kClearlockOnTime = 5.0f; // ロックオン必要時間
+	bool isEnemyKill = false; // 敵を倒したか
+	bool isUltActive = false; // リミッター解除したか
+	const float restartDistance[5] = { 12.0f,24.0f,36.0f,48.0f,60.0f };
 
 	// レベルデータからオブジェクト生成、配置
 	void CreateLevel();

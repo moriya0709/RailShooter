@@ -7,7 +7,7 @@ void Game::Initialize() {
 	// 基底クラスの初期化
 	M_Framework::Initialize();
 	gameTimer_ = std::make_unique<GameTimer>();
-
+	
 #pragma region 基盤システム
 
 	// カメラマネージャ

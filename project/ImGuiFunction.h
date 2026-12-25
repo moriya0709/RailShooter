@@ -58,6 +58,10 @@ private:
 	std::vector<DockWindowInfo> dockWindowInfos;
 	std::vector<std::string> mergedWindowTabs;
 	std::string activeMergedWindow;
+	std::string mergedTabDragWindow;
+	Vector2 mergedTabDragOffset{};
+	Vector2 mergedTabDragSourcePosition{};
+	Vector2 mergedTabDragSourceSize{};
 	std::string dockLayoutScope;
 	bool isDockLayoutLoaded = false;
 
@@ -65,6 +69,7 @@ private:
 	void SetDockLayoutScope(const char* scope);
 	void EnsureDockLayoutLoaded();
 	void SaveDockLayout() const;
+	void DetachMergedWindow(const std::string& windowName, const Vector2& position, const Vector2& size);
 
 	// シングルトンインスタンス
 	static std::unique_ptr <ImGuiFunction> instance;

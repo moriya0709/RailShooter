@@ -10,6 +10,7 @@
 
 #include "WindowAPI.h"
 #include "Calc.h"
+#include "CommonStructs.h"
 
 class Camera;
 
@@ -64,6 +65,9 @@ public:
 	bool IsXboxRTTrigger(int padIndex) const;
 	bool TriggerLTRTSimultaneous(int padIndex, int graceFrames = 5);
 
+	// 使用デバイス
+	InputState GetInputState() const { return inputState; }
+
 private:
 	// DirectInputのインスタンス
 	ComPtr<IDirectInput8> directInput = nullptr;
@@ -92,6 +96,9 @@ private:
 	std::array<XINPUT_STATE, XUSER_MAX_COUNT> xboxStatesPre_{};
 	std::array<int, XUSER_MAX_COUNT> xboxLTPressFrames_{ -1, -1, -1, -1 }; // LT押下経過フレーム（-1は未入力）
 	std::array<int, XUSER_MAX_COUNT> xboxRTPressFrames_{ -1, -1, -1, -1 }; // RT押下経過フレーム（-1は未入力）
+
+	// 操作状態
+	InputState inputState = Keyboard;
 
 	// シングルトンインスタンス
 	static std::unique_ptr <Input> instance;

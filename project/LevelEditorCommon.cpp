@@ -942,6 +942,8 @@ void DrawToolbar(Level& level, const std::vector<std::unique_ptr<GameObject>>& l
 	ImGui::TextUnformatted("Scene");
 	ImGui::SameLine();
 	ImGui::SetNextItemWidth(180.0f);
+
+	// シーン切り替え
 	if (ImGui::BeginCombo("##SceneSelector", currentSceneLabel)) {
 		for (const std::string& sceneName : sceneManager->GetSceneNames()) {
 			const bool isCurrentScene = currentSceneName == sceneName;

@@ -14,6 +14,8 @@ const std::vector<SceneDefinition>& GetSceneDefinitions() {
 		{ "TITLE", []() -> std::unique_ptr<BaseScene> { return std::make_unique<TitleScene>(); } },
 		{ "SELECT", []() -> std::unique_ptr<BaseScene> { return std::make_unique<SelectScene>(); } },
 		{ "GAMEPLAY", []() -> std::unique_ptr<BaseScene> { return std::make_unique<GamePlayScene>(); } },
+		{ "GAMEPLAY_TUTORIAL", []() -> std::unique_ptr<BaseScene> { return std::make_unique<GamePlayScene>(StageId::Tutorial); } },
+		{ "GAMEPLAY_STAGE1", []() -> std::unique_ptr<BaseScene> { return std::make_unique<GamePlayScene>(StageId::Stage1); } },
 		{ "RESULTS", []() -> std::unique_ptr<BaseScene> { return std::make_unique<ResultsScene>(); } },
 	};
 	return kSceneDefinitions;

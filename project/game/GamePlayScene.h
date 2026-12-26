@@ -34,8 +34,14 @@ using namespace DirectX;
 class SpriteCommon;
 class ObjectCommon;
 
+enum class StageId {
+	Tutorial,
+	Stage1
+};
+
 class GamePlayScene : public BaseScene {
 public:
+	explicit GamePlayScene(StageId stageId = StageId::Tutorial) : stage(stageId) {}
 	// 初期化
 	void Initialize() override;
 	// 更新
@@ -390,12 +396,8 @@ private:
 	bool isMissileWarningActive = true;
 
 	// ステージ
-	enum Stage {
-		Tutorial,
-		Stage1
-	};
-	Stage stage = Stage1;
-	std::string stageFilePath = "Stage1";
+	StageId stage = StageId::Tutorial;
+	std::string stageFilePath;
 
 	// チュートリアル
 	enum TutorialState {

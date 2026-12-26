@@ -11,7 +11,4 @@ public:
 	std::unique_ptr<BaseScene> CreateScene(const std::string& sceneName) override;
 	const std::vector<std::string>& GetSceneNames() const override;
 
-private:
-	int currentStyle;
-	int currentStage;
 };

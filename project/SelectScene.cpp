@@ -144,7 +144,7 @@ void SelectScene::Update(float deltaTime, float unscaledDeltaTime) {
 				if (auto* transition = GameObject::FindByName("transition"); transition && transition->IsActive()) {
 					auto* transitionAnimation = transition->GetComponent<ObjectRailMovementComponent>();
 					if (transitionAnimation && !transitionAnimation->IsPlaying()) {
-						SceneManager::GetInstance()->ChangeScene("GAMEPLAY");
+						SceneManager::GetInstance()->ChangeScene("GAMEPLAY_STAGE1");
 					}
 				}
 			} else if (isStartFadeIn) {
@@ -208,7 +208,7 @@ void SelectScene::Update(float deltaTime, float unscaledDeltaTime) {
 						if (auto* transition = GameObject::FindByName("transition"); transition && transition->IsActive()) {
 							auto* transitionAnimation = transition->GetComponent<ObjectRailMovementComponent>();
 							if (transitionAnimation && !transitionAnimation->IsPlaying()) {
-								SceneManager::GetInstance()->ChangeScene("GAMEPLAY");
+								SceneManager::GetInstance()->ChangeScene("GAMEPLAY_STAGE1");
 							}
 						}
 					}

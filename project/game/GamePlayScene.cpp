@@ -177,7 +177,7 @@ void GamePlayScene::Initialize() {
 	railCamera->Initialize();
 
 	// ステージ
-	if (stage == Tutorial) {
+	if (stage == StageId::Tutorial) {
 		stageFilePath = "Tutorial";
 
 		rayMarchingSunDir = { 0.02f, -0.17f, 1.0f };
@@ -185,7 +185,7 @@ void GamePlayScene::Initialize() {
 		rayMarchingCloudBottom = 360.0f;
 		rayMarchingCloudTop = -360.0f;
 		fogDensity = 0.0f;
-	} else if (stage == Stage1) {
+	} else if (stage == StageId::Stage1) {
 		stageFilePath = "Stage1";
 
 		rayMarchingSunDir = { -0.13f, -0.15f, 1.0f };
@@ -552,7 +552,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 					// 同じGamePlaySceneを部分的に再初期化すると、死亡済みの
 					// プレイヤーやパーティクルが残る。新しいシーンとして作り直す。
 					if (monitorOffProgress >= 1.0f) {
-						SceneManager::GetInstance()->ChangeScene("GAMEPLAY");
+						SceneManager::GetInstance()->ChangeScene(SceneManager::GetInstance()->GetCurrentSceneName());
 						return;
 					}
 				}
@@ -1048,7 +1048,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 	}
 
 	// チュートリアル
-	if (stage == Tutorial) {
+	if (stage == StageId::Tutorial) {
 		auto* cameraMissionText = GameObject::FindByName("CameraMissionText");
 		auto* shotMissionText = GameObject::FindByName("ShotMissionText");
 		auto* missileMissionText = GameObject::FindByName("MissileMissionText");
@@ -1430,7 +1430,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 
 				auto* clearPlayerAnimation = clearPlayerObject->GetComponent<ObjectRailMovementComponent>();
 				if (clearPlayerAnimation && !clearPlayerAnimation->IsPlaying()) {
-					if (stage != Tutorial) {
+					if (stage != StageId::Tutorial) {
 						// スコアを保存
 						ScoreManager::GetInstance()->AddHighScore("PLAYER", ScoreManager::GetInstance()->GetScore());
 						ScoreManager::GetInstance()->SaveJSON("score");

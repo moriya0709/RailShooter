@@ -94,64 +94,19 @@ void SelectScene::Update(float deltaTime, float unscaledDeltaTime) {
 
 	// セレクトテキスト&戦闘機
 	auto* modelAnimation = GameObject::FindByName("modelAnimation");
-	auto* playTextObject1 = GameObject::FindByName("PlayText_1");
-	auto* playTextObject2 = GameObject::FindByName("PlayText_2");
-	auto* settingTextObject1 = GameObject::FindByName("SettingText_1");
-	auto* settingTextObject2 = GameObject::FindByName("SettingText_2");
-	auto* quitTextObject1 = GameObject::FindByName("QuitText_1");
-	auto* quitTextObject2 = GameObject::FindByName("QuitText_2");
 
 	// ロゴアニメーションが終わったらロゴテキストをフェードイン
 	if (modelAnimation) {
 		auto* rail = modelAnimation->GetComponent<ObjectRailMovementComponent>();
 		if (rail && !rail->IsPlaying()) {
-			auto* playText1 = playTextObject1 ? playTextObject1->GetComponent<TextRendererComponent>() : nullptr;
-			auto* playText2 = playTextObject2 ? playTextObject2->GetComponent<TextRendererComponent>() : nullptr;
-			auto* settingText1 = settingTextObject1 ? settingTextObject1->GetComponent<TextRendererComponent>() : nullptr;
-			auto* settingText2 = settingTextObject2 ? settingTextObject2->GetComponent<TextRendererComponent>() : nullptr;
-			auto* quitText1 = quitTextObject1 ? quitTextObject1->GetComponent<TextRendererComponent>() : nullptr;
-			auto* quitText2 = quitTextObject2 ? quitTextObject2->GetComponent<TextRendererComponent>() : nullptr;
-			auto setAlpha = [playText1, playText2, settingText1, settingText2, quitText1, quitText2](float alpha) {
+			
 
-				auto color = playText1->GetColor();
-				color.w = alpha;
-				playText1->SetColor(color);
-
-				color = playText2->GetColor();
-				color.w = alpha;
-				playText2->SetColor(color);
-
-				color = settingText1->GetColor();
-				color.w = alpha;
-				settingText1->SetColor(color);
-
-				color = settingText2->GetColor();
-				color.w = alpha;
-				settingText2->SetColor(color);
-
-				color = quitText1->GetColor();
-				color.w = alpha;
-				quitText1->SetColor(color);
-
-				color = quitText2->GetColor();
-				color.w = alpha;
-				quitText2->SetColor(color);
-			};
-
-			float alpha = playText1->GetColor().w;
 			if (isTransition) {
-				setAlpha(std::clamp(alpha - deltaTime * logoAlphaTime, 0.0f, 1.0f));
 				if (auto* transition = GameObject::FindByName("transition"); transition && transition->IsActive()) {
 					auto* transitionAnimation = transition->GetComponent<ObjectRailMovementComponent>();
 					if (transitionAnimation && !transitionAnimation->IsPlaying()) {
 						SceneManager::GetInstance()->ChangeScene("GAMEPLAY_STAGE1");
 					}
-				}
-			} else if (isStartFadeIn) {
-				alpha = std::clamp(alpha + deltaTime * logoAlphaTime, 0.0f, 1.0f);
-				setAlpha(alpha);
-				if (alpha >= 1.0f) {
-					isStartFadeIn = false;
 				}
 			}
 
@@ -177,17 +132,8 @@ void SelectScene::Update(float deltaTime, float unscaledDeltaTime) {
 				}
 
 				if (selectedText_ == PLAY) {
-					playTextObject2->SetActive(true);
-					settingTextObject2->SetActive(false);
-					quitTextObject2->SetActive(false);
 				} else if (selectedText_ == SETTING) {
-					playTextObject2->SetActive(false);
-					settingTextObject2->SetActive(true);
-					quitTextObject2->SetActive(false);
 				} else if (selectedText_ == QUIT) {
-					playTextObject2->SetActive(false);
-					settingTextObject2->SetActive(false);
-					quitTextObject2->SetActive(true);
 				}
 
 				// トランジション開始
@@ -204,7 +150,6 @@ void SelectScene::Update(float deltaTime, float unscaledDeltaTime) {
 					}
 
 					if (isTransition) {
-						setAlpha(std::clamp(alpha - deltaTime * logoAlphaTime, 0.0f, 1.0f));
 						if (auto* transition = GameObject::FindByName("transition"); transition && transition->IsActive()) {
 							auto* transitionAnimation = transition->GetComponent<ObjectRailMovementComponent>();
 							if (transitionAnimation && !transitionAnimation->IsPlaying()) {
@@ -2544,6 +2489,12 @@ void SelectScene::GizmoUpdate(bool showEditorControls) {
 		// 何も選択していない時もプレビューを消去
 		spawnerPreviewObjects.clear();
 		pathPreviewObjects.clear();
+	}
+}
+
+void SelectScene::ActiveSwicth(GameObject* object, bool isActive) {
+	if (object) {
+		object->SetActive(isActive);
 	}
 }
 

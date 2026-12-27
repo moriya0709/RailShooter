@@ -44,6 +44,8 @@
                 ],
                 "color_override_enabled": true,
                 "color_override_unlit": true,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
                 "outline_color": [
                     1.0,
                     0.0,
@@ -141,13 +143,13 @@
                 "RectTransform",
                 "TextRenderer"
             ],
-            "name": "PlayText_2",
+            "name": "TutorialText_2",
             "rect_transform": {
                 "position": [
-                    607.15087890625,
-                    676.8391723632813
+                    656.3834228515625,
+                    590.1265258789063
                 ],
-                "rotation": -1.0800000429153442,
+                "rotation": -1.0099999904632568,
                 "scale": [
                     0.699999988079071,
                     0.699999988079071
@@ -168,6 +170,7 @@
                     0.0
                 ],
                 "emissive_intensity": 0.0,
+                "enable_post_effect": true,
                 "font_family": "HGS創英ﾌﾟﾚｾﾞﾝｽEB",
                 "font_size": 256,
                 "max_width": 0.0,
@@ -245,7 +248,7 @@
                 ],
                 "outline_enabled": true,
                 "outline_thickness": 2.0,
-                "text": "PLAY"
+                "text": "TUTORIAL"
             },
             "transform": {
                 "rotation": [
@@ -272,7 +275,139 @@
                 "RectTransform",
                 "TextRenderer"
             ],
-            "name": "QuitText_2",
+            "name": "Stage1Text_2",
+            "rect_transform": {
+                "position": [
+                    705.4542846679688,
+                    721.08447265625
+                ],
+                "rotation": -0.8399999737739563,
+                "scale": [
+                    0.699999988079071,
+                    0.699999988079071
+                ]
+            },
+            "text_renderer": {
+                "bold": true,
+                "character_spacing": 0.0,
+                "color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "emissive_color": [
+                    0.0540541410446167,
+                    1.0,
+                    0.0
+                ],
+                "emissive_intensity": 0.0,
+                "enable_post_effect": true,
+                "font_family": "HGS創英ﾌﾟﾚｾﾞﾝｽEB",
+                "font_size": 256,
+                "max_width": 0.0,
+                "mesh_offsets": [
+                    [
+                        0.0,
+                        80.0
+                    ],
+                    [
+                        0.0,
+                        53.0
+                    ],
+                    [
+                        0.0,
+                        26.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        -0.000244140625,
+                        26.0
+                    ],
+                    [
+                        0.0,
+                        17.0
+                    ],
+                    [
+                        0.0,
+                        8.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        -26.0
+                    ],
+                    [
+                        0.0,
+                        -17.0
+                    ],
+                    [
+                        0.0,
+                        -8.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        6.103515625e-05,
+                        -80.0
+                    ],
+                    [
+                        0.0,
+                        -53.0
+                    ],
+                    [
+                        0.0,
+                        -26.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ]
+                ],
+                "outline_color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": true,
+                "outline_thickness": 2.0,
+                "text": "STAGE1"
+            },
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    0.699999988079071,
+                    1.0,
+                    0.699999988079071
+                ],
+                "translation": [
+                    2.0,
+                    0.0,
+                    0.0
+                ]
+            },
+            "type": "EMPTY"
+        },
+        {
+            "active": false,
+            "components": [
+                "RectTransform",
+                "TextRenderer"
+            ],
+            "name": "TitleText_2",
             "rect_transform": {
                 "position": [
                     742.363525390625,
@@ -299,6 +434,7 @@
                     0.0
                 ],
                 "emissive_intensity": 0.0,
+                "enable_post_effect": true,
                 "font_family": "HGS創英ﾌﾟﾚｾﾞﾝｽEB",
                 "font_size": 256,
                 "max_width": 0.0,
@@ -376,7 +512,7 @@
                 ],
                 "outline_enabled": true,
                 "outline_thickness": 2.0,
-                "text": "QUIT"
+                "text": "TITLE"
             },
             "transform": {
                 "rotation": [
@@ -391,137 +527,6 @@
                 ],
                 "translation": [
                     1.0,
-                    0.0,
-                    0.0
-                ]
-            },
-            "type": "EMPTY"
-        },
-        {
-            "active": false,
-            "components": [
-                "RectTransform",
-                "TextRenderer"
-            ],
-            "name": "SettingText_2",
-            "rect_transform": {
-                "position": [
-                    771.5702514648438,
-                    647.9172973632813
-                ],
-                "rotation": -0.8700000047683716,
-                "scale": [
-                    0.699999988079071,
-                    0.699999988079071
-                ]
-            },
-            "text_renderer": {
-                "bold": true,
-                "character_spacing": 0.0,
-                "color": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    1.0
-                ],
-                "emissive_color": [
-                    0.0540541410446167,
-                    1.0,
-                    0.0
-                ],
-                "emissive_intensity": 0.0,
-                "font_family": "HGS創英ﾌﾟﾚｾﾞﾝｽEB",
-                "font_size": 256,
-                "max_width": 0.0,
-                "mesh_offsets": [
-                    [
-                        0.0,
-                        80.0
-                    ],
-                    [
-                        0.0,
-                        53.0
-                    ],
-                    [
-                        0.0,
-                        26.0
-                    ],
-                    [
-                        0.0,
-                        0.0
-                    ],
-                    [
-                        -0.000244140625,
-                        26.0
-                    ],
-                    [
-                        0.0,
-                        17.0
-                    ],
-                    [
-                        0.0,
-                        8.0
-                    ],
-                    [
-                        0.0,
-                        0.0
-                    ],
-                    [
-                        0.0,
-                        -26.0
-                    ],
-                    [
-                        0.0,
-                        -17.0
-                    ],
-                    [
-                        0.0,
-                        -8.0
-                    ],
-                    [
-                        0.0,
-                        0.0
-                    ],
-                    [
-                        6.103515625e-05,
-                        -80.0
-                    ],
-                    [
-                        0.0,
-                        -53.0
-                    ],
-                    [
-                        0.0,
-                        -26.0
-                    ],
-                    [
-                        0.0,
-                        0.0
-                    ]
-                ],
-                "outline_color": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    1.0
-                ],
-                "outline_enabled": true,
-                "outline_thickness": 2.0,
-                "text": "SETTING"
-            },
-            "transform": {
-                "rotation": [
-                    0.0,
-                    0.0,
-                    0.0
-                ],
-                "scaling": [
-                    0.699999988079071,
-                    1.0,
-                    0.699999988079071
-                ],
-                "translation": [
-                    2.0,
                     0.0,
                     0.0
                 ]
@@ -534,13 +539,13 @@
                 "RectTransform",
                 "TextRenderer"
             ],
-            "name": "PlayText_1",
+            "name": "TutorialText_1",
             "rect_transform": {
                 "position": [
-                    595.8956298828125,
-                    685.2600708007813
+                    646.94091796875,
+                    594.1947021484375
                 ],
-                "rotation": -1.0800000429153442,
+                "rotation": -1.0099999904632568,
                 "scale": [
                     0.699999988079071,
                     0.699999988079071
@@ -561,6 +566,7 @@
                     0.0
                 ],
                 "emissive_intensity": 0.0,
+                "enable_post_effect": true,
                 "font_family": "HGS創英ﾌﾟﾚｾﾞﾝｽEB",
                 "font_size": 256,
                 "max_width": 0.0,
@@ -638,7 +644,7 @@
                 ],
                 "outline_enabled": false,
                 "outline_thickness": 2.0,
-                "text": "PLAY"
+                "text": "TUTORIAL"
             },
             "transform": {
                 "rotation": [
@@ -665,11 +671,143 @@
                 "RectTransform",
                 "TextRenderer"
             ],
-            "name": "QuitText_1",
+            "name": "Stage1Text_1",
             "rect_transform": {
                 "position": [
-                    728.231689453125,
-                    846.4745483398438
+                    693.4666748046875,
+                    722.3319702148438
+                ],
+                "rotation": -0.8399999737739563,
+                "scale": [
+                    0.699999988079071,
+                    0.699999988079071
+                ]
+            },
+            "text_renderer": {
+                "bold": true,
+                "character_spacing": 0.0,
+                "color": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    0.0
+                ],
+                "emissive_color": [
+                    0.0540541410446167,
+                    1.0,
+                    0.0
+                ],
+                "emissive_intensity": 0.0,
+                "enable_post_effect": true,
+                "font_family": "HGS創英ﾌﾟﾚｾﾞﾝｽEB",
+                "font_size": 256,
+                "max_width": 0.0,
+                "mesh_offsets": [
+                    [
+                        0.0,
+                        80.0
+                    ],
+                    [
+                        0.0,
+                        53.0
+                    ],
+                    [
+                        0.0,
+                        26.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        -0.000244140625,
+                        26.0
+                    ],
+                    [
+                        0.0,
+                        17.0
+                    ],
+                    [
+                        0.0,
+                        8.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        -26.0
+                    ],
+                    [
+                        0.0,
+                        -17.0
+                    ],
+                    [
+                        0.0,
+                        -8.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        6.103515625e-05,
+                        -80.0
+                    ],
+                    [
+                        0.0,
+                        -53.0
+                    ],
+                    [
+                        0.0,
+                        -26.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ]
+                ],
+                "outline_color": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 2.0,
+                "text": "STAGE1"
+            },
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    0.699999988079071,
+                    1.0,
+                    0.699999988079071
+                ],
+                "translation": [
+                    3.0,
+                    0.0,
+                    0.0
+                ]
+            },
+            "type": "EMPTY"
+        },
+        {
+            "active": true,
+            "components": [
+                "RectTransform",
+                "TextRenderer"
+            ],
+            "name": "TitleText_1",
+            "rect_transform": {
+                "position": [
+                    732.197265625,
+                    843.460205078125
                 ],
                 "rotation": -0.6499999761581421,
                 "scale": [
@@ -692,6 +830,7 @@
                     0.0
                 ],
                 "emissive_intensity": 0.0,
+                "enable_post_effect": true,
                 "font_family": "HGS創英ﾌﾟﾚｾﾞﾝｽEB",
                 "font_size": 256,
                 "max_width": 0.0,
@@ -769,7 +908,7 @@
                 ],
                 "outline_enabled": false,
                 "outline_thickness": 2.0,
-                "text": "QUIT"
+                "text": "TITLE"
             },
             "transform": {
                 "rotation": [
@@ -784,137 +923,6 @@
                 ],
                 "translation": [
                     2.0,
-                    0.0,
-                    0.0
-                ]
-            },
-            "type": "EMPTY"
-        },
-        {
-            "active": true,
-            "components": [
-                "RectTransform",
-                "TextRenderer"
-            ],
-            "name": "SettingText_1",
-            "rect_transform": {
-                "position": [
-                    759.3042602539063,
-                    655.0252075195313
-                ],
-                "rotation": -0.8700000047683716,
-                "scale": [
-                    0.699999988079071,
-                    0.699999988079071
-                ]
-            },
-            "text_renderer": {
-                "bold": true,
-                "character_spacing": 0.0,
-                "color": [
-                    1.0,
-                    1.0,
-                    1.0,
-                    0.0
-                ],
-                "emissive_color": [
-                    0.0540541410446167,
-                    1.0,
-                    0.0
-                ],
-                "emissive_intensity": 0.0,
-                "font_family": "HGS創英ﾌﾟﾚｾﾞﾝｽEB",
-                "font_size": 256,
-                "max_width": 0.0,
-                "mesh_offsets": [
-                    [
-                        0.0,
-                        80.0
-                    ],
-                    [
-                        0.0,
-                        53.0
-                    ],
-                    [
-                        0.0,
-                        26.0
-                    ],
-                    [
-                        0.0,
-                        0.0
-                    ],
-                    [
-                        -0.000244140625,
-                        26.0
-                    ],
-                    [
-                        0.0,
-                        17.0
-                    ],
-                    [
-                        0.0,
-                        8.0
-                    ],
-                    [
-                        0.0,
-                        0.0
-                    ],
-                    [
-                        0.0,
-                        -26.0
-                    ],
-                    [
-                        0.0,
-                        -17.0
-                    ],
-                    [
-                        0.0,
-                        -8.0
-                    ],
-                    [
-                        0.0,
-                        0.0
-                    ],
-                    [
-                        6.103515625e-05,
-                        -80.0
-                    ],
-                    [
-                        0.0,
-                        -53.0
-                    ],
-                    [
-                        0.0,
-                        -26.0
-                    ],
-                    [
-                        0.0,
-                        0.0
-                    ]
-                ],
-                "outline_color": [
-                    1.0,
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "outline_enabled": false,
-                "outline_thickness": 2.0,
-                "text": "SETTING"
-            },
-            "transform": {
-                "rotation": [
-                    0.0,
-                    0.0,
-                    0.0
-                ],
-                "scaling": [
-                    0.699999988079071,
-                    1.0,
-                    0.699999988079071
-                ],
-                "translation": [
-                    3.0,
                     0.0,
                     0.0
                 ]
@@ -937,6 +945,8 @@
                 ],
                 "color_override_enabled": true,
                 "color_override_unlit": true,
+                "enable_post_effect": true,
+                "motion_blur_enabled": false,
                 "outline_color": [
                     1.0,
                     0.0,
@@ -1062,8 +1072,11 @@
     "rail_camera_groups": [
         {
             "direction_mode": 0,
+            "enable_enemy_spawning": true,
             "name": "",
             "preset_sequence": [],
+            "rail_speed": 1.0,
+            "target_object_name": "",
             "target_position": [
                 0.0,
                 0.0,

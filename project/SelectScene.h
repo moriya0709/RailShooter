@@ -236,4 +236,7 @@ private:
 	// Gizmo
 	void GizmoUpdate(bool showEditorControls);
 
+	// レベルに含まれていなくてもエラーにならないよう
+	void ActiveSwicth(GameObject* object, bool isActive);
+
 };

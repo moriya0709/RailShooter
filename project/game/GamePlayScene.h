@@ -286,17 +286,9 @@ private:
 	bool wasRailCameraActive = false;
 	uint64_t lastRailStartRevision_ = 0;
 
-	// ギズモの操作モード
-	#ifdef USE_IMGUI
-	ImGuizmo::OPERATION currentGizmoOperation = ImGuizmo::TRANSLATE;
-	int selectedTextMeshVertex_ = -1;
-	#endif
+
 	// 現在選択されているオブジェクト（とりあえず0番目のオブジェクト用）
 	GameObject* selectedObject = nullptr;
-	// Game ウィンドウの現在位置。ImGui の移動・リサイズに合わせて毎フレーム更新する。
-	Vector2 gameViewPosition = { 300.0f, 30.0f };
-	Vector2 gameViewSize = { 1260.0f, 790.0f };
-	bool isGameViewHovered = false;
 
 	// カメラ
 	// The normal camera belongs to an EMPTY in levelObjects. The fallback is
@@ -424,9 +416,6 @@ private:
 	void AppendRailPreset(const RailPresetData& preset);
 	// プリセットの順番をレールカメラグループに反映する
 	void RebuildRailGroupFromSequence(const std::string& groupName);
-
-	// Gizmo
-	void GizmoUpdate(bool showEditorControls);
 
 	// レベルに含まれていなくてもエラーにならないよう
 	void ActiveSwicth(GameObject* object,bool isActive);

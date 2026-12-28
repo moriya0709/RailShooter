@@ -94,67 +94,130 @@ void SelectScene::Update(float deltaTime, float unscaledDeltaTime) {
 
 	// セレクトテキスト&戦闘機
 	auto* modelAnimation = GameObject::FindByName("modelAnimation");
+	auto* tutorialText_1 = GameObject::FindByName("TutorialText_1");
+	auto* tutorialText_2 = GameObject::FindByName("TutorialText_2");
+	auto* stage1Text_1 = GameObject::FindByName("Stage1Text_1");
+	auto* stage1Text_2 = GameObject::FindByName("Stage1Text_2");
+	auto* titleText_1 = GameObject::FindByName("TitleText_1");
+	auto* titleText_2 = GameObject::FindByName("TitleText_2");
 
 	// ロゴアニメーションが終わったらロゴテキストをフェードイン
 	if (modelAnimation) {
 		auto* rail = modelAnimation->GetComponent<ObjectRailMovementComponent>();
 		if (rail && !rail->IsPlaying()) {
-			
+
+			ActiveSwicth(tutorialText_1, true);
+			ActiveSwicth(stage1Text_1, true);
+			ActiveSwicth(titleText_1, true);
+			auto* tutorialText_1Easing = tutorialText_1->GetComponent<EasingComponent>();
+			auto* stage1Text_1Easing = stage1Text_1->GetComponent<EasingComponent>();
+			auto* titleText_1Easing = titleText_1->GetComponent<EasingComponent>();
+
+			auto* tutorialText_2Easing = tutorialText_2->GetComponent<EasingComponent>();
+			auto* stage1Text_2Easing = stage1Text_2->GetComponent<EasingComponent>();
+			auto* titleText_2Easing = titleText_2->GetComponent<EasingComponent>();
 
 			if (isTransition) {
 				if (auto* transition = GameObject::FindByName("transition"); transition && transition->IsActive()) {
 					auto* transitionAnimation = transition->GetComponent<ObjectRailMovementComponent>();
 					if (transitionAnimation && !transitionAnimation->IsPlaying()) {
-						SceneManager::GetInstance()->ChangeScene("GAMEPLAY_STAGE1");
+						if (selectedText_ == Tutorial) {
+							SceneManager::GetInstance()->ChangeScene("GAMEPLAY_TUTORIAL");
+						} else if (selectedText_ == Stage1) {
+							SceneManager::GetInstance()->ChangeScene("GAMEPLAY_STAGE1");
+						} else if (selectedText_ == Title) {
+							SceneManager::GetInstance()->ChangeScene("TITLE");
+						}
 					}
+
+					if (tutorialText_2Easing->IsFinished() && stage1Text_2Easing->IsFinished() && titleText_2Easing->IsFinished()) {
+						if (!isTransisonEasing) {
+							ActiveSwicth(tutorialText_2, false);
+							ActiveSwicth(stage1Text_2, false);
+							ActiveSwicth(titleText_2, false);
+
+							tutorialText_1Easing->Play(1);
+							stage1Text_1Easing->Play(1);
+							titleText_1Easing->Play(1);
+							isTransisonEasing = true;
+						}
+					}
+
+					if (isTransisonEasing) {
+						if (tutorialText_1Easing->IsFinished()) {
+							ActiveSwicth(tutorialText_1, false);
+							ActiveSwicth(stage1Text_1, false);
+							ActiveSwicth(titleText_1, false);
+						}
+					}
+				}
+			} else {
+				if (tutorialText_1Easing->IsFinished()) {
+					ActiveSwicth(tutorialText_2, true);
+					ActiveSwicth(stage1Text_2, true);
+					ActiveSwicth(titleText_2, true);
 				}
 			}
 
 			// 演出が終了してから操作可能に
-			if (!isStartFadeIn) {
+			if (tutorialText_2Easing->IsFinished() && stage1Text_2Easing->IsFinished() && titleText_2Easing->IsFinished()) {
 				// 上下キーで選択中のテキストを切り替え
-				if (input->TriggerKey(DIK_W)) {
-					if (selectedText_ == PLAY) {
-						selectedText_ = QUIT;
-					} else if (selectedText_ == SETTING) {
-						selectedText_ = PLAY;
-					} else if (selectedText_ == QUIT) {
-						selectedText_ = SETTING;
+				if (input->PushKey(DIK_W)) {
+					preSelectedText_ = selectedText_;
+					if (selectedText_ == Tutorial) {
+						selectedText_ = Title;
+					} else if (selectedText_ == Stage1) {
+						selectedText_ = Tutorial;
+					} else if (selectedText_ == Title) {
+						selectedText_ = Stage1;
 					}
-				} else if (input->TriggerKey(DIK_S)) {
-					if (selectedText_ == PLAY) {
-						selectedText_ = SETTING;
-					} else if (selectedText_ == SETTING) {
-						selectedText_ = QUIT;
-					} else if (selectedText_ == QUIT) {
-						selectedText_ = PLAY;
+					isInput = true;
+				} else if (input->PushKey(DIK_S)) {
+					preSelectedText_ = selectedText_;
+					if (selectedText_ == Tutorial) {
+						selectedText_ = Stage1;
+					} else if (selectedText_ == Stage1) {
+						selectedText_ = Title;
+					} else if (selectedText_ == Title) {
+						selectedText_ = Tutorial;
 					}
+					isInput = true;
 				}
 
-				if (selectedText_ == PLAY) {
-				} else if (selectedText_ == SETTING) {
-				} else if (selectedText_ == QUIT) {
+				// 強調テキストのイージング
+				if (isInput) {
+					if (preSelectedText_ == Tutorial) {
+						tutorialText_2Easing->Play(1);
+					} else if (preSelectedText_ == Stage1) {
+						stage1Text_2Easing->Play(1);
+					} else if (preSelectedText_ == Title) {
+						titleText_2Easing->Play(1);
+					}
+					if (selectedText_ == Tutorial) {
+						tutorialText_2Easing->Play(0);
+					} else if (selectedText_ == Stage1) {
+						stage1Text_2Easing->Play(0);
+					} else if (selectedText_ == Title) {
+						titleText_2Easing->Play(0);
+					}
+					isInput = false;
 				}
 
 				// トランジション開始
 				if (auto* transition = GameObject::FindByName("transition"); transition && !transition->IsActive()) {
-					if (selectedText_ == PLAY) {
-						if (input->TriggerKey(DIK_SPACE) || input->TriggerPadButton(0, 0)) {
-							isTransition = true;
-							// ロゴのモデルを非表示にする
-							modelAnimation->SetActive(false);
+					if (input->TriggerKey(DIK_SPACE) || input->TriggerPadButton(0, 0)) {
+						isTransition = true;
+						// ロゴのモデルを非表示にする
+						modelAnimation->SetActive(false);
 
-							transition->SetActive(true);
+						transition->SetActive(true);
 
-						}
-					}
-
-					if (isTransition) {
-						if (auto* transition = GameObject::FindByName("transition"); transition && transition->IsActive()) {
-							auto* transitionAnimation = transition->GetComponent<ObjectRailMovementComponent>();
-							if (transitionAnimation && !transitionAnimation->IsPlaying()) {
-								SceneManager::GetInstance()->ChangeScene("GAMEPLAY_STAGE1");
-							}
+						if (selectedText_ == Tutorial) {
+							tutorialText_2Easing->Play(1);
+						} else if (selectedText_ == Stage1) {
+							stage1Text_2Easing->Play(1);
+						} else if (selectedText_ == Title) {
+							titleText_2Easing->Play(1);
 						}
 					}
 				}
@@ -279,25 +342,6 @@ void SelectScene::Update(float deltaTime, float unscaledDeltaTime) {
 			enemy->SetDeltaTime(deltaTime);
 		}
 		object->Update();
-	}
-
-	// ENTERキーを押したら
-	//if (input->TriggerKey(DIK_RETURN)) {
-	//	// ゲームプレイシーン(次シーン)を生成
-	//	SceneManager::GetInstance()->ChangeScene("TITLE");
-	//}
-
-	// 数字の０キーが押されていたら
-	if (input->TriggerKey(DIK_0)) {
-		OutputDebugStringA("Hit 0\n"); // 出力ウィンドウに「Hit ０」と表示
-
-		// エフェクト有効化(色反転)
-		PostEffect::GetInstance()->SetInversion(true);
-	}
-
-	// * 3Dオブジェクト* //
-	for (int i = 0; i < 2; i++) {
-		object[i]->Update();
 	}
 
 	// --- 撃破された敵の削除 ---
@@ -658,7 +702,7 @@ void SelectScene::Update(float deltaTime, float unscaledDeltaTime) {
 	#pragma endregion
 
 		// Gizmo
-		ImGuiFunction::GetInstance()->GizmoUpdate(*level, levelObjects,spawnerPreviewObjects,pathPreviewObjects,true);
+		ImGuiFunction::GetInstance()->GizmoUpdate(*level, levelObjects, spawnerPreviewObjects, pathPreviewObjects, true);
 		ImGui::End();
 	}
 
@@ -1001,7 +1045,7 @@ void SelectScene::GizmoUpdate(bool showEditorControls) {
 							transformComp->GetRotate().x + rotation[0] * (3.14159265f / 180.0f),
 							transformComp->GetRotate().y + rotation[1] * (3.14159265f / 180.0f),
 							transformComp->GetRotate().z + rotation[2] * (3.14159265f / 180.0f)
-						});
+							});
 					} else if (currentGizmoOperation == ImGuizmo::SCALE) {
 						// 拡縮も今まで通り全体の行列から取り出す
 						ImGuizmo::DecomposeMatrixToComponents(&worldMat.m[0][0], translation, rotation, scale);
@@ -1058,7 +1102,7 @@ void SelectScene::GizmoUpdate(bool showEditorControls) {
 						spawnerTransform->GetTranslate().x + currentObjData.spawnDataList[i].offset.x,
 						spawnerTransform->GetTranslate().y + currentObjData.spawnDataList[i].offset.y,
 						spawnerTransform->GetTranslate().z + currentObjData.spawnDataList[i].offset.z
-					});
+						});
 
 					// 回転・スケールはスポナーに合わせる（または固定値）
 					previewTransform->SetRotate(spawnerTransform->GetRotate());

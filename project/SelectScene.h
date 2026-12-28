@@ -208,11 +208,15 @@ private:
 	bool isStartFadeIn = true;
 	// 選択中のテキスト
 	enum SelectionText {
-		PLAY,
-		SETTING,
-		QUIT
+		None,
+		Tutorial,
+		Stage1,
+		Title
 	};
-	SelectionText selectedText_ = PLAY;
+	SelectionText selectedText_ = Tutorial;
+	SelectionText preSelectedText_ = None;
+	bool isInput = false;
+	bool isTransisonEasing = false;
 
 	// トランジション中
 	bool isTransition = false;

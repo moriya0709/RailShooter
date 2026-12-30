@@ -122,7 +122,7 @@ void ResultsScene::Update(float deltaTime, [[maybe_unused]] float unscaledDeltaT
 		}
 		// イージング終了後に影を有効
 		if(auto * rankEasing = rankObject->GetComponent<EasingComponent>()) {
-			if (rankEasing->IsFinished()) {
+			if (rankEasing->IsFinished(0)) {
 				if(!isFadeIn && !isFadeOut) {
 					rankShadowObject->SetActive(true);
 				}

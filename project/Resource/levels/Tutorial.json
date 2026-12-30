@@ -11,7 +11,8 @@
         "Enemy",
         "Clear",
         "Bullet",
-        "TutorialText"
+        "TutorialText",
+        "Pause"
     ],
     "name": "scene",
     "objects": [
@@ -24,9 +25,9 @@
             "name": "MainCamera",
             "transform": {
                 "rotation": [
-                    0.2515275776386261,
-                    -0.3086184859275818,
-                    3.4502053260803223
+                    0.04571802169084549,
+                    -0.10062504559755325,
+                    3.221296787261963
                 ],
                 "scaling": [
                     1.0,
@@ -34,9 +35,9 @@
                     1.0
                 ],
                 "translation": [
-                    259.0602111816406,
-                    721.0584106445313,
-                    344.21710205078125
+                    259.0688781738281,
+                    290.20184326171875,
+                    344.2153625488281
                 ]
             },
             "type": "EMPTY"
@@ -347,16 +348,16 @@
                     "color": true,
                     "control_point_1": [
                         0.2321428507566452,
-                        0.9624999761581421
+                        1.0
                     ],
                     "control_point_2": [
                         0.4620000123977661,
-                        0.9940000176429749
+                        1.0
                     ],
                     "duration": 2.0,
                     "goal_color": [
-                        1.0,
-                        1.0,
+                        0.5803921818733215,
+                        0.5803921818733215,
                         1.0,
                         1.0
                     ],
@@ -381,8 +382,8 @@
                     "rotation": false,
                     "scale": true,
                     "start_color": [
-                        1.0,
-                        1.0,
+                        0.5803921818733215,
+                        0.5803921818733215,
                         1.0,
                         0.0
                     ],
@@ -411,10 +412,10 @@
                     960.0,
                     540.0
                 ],
-                "rotation": -0.20655712485313416,
+                "rotation": 0.10062134265899658,
                 "scale": [
-                    0.8000000715255737,
-                    0.8000000715255737
+                    0.800000011920929,
+                    0.800000011920929
                 ]
             },
             "sprite_file_name": "Resource/reticle/reticle2.png",
@@ -433,10 +434,12 @@
                 "emissive_intensity": 0.0,
                 "enable_post_effect": false,
                 "radial_gauge": {
+                    "bar_thickness": 0.10000000149011612,
                     "clockwise": true,
                     "enabled": false,
                     "inner_radius": 0.699999988079071,
                     "progress": 1.0,
+                    "shape": "circular",
                     "start_degrees": 0.0,
                     "sweep_degrees": 360.0
                 },
@@ -485,16 +488,16 @@
                     "color": true,
                     "control_point_1": [
                         0.2321428507566452,
-                        0.9624999761581421
+                        1.0
                     ],
                     "control_point_2": [
                         0.46173468232154846,
-                        0.9937499761581421
+                        1.0
                     ],
                     "duration": 2.0,
                     "goal_color": [
-                        1.0,
-                        1.0,
+                        0.5803921818733215,
+                        0.5803921818733215,
                         1.0,
                         1.0
                     ],
@@ -519,8 +522,8 @@
                     "rotation": true,
                     "scale": false,
                     "start_color": [
-                        1.0,
-                        1.0,
+                        0.5803921818733215,
+                        0.5803921818733215,
                         1.0,
                         0.0
                     ],
@@ -546,10 +549,10 @@
             "name": "reticle_2",
             "rect_transform": {
                 "position": [
-                    991.2132568359375,
-                    569.7946166992188
+                    948.572509765625,
+                    532.9810180664063
                 ],
-                "rotation": -0.2088048756122589,
+                "rotation": 0.10059922933578491,
                 "scale": [
                     1.0,
                     1.0
@@ -571,10 +574,12 @@
                 "emissive_intensity": 0.0,
                 "enable_post_effect": false,
                 "radial_gauge": {
+                    "bar_thickness": 0.10000000149011612,
                     "clockwise": true,
                     "enabled": false,
                     "inner_radius": 0.699999988079071,
                     "progress": 1.0,
+                    "shape": "circular",
                     "start_degrees": 0.0,
                     "sweep_degrees": 360.0
                 },
@@ -623,16 +628,16 @@
                     "color": true,
                     "control_point_1": [
                         0.2321428507566452,
-                        0.9624999761581421
+                        1.0
                     ],
                     "control_point_2": [
                         0.46173468232154846,
-                        0.9937499761581421
+                        1.0
                     ],
                     "duration": 2.0,
                     "goal_color": [
-                        1.0,
-                        1.0,
+                        0.5803921818733215,
+                        0.5803921818733215,
                         1.0,
                         1.0
                     ],
@@ -657,8 +662,8 @@
                     "rotation": true,
                     "scale": true,
                     "start_color": [
-                        1.0,
-                        1.0,
+                        0.5803921818733215,
+                        0.5803921818733215,
                         1.0,
                         0.0
                     ],
@@ -684,13 +689,13 @@
             "name": "reticle_3",
             "rect_transform": {
                 "position": [
-                    1022.9894409179688,
-                    598.7062377929688
+                    882.7369384765625,
+                    495.0827941894531
                 ],
-                "rotation": -0.21174752712249756,
+                "rotation": 0.10052527487277985,
                 "scale": [
-                    1.0,
-                    1.0
+                    0.2142857164144516,
+                    0.2142857164144516
                 ]
             },
             "sprite_file_name": "Resource/reticle/reticle3.png",
@@ -709,10 +714,12 @@
                 "emissive_intensity": 0.0,
                 "enable_post_effect": false,
                 "radial_gauge": {
+                    "bar_thickness": 0.10000000149011612,
                     "clockwise": true,
                     "enabled": false,
                     "inner_radius": 0.699999988079071,
                     "progress": 1.0,
+                    "shape": "circular",
                     "start_degrees": 0.0,
                     "sweep_degrees": 360.0
                 },
@@ -780,9 +787,9 @@
             "name": "cockpit",
             "transform": {
                 "rotation": [
-                    -0.20266975462436676,
-                    0.20546677708625793,
-                    2.9361259937286377
+                    0.0463106594979763,
+                    -0.10062502324581146,
+                    3.2202389240264893
                 ],
                 "scaling": [
                     1.0,
@@ -790,9 +797,9 @@
                     1.0
                 ],
                 "translation": [
-                    259.046142578125,
-                    721.0584106445313,
-                    344.2076110839844
+                    259.0688781738281,
+                    290.20184326171875,
+                    344.2153625488281
                 ]
             },
             "type": "EMPTY"
@@ -2817,10 +2824,12 @@
                 "emissive_intensity": 0.0,
                 "enable_post_effect": false,
                 "radial_gauge": {
+                    "bar_thickness": 0.10000000149011612,
                     "clockwise": true,
                     "enabled": false,
                     "inner_radius": 0.699999988079071,
                     "progress": 1.0,
+                    "shape": "circular",
                     "start_degrees": 0.0,
                     "sweep_degrees": 360.0
                 },
@@ -6239,13 +6248,13 @@
             "name": "arrow",
             "rect_transform": {
                 "position": [
-                    607.4738159179688,
-                    350.9886474609375
+                    1312.803955078125,
+                    351.5075988769531
                 ],
-                "rotation": -2.64943528175354,
+                "rotation": -0.49068593978881836,
                 "scale": [
-                    0.7089095115661621,
-                    0.7089095115661621
+                    0.9012486934661865,
+                    0.9012486934661865
                 ]
             },
             "sprite_file_name": "Resource/arrow/arrow.png",
@@ -6264,10 +6273,12 @@
                 "emissive_intensity": 0.0,
                 "enable_post_effect": false,
                 "radial_gauge": {
+                    "bar_thickness": 0.10000000149011612,
                     "clockwise": true,
                     "enabled": false,
                     "inner_radius": 0.699999988079071,
                     "progress": 1.0,
+                    "shape": "circular",
                     "start_degrees": 0.0,
                     "sweep_degrees": 360.0
                 },
@@ -6900,10 +6911,12 @@
                 "emissive_intensity": 0.0,
                 "enable_post_effect": false,
                 "radial_gauge": {
+                    "bar_thickness": 0.10000000149011612,
                     "clockwise": true,
                     "enabled": false,
                     "inner_radius": 0.699999988079071,
                     "progress": 1.0,
+                    "shape": "circular",
                     "start_degrees": 0.0,
                     "sweep_degrees": 360.0
                 },
@@ -7098,10 +7111,12 @@
                 "emissive_intensity": 0.0,
                 "enable_post_effect": false,
                 "radial_gauge": {
+                    "bar_thickness": 0.10000000149011612,
                     "clockwise": true,
                     "enabled": false,
                     "inner_radius": 0.699999988079071,
                     "progress": 1.0,
+                    "shape": "circular",
                     "start_degrees": 0.0,
                     "sweep_degrees": 360.0
                 },
@@ -7148,10 +7163,10 @@
             "name": "Gauge",
             "rect_transform": {
                 "position": [
-                    991.2327270507813,
-                    569.73681640625
+                    948.6146850585938,
+                    532.9721069335938
                 ],
-                "rotation": -0.20909273624420166,
+                "rotation": 0.10059629380702972,
                 "scale": [
                     1.0,
                     1.0
@@ -7173,10 +7188,12 @@
                 "emissive_intensity": 0.0,
                 "enable_post_effect": false,
                 "radial_gauge": {
+                    "bar_thickness": 0.10000000149011612,
                     "clockwise": true,
                     "enabled": false,
                     "inner_radius": 0.699999988079071,
                     "progress": 1.0,
+                    "shape": "circular",
                     "start_degrees": 0.0,
                     "sweep_degrees": 360.0
                 },
@@ -7223,10 +7240,10 @@
             "name": "HpGauge_Damage",
             "rect_transform": {
                 "position": [
-                    991.2327270507813,
-                    569.73681640625
+                    948.6146850585938,
+                    532.9721069335938
                 ],
-                "rotation": -0.20909273624420166,
+                "rotation": 0.10059629380702972,
                 "scale": [
                     1.0,
                     1.0
@@ -7247,10 +7264,12 @@
                 "emissive_intensity": 0.0,
                 "enable_post_effect": false,
                 "radial_gauge": {
+                    "bar_thickness": 0.10000000149011612,
                     "clockwise": true,
                     "enabled": true,
                     "inner_radius": 0.9200000166893005,
                     "progress": 0.49000000953674316,
+                    "shape": "circular",
                     "start_degrees": 190.0,
                     "sweep_degrees": 80.0
                 },
@@ -7297,10 +7316,10 @@
             "name": "HpGauge",
             "rect_transform": {
                 "position": [
-                    991.2327270507813,
-                    569.73681640625
+                    948.6146850585938,
+                    532.9721069335938
                 ],
-                "rotation": -0.20909273624420166,
+                "rotation": 0.10059629380702972,
                 "scale": [
                     1.0,
                     1.0
@@ -7321,10 +7340,12 @@
                 "emissive_intensity": 0.0,
                 "enable_post_effect": false,
                 "radial_gauge": {
+                    "bar_thickness": 0.10000000149011612,
                     "clockwise": true,
                     "enabled": true,
                     "inner_radius": 0.9200000166893005,
                     "progress": 0.49000000953674316,
+                    "shape": "circular",
                     "start_degrees": 190.0,
                     "sweep_degrees": 80.0
                 },
@@ -7371,10 +7392,10 @@
             "name": "UltGauge",
             "rect_transform": {
                 "position": [
-                    991.2327270507813,
-                    569.73681640625
+                    948.6146850585938,
+                    532.9721069335938
                 ],
-                "rotation": -0.20909273624420166,
+                "rotation": 0.10059629380702972,
                 "scale": [
                     1.0,
                     1.0
@@ -7395,10 +7416,12 @@
                 "emissive_intensity": 0.0,
                 "enable_post_effect": false,
                 "radial_gauge": {
+                    "bar_thickness": 0.10000000149011612,
                     "clockwise": false,
                     "enabled": true,
                     "inner_radius": 0.9200000166893005,
                     "progress": 1.0,
+                    "shape": "circular",
                     "start_degrees": 170.0,
                     "sweep_degrees": 80.0
                 },
@@ -7445,13 +7468,13 @@
             "name": "LockOnGauge",
             "rect_transform": {
                 "position": [
-                    1023.0604248046875,
-                    598.550537109375
+                    884.8283081054688,
+                    495.658935546875
                 ],
                 "rotation": 0.0,
                 "scale": [
-                    1.0,
-                    1.0
+                    0.2142857164144516,
+                    0.2142857164144516
                 ]
             },
             "sprite_renderer": {
@@ -7469,10 +7492,12 @@
                 "emissive_intensity": 0.0,
                 "enable_post_effect": false,
                 "radial_gauge": {
+                    "bar_thickness": 0.10000000149011612,
                     "clockwise": true,
                     "enabled": true,
                     "inner_radius": 0.8999999761581421,
                     "progress": 1.0,
+                    "shape": "circular",
                     "start_degrees": 0.0,
                     "sweep_degrees": 360.0
                 },
@@ -8045,10 +8070,12 @@
                 "emissive_intensity": 0.0,
                 "enable_post_effect": false,
                 "radial_gauge": {
+                    "bar_thickness": 0.10000000149011612,
                     "clockwise": true,
                     "enabled": false,
                     "inner_radius": 0.699999988079071,
                     "progress": 1.0,
+                    "shape": "circular",
                     "start_degrees": 0.0,
                     "sweep_degrees": 360.0
                 },
@@ -8380,10 +8407,12 @@
                 "emissive_intensity": 0.0,
                 "enable_post_effect": false,
                 "radial_gauge": {
+                    "bar_thickness": 0.10000000149011612,
                     "clockwise": true,
                     "enabled": false,
                     "inner_radius": 0.699999988079071,
                     "progress": 1.0,
+                    "shape": "circular",
                     "start_degrees": 0.0,
                     "sweep_degrees": 360.0
                 },
@@ -14481,10 +14510,12 @@
                 "emissive_intensity": 0.0,
                 "enable_post_effect": false,
                 "radial_gauge": {
+                    "bar_thickness": 0.10000000149011612,
                     "clockwise": true,
                     "enabled": false,
                     "inner_radius": 0.699999988079071,
                     "progress": 1.0,
+                    "shape": "circular",
                     "start_degrees": 0.0,
                     "sweep_degrees": 360.0
                 },
@@ -14556,10 +14587,12 @@
                 "emissive_intensity": 0.0,
                 "enable_post_effect": false,
                 "radial_gauge": {
+                    "bar_thickness": 0.10000000149011612,
                     "clockwise": true,
                     "enabled": false,
                     "inner_radius": 0.699999988079071,
                     "progress": 1.0,
+                    "shape": "circular",
                     "start_degrees": 0.0,
                     "sweep_degrees": 360.0
                 },
@@ -14631,10 +14664,12 @@
                 "emissive_intensity": 0.0,
                 "enable_post_effect": false,
                 "radial_gauge": {
+                    "bar_thickness": 0.10000000149011612,
                     "clockwise": true,
                     "enabled": false,
                     "inner_radius": 0.699999988079071,
                     "progress": 1.0,
+                    "shape": "circular",
                     "start_degrees": 0.0,
                     "sweep_degrees": 360.0
                 },
@@ -14840,10 +14875,12 @@
                 "emissive_intensity": 0.0,
                 "enable_post_effect": false,
                 "radial_gauge": {
+                    "bar_thickness": 0.10000000149011612,
                     "clockwise": true,
                     "enabled": false,
                     "inner_radius": 0.699999988079071,
                     "progress": 1.0,
+                    "shape": "circular",
                     "start_degrees": 0.0,
                     "sweep_degrees": 360.0
                 },
@@ -14915,10 +14952,12 @@
                 "emissive_intensity": 0.0,
                 "enable_post_effect": false,
                 "radial_gauge": {
+                    "bar_thickness": 0.10000000149011612,
                     "clockwise": true,
                     "enabled": false,
                     "inner_radius": 0.699999988079071,
                     "progress": 1.0,
+                    "shape": "circular",
                     "start_degrees": 0.0,
                     "sweep_degrees": 360.0
                 },
@@ -14990,10 +15029,12 @@
                 "emissive_intensity": 0.0,
                 "enable_post_effect": false,
                 "radial_gauge": {
+                    "bar_thickness": 0.10000000149011612,
                     "clockwise": true,
                     "enabled": false,
                     "inner_radius": 0.699999988079071,
                     "progress": 1.0,
+                    "shape": "circular",
                     "start_degrees": 0.0,
                     "sweep_degrees": 360.0
                 },
@@ -15065,10 +15106,12 @@
                 "emissive_intensity": 0.0,
                 "enable_post_effect": false,
                 "radial_gauge": {
+                    "bar_thickness": 0.10000000149011612,
                     "clockwise": true,
                     "enabled": false,
                     "inner_radius": 0.699999988079071,
                     "progress": 1.0,
+                    "shape": "circular",
                     "start_degrees": 0.0,
                     "sweep_degrees": 360.0
                 },
@@ -15141,10 +15184,12 @@
                 "emissive_intensity": 0.0,
                 "enable_post_effect": false,
                 "radial_gauge": {
+                    "bar_thickness": 0.10000000149011612,
                     "clockwise": true,
                     "enabled": false,
                     "inner_radius": 0.699999988079071,
                     "progress": 1.0,
+                    "shape": "circular",
                     "start_degrees": 0.0,
                     "sweep_degrees": 360.0
                 },
@@ -15311,10 +15356,12 @@
                 "emissive_intensity": 0.0,
                 "enable_post_effect": false,
                 "radial_gauge": {
+                    "bar_thickness": 0.10000000149011612,
                     "clockwise": true,
                     "enabled": false,
                     "inner_radius": 0.699999988079071,
                     "progress": 1.0,
+                    "shape": "circular",
                     "start_degrees": 0.0,
                     "sweep_degrees": 360.0
                 },
@@ -15386,10 +15433,12 @@
                 "emissive_intensity": 0.0,
                 "enable_post_effect": false,
                 "radial_gauge": {
+                    "bar_thickness": 0.10000000149011612,
                     "clockwise": true,
                     "enabled": false,
                     "inner_radius": 0.699999988079071,
                     "progress": 1.0,
+                    "shape": "circular",
                     "start_degrees": 0.0,
                     "sweep_degrees": 360.0
                 },
@@ -15461,10 +15510,12 @@
                 "emissive_intensity": 0.0,
                 "enable_post_effect": false,
                 "radial_gauge": {
+                    "bar_thickness": 0.10000000149011612,
                     "clockwise": true,
                     "enabled": false,
                     "inner_radius": 0.699999988079071,
                     "progress": 1.0,
+                    "shape": "circular",
                     "start_degrees": 0.0,
                     "sweep_degrees": 360.0
                 },
@@ -15509,9 +15560,9 @@
             "name": "Player",
             "transform": {
                 "rotation": [
-                    -0.202863410115242,
-                    0.2062958925962448,
-                    2.9352967739105225
+                    0.04571802169084549,
+                    -0.10062504559755325,
+                    3.221296787261963
                 ],
                 "scaling": [
                     3.0,
@@ -15519,9 +15570,4361 @@
                     3.0
                 ],
                 "translation": [
-                    259.046142578125,
-                    721.0584106445313,
-                    344.2076110839844
+                    259.0688781738281,
+                    290.20184326171875,
+                    344.2153625488281
+                ]
+            },
+            "type": "EMPTY"
+        },
+        {
+            "active": false,
+            "components": [
+                "RectTransform",
+                "TextRenderer",
+                "Easing"
+            ],
+            "easings": [
+                {
+                    "color": true,
+                    "control_point_1": [
+                        0.25,
+                        1.0
+                    ],
+                    "control_point_2": [
+                        0.75,
+                        1.0
+                    ],
+                    "duration": 0.800000011920929,
+                    "goal_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.3137255012989044
+                    ],
+                    "goal_position": [
+                        1455.02197265625,
+                        987.3849487304688,
+                        0.0
+                    ],
+                    "goal_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_scale": [
+                        2.0,
+                        1.0,
+                        1.0
+                    ],
+                    "loop": false,
+                    "play_on_start": true,
+                    "position": true,
+                    "rotation": false,
+                    "scale": false,
+                    "start_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.0
+                    ],
+                    "start_position": [
+                        2522.52197265625,
+                        987.3849487304688,
+                        0.0
+                    ],
+                    "start_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_scale": [
+                        0.0,
+                        1.0,
+                        1.0
+                    ],
+                    "use_game_time": false
+                },
+                {
+                    "color": true,
+                    "control_point_1": [
+                        0.25,
+                        0.0
+                    ],
+                    "control_point_2": [
+                        0.75,
+                        0.0
+                    ],
+                    "duration": 0.800000011920929,
+                    "goal_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.0
+                    ],
+                    "goal_position": [
+                        2522.52197265625,
+                        987.385009765625,
+                        0.0
+                    ],
+                    "goal_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "loop": false,
+                    "play_on_start": false,
+                    "position": true,
+                    "rotation": false,
+                    "scale": false,
+                    "start_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.3137255012989044
+                    ],
+                    "start_position": [
+                        1455.02197265625,
+                        987.385009765625,
+                        0.0
+                    ],
+                    "start_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "use_game_time": false
+                }
+            ],
+            "group": "Pause",
+            "name": "MenuText",
+            "rect_transform": {
+                "position": [
+                    2522.49755859375,
+                    987.385009765625
+                ],
+                "rotation": 0.0,
+                "scale": [
+                    2.0,
+                    1.0
+                ]
+            },
+            "text_renderer": {
+                "bold": true,
+                "character_spacing": 0.0,
+                "color": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    0.3137255012989044
+                ],
+                "emissive_color": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "emissive_intensity": 0.0,
+                "enable_post_effect": false,
+                "font_family": "Agency FB",
+                "font_size": 256,
+                "max_width": 0.0,
+                "mesh_offsets": [
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ]
+                ],
+                "outline_color": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 1.0,
+                "text": "MENU"
+            },
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    2.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    3.0,
+                    0.0,
+                    0.0
+                ]
+            },
+            "type": "EMPTY"
+        },
+        {
+            "active": false,
+            "components": [
+                "RectTransform",
+                "TextRenderer",
+                "Easing"
+            ],
+            "easings": [
+                {
+                    "color": false,
+                    "control_point_1": [
+                        0.25,
+                        1.0
+                    ],
+                    "control_point_2": [
+                        0.75,
+                        1.0
+                    ],
+                    "duration": 0.4000000059604645,
+                    "goal_color": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "goal_position": [
+                        308.8389892578125,
+                        250.00009155273438,
+                        0.0
+                    ],
+                    "goal_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "loop": false,
+                    "play_on_start": false,
+                    "position": true,
+                    "rotation": false,
+                    "scale": false,
+                    "start_color": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "start_position": [
+                        293.8389892578125,
+                        250.00009155273438,
+                        0.0
+                    ],
+                    "start_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "use_game_time": false
+                },
+                {
+                    "color": false,
+                    "control_point_1": [
+                        0.25,
+                        0.0
+                    ],
+                    "control_point_2": [
+                        0.75,
+                        0.0
+                    ],
+                    "duration": 0.4000000059604645,
+                    "goal_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "goal_position": [
+                        293.8389892578125,
+                        250.0,
+                        0.0
+                    ],
+                    "goal_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "loop": false,
+                    "play_on_start": false,
+                    "position": true,
+                    "rotation": false,
+                    "scale": false,
+                    "start_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "start_position": [
+                        308.8389892578125,
+                        250.0,
+                        0.0
+                    ],
+                    "start_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "use_game_time": false
+                }
+            ],
+            "group": "Pause",
+            "name": "RetryText_2",
+            "rect_transform": {
+                "position": [
+                    293.8393249511719,
+                    250.0
+                ],
+                "rotation": 0.0,
+                "scale": [
+                    1.0,
+                    1.0
+                ]
+            },
+            "text_renderer": {
+                "bold": true,
+                "character_spacing": 0.0,
+                "color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "emissive_color": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "emissive_intensity": 0.0,
+                "enable_post_effect": false,
+                "font_family": "Agency FB",
+                "font_size": 150,
+                "max_width": 0.0,
+                "mesh_offsets": [
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ]
+                ],
+                "outline_color": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 1.0,
+                "text": "RETRY"
+            },
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    2.0,
+                    0.0,
+                    0.0
+                ]
+            },
+            "type": "EMPTY"
+        },
+        {
+            "active": false,
+            "components": [
+                "RectTransform",
+                "TextRenderer",
+                "Easing"
+            ],
+            "easings": [
+                {
+                    "color": false,
+                    "control_point_1": [
+                        0.25,
+                        1.0
+                    ],
+                    "control_point_2": [
+                        0.75,
+                        1.0
+                    ],
+                    "duration": 0.4000000059604645,
+                    "goal_color": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "goal_position": [
+                        350.56500244140625,
+                        400.0,
+                        0.0
+                    ],
+                    "goal_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "loop": false,
+                    "play_on_start": false,
+                    "position": true,
+                    "rotation": false,
+                    "scale": false,
+                    "start_color": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "start_position": [
+                        335.56500244140625,
+                        400.0,
+                        0.0
+                    ],
+                    "start_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "use_game_time": false
+                },
+                {
+                    "color": false,
+                    "control_point_1": [
+                        0.25,
+                        0.0
+                    ],
+                    "control_point_2": [
+                        0.75,
+                        0.0
+                    ],
+                    "duration": 0.4000000059604645,
+                    "goal_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "goal_position": [
+                        335.56500244140625,
+                        400.0,
+                        0.0
+                    ],
+                    "goal_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "loop": false,
+                    "play_on_start": false,
+                    "position": true,
+                    "rotation": false,
+                    "scale": false,
+                    "start_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "start_position": [
+                        350.56500244140625,
+                        400.0,
+                        0.0
+                    ],
+                    "start_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "use_game_time": false
+                }
+            ],
+            "group": "Pause",
+            "name": "SystemText_2",
+            "rect_transform": {
+                "position": [
+                    335.5653381347656,
+                    400.0
+                ],
+                "rotation": 0.0,
+                "scale": [
+                    1.0,
+                    1.0
+                ]
+            },
+            "text_renderer": {
+                "bold": true,
+                "character_spacing": 0.0,
+                "color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "emissive_color": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "emissive_intensity": 0.0,
+                "enable_post_effect": false,
+                "font_family": "Agency FB",
+                "font_size": 150,
+                "max_width": 0.0,
+                "mesh_offsets": [
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ]
+                ],
+                "outline_color": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 1.0,
+                "text": "SYSTEM"
+            },
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    3.0,
+                    0.0,
+                    0.0
+                ]
+            },
+            "type": "EMPTY"
+        },
+        {
+            "active": false,
+            "components": [
+                "RectTransform",
+                "TextRenderer",
+                "Easing"
+            ],
+            "easings": [
+                {
+                    "color": false,
+                    "control_point_1": [
+                        0.25,
+                        1.0
+                    ],
+                    "control_point_2": [
+                        0.75,
+                        1.0
+                    ],
+                    "duration": 0.4000000059604645,
+                    "goal_color": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "goal_position": [
+                        333.4620056152344,
+                        550.0,
+                        0.0
+                    ],
+                    "goal_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "loop": false,
+                    "play_on_start": false,
+                    "position": true,
+                    "rotation": false,
+                    "scale": false,
+                    "start_color": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "start_position": [
+                        318.4620056152344,
+                        550.0,
+                        0.0
+                    ],
+                    "start_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "use_game_time": false
+                },
+                {
+                    "color": false,
+                    "control_point_1": [
+                        0.25,
+                        0.0
+                    ],
+                    "control_point_2": [
+                        0.75,
+                        0.0
+                    ],
+                    "duration": 0.4000000059604645,
+                    "goal_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "goal_position": [
+                        318.4620056152344,
+                        550.0,
+                        0.0
+                    ],
+                    "goal_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "loop": false,
+                    "play_on_start": false,
+                    "position": true,
+                    "rotation": false,
+                    "scale": false,
+                    "start_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "start_position": [
+                        333.4620056152344,
+                        550.0,
+                        0.0
+                    ],
+                    "start_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "use_game_time": false
+                }
+            ],
+            "group": "Pause",
+            "name": "SelectText_2",
+            "rect_transform": {
+                "position": [
+                    318.46234130859375,
+                    550.0
+                ],
+                "rotation": 0.0,
+                "scale": [
+                    1.0,
+                    1.0
+                ]
+            },
+            "text_renderer": {
+                "bold": true,
+                "character_spacing": 0.0,
+                "color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "emissive_color": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "emissive_intensity": 0.0,
+                "enable_post_effect": false,
+                "font_family": "Agency FB",
+                "font_size": 150,
+                "max_width": 0.0,
+                "mesh_offsets": [
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ]
+                ],
+                "outline_color": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 1.0,
+                "text": "SELECT"
+            },
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    4.0,
+                    0.0,
+                    0.0
+                ]
+            },
+            "type": "EMPTY"
+        },
+        {
+            "active": false,
+            "components": [
+                "RectTransform",
+                "TextRenderer",
+                "Easing"
+            ],
+            "easings": [
+                {
+                    "color": false,
+                    "control_point_1": [
+                        0.25,
+                        1.0
+                    ],
+                    "control_point_2": [
+                        0.75,
+                        1.0
+                    ],
+                    "duration": 0.4000000059604645,
+                    "goal_color": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "goal_position": [
+                        285.0369873046875,
+                        700.0,
+                        0.0
+                    ],
+                    "goal_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "loop": false,
+                    "play_on_start": false,
+                    "position": true,
+                    "rotation": false,
+                    "scale": false,
+                    "start_color": [
+                        0.0,
+                        0.0,
+                        0.0,
+                        1.0
+                    ],
+                    "start_position": [
+                        270.0369873046875,
+                        700.0,
+                        0.0
+                    ],
+                    "start_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "use_game_time": false
+                },
+                {
+                    "color": false,
+                    "control_point_1": [
+                        0.25,
+                        0.0
+                    ],
+                    "control_point_2": [
+                        0.75,
+                        0.0
+                    ],
+                    "duration": 0.4000000059604645,
+                    "goal_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "goal_position": [
+                        270.0369873046875,
+                        700.0,
+                        0.0
+                    ],
+                    "goal_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "loop": false,
+                    "play_on_start": false,
+                    "position": true,
+                    "rotation": false,
+                    "scale": false,
+                    "start_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "start_position": [
+                        285.0369873046875,
+                        700.0,
+                        0.0
+                    ],
+                    "start_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "use_game_time": false
+                }
+            ],
+            "group": "Pause",
+            "name": "TitleText_2",
+            "rect_transform": {
+                "position": [
+                    270.0373229980469,
+                    700.0
+                ],
+                "rotation": 0.0,
+                "scale": [
+                    1.0,
+                    1.0
+                ]
+            },
+            "text_renderer": {
+                "bold": true,
+                "character_spacing": 0.0,
+                "color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "emissive_color": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "emissive_intensity": 0.0,
+                "enable_post_effect": false,
+                "font_family": "Agency FB",
+                "font_size": 150,
+                "max_width": 0.0,
+                "mesh_offsets": [
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ]
+                ],
+                "outline_color": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 1.0,
+                "text": "TITLE"
+            },
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    5.0,
+                    0.0,
+                    0.0
+                ]
+            },
+            "type": "EMPTY"
+        },
+        {
+            "active": false,
+            "components": [
+                "RectTransform",
+                "TextRenderer",
+                "Easing"
+            ],
+            "easings": [
+                {
+                    "color": false,
+                    "control_point_1": [
+                        0.25,
+                        1.0
+                    ],
+                    "control_point_2": [
+                        0.75,
+                        1.0
+                    ],
+                    "duration": 0.4000000059604645,
+                    "goal_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "goal_position": [
+                        871.9149780273438,
+                        300.0,
+                        0.0
+                    ],
+                    "goal_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "loop": false,
+                    "play_on_start": false,
+                    "position": true,
+                    "rotation": false,
+                    "scale": false,
+                    "start_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.0
+                    ],
+                    "start_position": [
+                        861.9149780273438,
+                        300.0,
+                        0.0
+                    ],
+                    "start_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "use_game_time": false
+                },
+                {
+                    "color": false,
+                    "control_point_1": [
+                        0.25,
+                        0.0
+                    ],
+                    "control_point_2": [
+                        0.75,
+                        0.0
+                    ],
+                    "duration": 0.4000000059604645,
+                    "goal_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.0
+                    ],
+                    "goal_position": [
+                        861.9149780273438,
+                        300.0,
+                        0.0
+                    ],
+                    "goal_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "loop": false,
+                    "play_on_start": false,
+                    "position": true,
+                    "rotation": false,
+                    "scale": false,
+                    "start_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "start_position": [
+                        871.9149780273438,
+                        300.0,
+                        0.0
+                    ],
+                    "start_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "use_game_time": false
+                }
+            ],
+            "group": "Pause",
+            "name": "SensitivityText_2",
+            "rect_transform": {
+                "position": [
+                    861.9152221679688,
+                    300.0
+                ],
+                "rotation": 0.0,
+                "scale": [
+                    1.0,
+                    1.0
+                ]
+            },
+            "text_renderer": {
+                "bold": false,
+                "character_spacing": 0.0,
+                "color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "emissive_color": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "emissive_intensity": 0.0,
+                "enable_post_effect": false,
+                "font_family": "HGS創英角ｺﾞｼｯｸUB",
+                "font_size": 80,
+                "max_width": 0.0,
+                "mesh_offsets": [
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ]
+                ],
+                "outline_color": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 1.0,
+                "text": "視点感度"
+            },
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    4.0,
+                    0.0,
+                    0.0
+                ]
+            },
+            "type": "EMPTY"
+        },
+        {
+            "active": false,
+            "components": [
+                "RectTransform",
+                "TextRenderer",
+                "Easing"
+            ],
+            "easings": [
+                {
+                    "color": false,
+                    "control_point_1": [
+                        0.25,
+                        1.0
+                    ],
+                    "control_point_2": [
+                        0.75,
+                        1.0
+                    ],
+                    "duration": 0.4000000059604645,
+                    "goal_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "goal_position": [
+                        951.77099609375,
+                        420.0,
+                        0.0
+                    ],
+                    "goal_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "loop": false,
+                    "play_on_start": false,
+                    "position": true,
+                    "rotation": false,
+                    "scale": false,
+                    "start_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.0
+                    ],
+                    "start_position": [
+                        941.77099609375,
+                        420.0,
+                        0.0
+                    ],
+                    "start_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "use_game_time": false
+                },
+                {
+                    "color": false,
+                    "control_point_1": [
+                        0.25,
+                        0.0
+                    ],
+                    "control_point_2": [
+                        0.75,
+                        0.0
+                    ],
+                    "duration": 0.4000000059604645,
+                    "goal_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.0
+                    ],
+                    "goal_position": [
+                        941.77099609375,
+                        420.0,
+                        0.0
+                    ],
+                    "goal_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "loop": false,
+                    "play_on_start": false,
+                    "position": true,
+                    "rotation": false,
+                    "scale": false,
+                    "start_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "start_position": [
+                        951.77099609375,
+                        420.0,
+                        0.0
+                    ],
+                    "start_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "use_game_time": false
+                }
+            ],
+            "group": "Pause",
+            "name": "BgmText_2",
+            "rect_transform": {
+                "position": [
+                    941.771240234375,
+                    420.0
+                ],
+                "rotation": 0.0,
+                "scale": [
+                    1.0,
+                    1.0
+                ]
+            },
+            "text_renderer": {
+                "bold": true,
+                "character_spacing": 0.0,
+                "color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "emissive_color": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "emissive_intensity": 0.0,
+                "enable_post_effect": false,
+                "font_family": "Agency FB",
+                "font_size": 100,
+                "max_width": 0.0,
+                "mesh_offsets": [
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ]
+                ],
+                "outline_color": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 1.0,
+                "text": "BGM"
+            },
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    5.0,
+                    0.0,
+                    0.0
+                ]
+            },
+            "type": "EMPTY"
+        },
+        {
+            "active": false,
+            "components": [
+                "RectTransform",
+                "TextRenderer",
+                "Easing"
+            ],
+            "easings": [
+                {
+                    "color": false,
+                    "control_point_1": [
+                        0.25,
+                        1.0
+                    ],
+                    "control_point_2": [
+                        0.75,
+                        1.0
+                    ],
+                    "duration": 0.4000000059604645,
+                    "goal_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "goal_position": [
+                        981.2730102539063,
+                        540.0,
+                        0.0
+                    ],
+                    "goal_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "loop": false,
+                    "play_on_start": false,
+                    "position": true,
+                    "rotation": false,
+                    "scale": false,
+                    "start_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.0
+                    ],
+                    "start_position": [
+                        971.2730102539063,
+                        540.0,
+                        0.0
+                    ],
+                    "start_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "use_game_time": false
+                },
+                {
+                    "color": false,
+                    "control_point_1": [
+                        0.25,
+                        0.0
+                    ],
+                    "control_point_2": [
+                        0.75,
+                        0.0
+                    ],
+                    "duration": 0.4000000059604645,
+                    "goal_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.0
+                    ],
+                    "goal_position": [
+                        971.2730102539063,
+                        540.0,
+                        0.0
+                    ],
+                    "goal_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "loop": false,
+                    "play_on_start": false,
+                    "position": true,
+                    "rotation": false,
+                    "scale": false,
+                    "start_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "start_position": [
+                        981.2730102539063,
+                        540.0,
+                        0.0
+                    ],
+                    "start_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "use_game_time": false
+                }
+            ],
+            "group": "Pause",
+            "name": "SeText_2",
+            "rect_transform": {
+                "position": [
+                    971.2732543945313,
+                    540.0
+                ],
+                "rotation": 0.0,
+                "scale": [
+                    1.0,
+                    1.0
+                ]
+            },
+            "text_renderer": {
+                "bold": true,
+                "character_spacing": 0.0,
+                "color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "emissive_color": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "emissive_intensity": 0.0,
+                "enable_post_effect": false,
+                "font_family": "Agency FB",
+                "font_size": 100,
+                "max_width": 0.0,
+                "mesh_offsets": [
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ]
+                ],
+                "outline_color": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 1.0,
+                "text": "SE"
+            },
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    6.0,
+                    0.0,
+                    0.0
+                ]
+            },
+            "type": "EMPTY"
+        },
+        {
+            "active": false,
+            "components": [
+                "RectTransform",
+                "TextRenderer",
+                "Easing"
+            ],
+            "easings": [
+                {
+                    "color": true,
+                    "control_point_1": [
+                        0.25,
+                        1.0
+                    ],
+                    "control_point_2": [
+                        0.75,
+                        1.0
+                    ],
+                    "duration": 0.800000011920929,
+                    "goal_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "goal_position": [
+                        293.8390197753906,
+                        250.0,
+                        0.0
+                    ],
+                    "goal_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "loop": false,
+                    "play_on_start": true,
+                    "position": true,
+                    "rotation": false,
+                    "scale": false,
+                    "start_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.0
+                    ],
+                    "start_position": [
+                        -193.83900451660156,
+                        250.0,
+                        0.0
+                    ],
+                    "start_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "use_game_time": false
+                },
+                {
+                    "color": true,
+                    "control_point_1": [
+                        0.25,
+                        1.0
+                    ],
+                    "control_point_2": [
+                        0.75,
+                        1.0
+                    ],
+                    "duration": 0.800000011920929,
+                    "goal_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.0
+                    ],
+                    "goal_position": [
+                        -193.83900451660156,
+                        250.0,
+                        0.0
+                    ],
+                    "goal_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "loop": false,
+                    "play_on_start": false,
+                    "position": true,
+                    "rotation": false,
+                    "scale": false,
+                    "start_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "start_position": [
+                        293.8389892578125,
+                        250.0,
+                        0.0
+                    ],
+                    "start_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "use_game_time": false
+                }
+            ],
+            "group": "Pause",
+            "name": "RetryText_1",
+            "rect_transform": {
+                "position": [
+                    -193.8389892578125,
+                    250.0
+                ],
+                "rotation": 0.0,
+                "scale": [
+                    1.0,
+                    1.0
+                ]
+            },
+            "text_renderer": {
+                "bold": true,
+                "character_spacing": 0.0,
+                "color": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "emissive_color": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "emissive_intensity": 0.0,
+                "enable_post_effect": false,
+                "font_family": "Agency FB",
+                "font_size": 150,
+                "max_width": 0.0,
+                "mesh_offsets": [
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ]
+                ],
+                "outline_color": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 1.0,
+                "text": "RETRY"
+            },
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    1.0,
+                    0.0,
+                    0.0
+                ]
+            },
+            "type": "EMPTY"
+        },
+        {
+            "active": false,
+            "components": [
+                "RectTransform",
+                "TextRenderer",
+                "Easing"
+            ],
+            "easings": [
+                {
+                    "color": true,
+                    "control_point_1": [
+                        0.25,
+                        1.0
+                    ],
+                    "control_point_2": [
+                        0.75,
+                        1.0
+                    ],
+                    "duration": 0.800000011920929,
+                    "goal_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "goal_position": [
+                        335.56500244140625,
+                        400.0,
+                        0.0
+                    ],
+                    "goal_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "loop": false,
+                    "play_on_start": true,
+                    "position": true,
+                    "rotation": false,
+                    "scale": false,
+                    "start_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.0
+                    ],
+                    "start_position": [
+                        -235.56500244140625,
+                        400.0,
+                        0.0
+                    ],
+                    "start_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "use_game_time": false
+                },
+                {
+                    "color": true,
+                    "control_point_1": [
+                        0.25,
+                        1.0
+                    ],
+                    "control_point_2": [
+                        0.75,
+                        1.0
+                    ],
+                    "duration": 0.800000011920929,
+                    "goal_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.0
+                    ],
+                    "goal_position": [
+                        -235.56500244140625,
+                        400.0,
+                        0.0
+                    ],
+                    "goal_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "loop": false,
+                    "play_on_start": false,
+                    "position": true,
+                    "rotation": false,
+                    "scale": false,
+                    "start_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "start_position": [
+                        335.56500244140625,
+                        400.0,
+                        0.0
+                    ],
+                    "start_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "use_game_time": false
+                }
+            ],
+            "group": "Pause",
+            "name": "SystemText_1",
+            "rect_transform": {
+                "position": [
+                    -235.56500244140625,
+                    400.0
+                ],
+                "rotation": 0.0,
+                "scale": [
+                    1.0,
+                    1.0
+                ]
+            },
+            "text_renderer": {
+                "bold": true,
+                "character_spacing": 0.0,
+                "color": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "emissive_color": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "emissive_intensity": 0.0,
+                "enable_post_effect": false,
+                "font_family": "Agency FB",
+                "font_size": 150,
+                "max_width": 0.0,
+                "mesh_offsets": [
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ]
+                ],
+                "outline_color": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 1.0,
+                "text": "SYSTEM"
+            },
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    2.0,
+                    0.0,
+                    0.0
+                ]
+            },
+            "type": "EMPTY"
+        },
+        {
+            "active": false,
+            "components": [
+                "RectTransform",
+                "TextRenderer",
+                "Easing"
+            ],
+            "easings": [
+                {
+                    "color": true,
+                    "control_point_1": [
+                        0.25,
+                        1.0
+                    ],
+                    "control_point_2": [
+                        0.75,
+                        1.0
+                    ],
+                    "duration": 0.800000011920929,
+                    "goal_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "goal_position": [
+                        318.4620056152344,
+                        550.0,
+                        0.0
+                    ],
+                    "goal_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "loop": false,
+                    "play_on_start": true,
+                    "position": true,
+                    "rotation": false,
+                    "scale": false,
+                    "start_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.0
+                    ],
+                    "start_position": [
+                        -218.46200561523438,
+                        550.0,
+                        0.0
+                    ],
+                    "start_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "use_game_time": false
+                },
+                {
+                    "color": true,
+                    "control_point_1": [
+                        0.25,
+                        1.0
+                    ],
+                    "control_point_2": [
+                        0.75,
+                        1.0
+                    ],
+                    "duration": 0.800000011920929,
+                    "goal_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.0
+                    ],
+                    "goal_position": [
+                        -218.46200561523438,
+                        550.0,
+                        0.0
+                    ],
+                    "goal_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "loop": false,
+                    "play_on_start": false,
+                    "position": true,
+                    "rotation": false,
+                    "scale": false,
+                    "start_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "start_position": [
+                        318.4620056152344,
+                        550.0,
+                        0.0
+                    ],
+                    "start_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "use_game_time": false
+                }
+            ],
+            "group": "Pause",
+            "name": "SelectText_1",
+            "rect_transform": {
+                "position": [
+                    -218.46200561523438,
+                    550.0
+                ],
+                "rotation": 0.0,
+                "scale": [
+                    1.0,
+                    1.0
+                ]
+            },
+            "text_renderer": {
+                "bold": true,
+                "character_spacing": 0.0,
+                "color": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "emissive_color": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "emissive_intensity": 0.0,
+                "enable_post_effect": false,
+                "font_family": "Agency FB",
+                "font_size": 150,
+                "max_width": 0.0,
+                "mesh_offsets": [
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ]
+                ],
+                "outline_color": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 1.0,
+                "text": "SELECT"
+            },
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    3.0,
+                    0.0,
+                    0.0
+                ]
+            },
+            "type": "EMPTY"
+        },
+        {
+            "active": false,
+            "components": [
+                "RectTransform",
+                "TextRenderer",
+                "Easing"
+            ],
+            "easings": [
+                {
+                    "color": true,
+                    "control_point_1": [
+                        0.25,
+                        1.0
+                    ],
+                    "control_point_2": [
+                        0.75,
+                        1.0
+                    ],
+                    "duration": 0.800000011920929,
+                    "goal_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "goal_position": [
+                        270.0369873046875,
+                        700.0,
+                        0.0
+                    ],
+                    "goal_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "loop": false,
+                    "play_on_start": true,
+                    "position": true,
+                    "rotation": false,
+                    "scale": false,
+                    "start_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.0
+                    ],
+                    "start_position": [
+                        -170.03700256347656,
+                        700.0,
+                        0.0
+                    ],
+                    "start_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "use_game_time": false
+                },
+                {
+                    "color": true,
+                    "control_point_1": [
+                        0.25,
+                        1.0
+                    ],
+                    "control_point_2": [
+                        0.75,
+                        1.0
+                    ],
+                    "duration": 0.800000011920929,
+                    "goal_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.0
+                    ],
+                    "goal_position": [
+                        -170.03700256347656,
+                        700.0,
+                        0.0
+                    ],
+                    "goal_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "loop": false,
+                    "play_on_start": false,
+                    "position": true,
+                    "rotation": false,
+                    "scale": false,
+                    "start_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "start_position": [
+                        270.0369873046875,
+                        700.0,
+                        0.0
+                    ],
+                    "start_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "use_game_time": false
+                }
+            ],
+            "group": "Pause",
+            "name": "TitleText_1",
+            "rect_transform": {
+                "position": [
+                    -170.0369873046875,
+                    700.0
+                ],
+                "rotation": 0.0,
+                "scale": [
+                    1.0,
+                    1.0
+                ]
+            },
+            "text_renderer": {
+                "bold": true,
+                "character_spacing": 0.0,
+                "color": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "emissive_color": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "emissive_intensity": 0.0,
+                "enable_post_effect": false,
+                "font_family": "Agency FB",
+                "font_size": 150,
+                "max_width": 0.0,
+                "mesh_offsets": [
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ]
+                ],
+                "outline_color": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 1.0,
+                "text": "TITLE"
+            },
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    4.0,
+                    0.0,
+                    0.0
+                ]
+            },
+            "type": "EMPTY"
+        },
+        {
+            "active": false,
+            "components": [
+                "RectTransform",
+                "TextRenderer",
+                "Easing"
+            ],
+            "easings": [
+                {
+                    "color": true,
+                    "control_point_1": [
+                        0.25,
+                        1.0
+                    ],
+                    "control_point_2": [
+                        0.75,
+                        1.0
+                    ],
+                    "duration": 0.800000011920929,
+                    "goal_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "goal_position": [
+                        861.9149780273438,
+                        300.0,
+                        0.0
+                    ],
+                    "goal_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "loop": false,
+                    "play_on_start": true,
+                    "position": true,
+                    "rotation": false,
+                    "scale": false,
+                    "start_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.0
+                    ],
+                    "start_position": [
+                        661.9149780273438,
+                        300.0,
+                        0.0
+                    ],
+                    "start_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "use_game_time": false
+                },
+                {
+                    "color": true,
+                    "control_point_1": [
+                        0.25,
+                        1.0
+                    ],
+                    "control_point_2": [
+                        0.75,
+                        1.0
+                    ],
+                    "duration": 0.800000011920929,
+                    "goal_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.0
+                    ],
+                    "goal_position": [
+                        661.9149780273438,
+                        300.0,
+                        0.0
+                    ],
+                    "goal_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "loop": false,
+                    "play_on_start": false,
+                    "position": true,
+                    "rotation": false,
+                    "scale": false,
+                    "start_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "start_position": [
+                        861.9149780273438,
+                        300.0,
+                        0.0
+                    ],
+                    "start_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "use_game_time": false
+                }
+            ],
+            "group": "Pause",
+            "name": "SensitivityText_1",
+            "rect_transform": {
+                "position": [
+                    707.9564819335938,
+                    300.0
+                ],
+                "rotation": 0.0,
+                "scale": [
+                    1.0,
+                    1.0
+                ]
+            },
+            "text_renderer": {
+                "bold": false,
+                "character_spacing": 0.0,
+                "color": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "emissive_color": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "emissive_intensity": 0.0,
+                "enable_post_effect": false,
+                "font_family": "HGS創英角ｺﾞｼｯｸUB",
+                "font_size": 80,
+                "max_width": 0.0,
+                "mesh_offsets": [
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ]
+                ],
+                "outline_color": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 1.0,
+                "text": "視点感度"
+            },
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    3.0,
+                    0.0,
+                    0.0
+                ]
+            },
+            "type": "EMPTY"
+        },
+        {
+            "active": false,
+            "components": [
+                "RectTransform",
+                "TextRenderer",
+                "Easing"
+            ],
+            "easings": [
+                {
+                    "color": true,
+                    "control_point_1": [
+                        0.25,
+                        1.0
+                    ],
+                    "control_point_2": [
+                        0.75,
+                        1.0
+                    ],
+                    "duration": 0.800000011920929,
+                    "goal_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "goal_position": [
+                        941.77099609375,
+                        420.0,
+                        0.0
+                    ],
+                    "goal_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "loop": false,
+                    "play_on_start": true,
+                    "position": true,
+                    "rotation": false,
+                    "scale": false,
+                    "start_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.0
+                    ],
+                    "start_position": [
+                        741.77099609375,
+                        420.0,
+                        0.0
+                    ],
+                    "start_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "use_game_time": false
+                },
+                {
+                    "color": true,
+                    "control_point_1": [
+                        0.25,
+                        1.0
+                    ],
+                    "control_point_2": [
+                        0.75,
+                        1.0
+                    ],
+                    "duration": 0.800000011920929,
+                    "goal_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.0
+                    ],
+                    "goal_position": [
+                        741.77099609375,
+                        420.0,
+                        0.0
+                    ],
+                    "goal_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "loop": false,
+                    "play_on_start": false,
+                    "position": true,
+                    "rotation": false,
+                    "scale": false,
+                    "start_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "start_position": [
+                        941.77099609375,
+                        420.0,
+                        0.0
+                    ],
+                    "start_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "use_game_time": false
+                }
+            ],
+            "group": "Pause",
+            "name": "BgmText_1",
+            "rect_transform": {
+                "position": [
+                    793.95068359375,
+                    420.0
+                ],
+                "rotation": 0.0,
+                "scale": [
+                    1.0,
+                    1.0
+                ]
+            },
+            "text_renderer": {
+                "bold": true,
+                "character_spacing": 0.0,
+                "color": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "emissive_color": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "emissive_intensity": 0.0,
+                "enable_post_effect": false,
+                "font_family": "Agency FB",
+                "font_size": 100,
+                "max_width": 0.0,
+                "mesh_offsets": [
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ]
+                ],
+                "outline_color": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 1.0,
+                "text": "BGM"
+            },
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    4.0,
+                    0.0,
+                    0.0
+                ]
+            },
+            "type": "EMPTY"
+        },
+        {
+            "active": false,
+            "components": [
+                "RectTransform",
+                "TextRenderer",
+                "Easing"
+            ],
+            "easings": [
+                {
+                    "color": true,
+                    "control_point_1": [
+                        0.25,
+                        1.0
+                    ],
+                    "control_point_2": [
+                        0.75,
+                        1.0
+                    ],
+                    "duration": 0.800000011920929,
+                    "goal_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "goal_position": [
+                        971.2730102539063,
+                        540.0,
+                        0.0
+                    ],
+                    "goal_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "loop": false,
+                    "play_on_start": true,
+                    "position": true,
+                    "rotation": false,
+                    "scale": false,
+                    "start_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.0
+                    ],
+                    "start_position": [
+                        771.2730102539063,
+                        540.0,
+                        0.0
+                    ],
+                    "start_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "use_game_time": false
+                },
+                {
+                    "color": true,
+                    "control_point_1": [
+                        0.25,
+                        1.0
+                    ],
+                    "control_point_2": [
+                        0.75,
+                        1.0
+                    ],
+                    "duration": 0.800000011920929,
+                    "goal_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.0
+                    ],
+                    "goal_position": [
+                        771.2730102539063,
+                        540.0,
+                        0.0
+                    ],
+                    "goal_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "loop": false,
+                    "play_on_start": false,
+                    "position": true,
+                    "rotation": false,
+                    "scale": false,
+                    "start_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "start_position": [
+                        971.2730102539063,
+                        540.0,
+                        0.0
+                    ],
+                    "start_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "use_game_time": false
+                }
+            ],
+            "group": "Pause",
+            "name": "SeText_1",
+            "rect_transform": {
+                "position": [
+                    870.3045654296875,
+                    540.0
+                ],
+                "rotation": 0.0,
+                "scale": [
+                    1.0,
+                    1.0
+                ]
+            },
+            "text_renderer": {
+                "bold": true,
+                "character_spacing": 0.0,
+                "color": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "emissive_color": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "emissive_intensity": 0.0,
+                "enable_post_effect": false,
+                "font_family": "Agency FB",
+                "font_size": 100,
+                "max_width": 0.0,
+                "mesh_offsets": [
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ]
+                ],
+                "outline_color": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 1.0,
+                "text": "SE"
+            },
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    5.0,
+                    0.0,
+                    0.0
+                ]
+            },
+            "type": "EMPTY"
+        },
+        {
+            "active": true,
+            "components": [
+                "RectTransform",
+                "TextRenderer",
+                "Easing"
+            ],
+            "easings": [
+                {
+                    "color": true,
+                    "control_point_1": [
+                        0.25,
+                        1.0
+                    ],
+                    "control_point_2": [
+                        0.75,
+                        1.0
+                    ],
+                    "duration": 0.800000011920929,
+                    "goal_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "goal_position": [
+                        821.6599731445313,
+                        660.0,
+                        0.0
+                    ],
+                    "goal_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "loop": false,
+                    "play_on_start": true,
+                    "position": true,
+                    "rotation": false,
+                    "scale": false,
+                    "start_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.0
+                    ],
+                    "start_position": [
+                        621.6599731445313,
+                        660.0,
+                        0.0
+                    ],
+                    "start_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "use_game_time": false
+                },
+                {
+                    "color": true,
+                    "control_point_1": [
+                        0.25,
+                        1.0
+                    ],
+                    "control_point_2": [
+                        0.75,
+                        1.0
+                    ],
+                    "duration": 0.800000011920929,
+                    "goal_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.0
+                    ],
+                    "goal_position": [
+                        621.6599731445313,
+                        660.0,
+                        0.0
+                    ],
+                    "goal_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "loop": false,
+                    "play_on_start": false,
+                    "position": true,
+                    "rotation": false,
+                    "scale": false,
+                    "start_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "start_position": [
+                        821.6599731445313,
+                        660.0,
+                        0.0
+                    ],
+                    "start_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "use_game_time": false
+                }
+            ],
+            "group": "Pause",
+            "name": "SeText_1 Copy",
+            "rect_transform": {
+                "position": [
+                    821.6599731445313,
+                    660.0
+                ],
+                "rotation": 0.0,
+                "scale": [
+                    1.0,
+                    1.0
+                ]
+            },
+            "text_renderer": {
+                "bold": true,
+                "character_spacing": 0.0,
+                "color": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "emissive_color": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "emissive_intensity": 0.0,
+                "enable_post_effect": false,
+                "font_family": "HGS創英角ｺﾞｼｯｸUB",
+                "font_size": 80,
+                "max_width": 0.0,
+                "mesh_offsets": [
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ]
+                ],
+                "outline_color": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 1.0,
+                "text": "片手モード"
+            },
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    6.0,
+                    0.0,
+                    0.0
+                ]
+            },
+            "type": "EMPTY"
+        },
+        {
+            "active": true,
+            "components": [
+                "RectTransform",
+                "TextRenderer",
+                "Easing"
+            ],
+            "easings": [
+                {
+                    "color": true,
+                    "control_point_1": [
+                        0.25,
+                        1.0
+                    ],
+                    "control_point_2": [
+                        0.75,
+                        1.0
+                    ],
+                    "duration": 0.800000011920929,
+                    "goal_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "goal_position": [
+                        781.2730102539063,
+                        780.0,
+                        0.0
+                    ],
+                    "goal_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "loop": false,
+                    "play_on_start": true,
+                    "position": true,
+                    "rotation": false,
+                    "scale": false,
+                    "start_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.0
+                    ],
+                    "start_position": [
+                        581.2730102539063,
+                        780.0,
+                        0.0
+                    ],
+                    "start_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "use_game_time": false
+                },
+                {
+                    "color": true,
+                    "control_point_1": [
+                        0.25,
+                        1.0
+                    ],
+                    "control_point_2": [
+                        0.75,
+                        1.0
+                    ],
+                    "duration": 0.800000011920929,
+                    "goal_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        0.0
+                    ],
+                    "goal_position": [
+                        581.2730102539063,
+                        780.0,
+                        0.0
+                    ],
+                    "goal_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "goal_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "loop": false,
+                    "play_on_start": false,
+                    "position": true,
+                    "rotation": false,
+                    "scale": false,
+                    "start_color": [
+                        1.0,
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "start_position": [
+                        781.2730102539063,
+                        780.0,
+                        0.0
+                    ],
+                    "start_rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "start_scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ],
+                    "use_game_time": false
+                }
+            ],
+            "group": "Pause",
+            "name": "SeText_1 Copy Copy",
+            "rect_transform": {
+                "position": [
+                    781.2730102539063,
+                    780.0
+                ],
+                "rotation": 0.0,
+                "scale": [
+                    1.0,
+                    1.0
+                ]
+            },
+            "text_renderer": {
+                "bold": true,
+                "character_spacing": 0.0,
+                "color": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "emissive_color": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "emissive_intensity": 0.0,
+                "enable_post_effect": false,
+                "font_family": "HGS創英角ｺﾞｼｯｸUB",
+                "font_size": 80,
+                "max_width": 0.0,
+                "mesh_offsets": [
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ],
+                    [
+                        0.0,
+                        0.0
+                    ]
+                ],
+                "outline_color": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "outline_enabled": false,
+                "outline_thickness": 1.0,
+                "text": "目隠しモード"
+            },
+            "transform": {
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scaling": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "translation": [
+                    7.0,
+                    0.0,
+                    0.0
                 ]
             },
             "type": "EMPTY"

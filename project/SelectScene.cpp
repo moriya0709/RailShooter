@@ -130,7 +130,7 @@ void SelectScene::Update(float deltaTime, float unscaledDeltaTime) {
 						}
 					}
 
-					if (tutorialText_2Easing->IsFinished() && stage1Text_2Easing->IsFinished() && titleText_2Easing->IsFinished()) {
+					if (tutorialText_2Easing->IsFinished(1) && stage1Text_2Easing->IsFinished(1) && titleText_2Easing->IsFinished(1)) {
 						if (!isTransisonEasing) {
 							ActiveSwicth(tutorialText_2, false);
 							ActiveSwicth(stage1Text_2, false);
@@ -144,7 +144,7 @@ void SelectScene::Update(float deltaTime, float unscaledDeltaTime) {
 					}
 
 					if (isTransisonEasing) {
-						if (tutorialText_1Easing->IsFinished()) {
+						if (tutorialText_1Easing->IsFinished(1)) {
 							ActiveSwicth(tutorialText_1, false);
 							ActiveSwicth(stage1Text_1, false);
 							ActiveSwicth(titleText_1, false);
@@ -152,7 +152,7 @@ void SelectScene::Update(float deltaTime, float unscaledDeltaTime) {
 					}
 				}
 			} else {
-				if (tutorialText_1Easing->IsFinished()) {
+				if (tutorialText_1Easing->IsFinished(0)) {
 					ActiveSwicth(tutorialText_2, true);
 					ActiveSwicth(stage1Text_2, true);
 					ActiveSwicth(titleText_2, true);
@@ -160,7 +160,7 @@ void SelectScene::Update(float deltaTime, float unscaledDeltaTime) {
 			}
 
 			// 演出が終了してから操作可能に
-			if (tutorialText_2Easing->IsFinished() && stage1Text_2Easing->IsFinished() && titleText_2Easing->IsFinished()) {
+			if (tutorialText_2Easing->IsFinished(0) && stage1Text_2Easing->IsFinished(0) && titleText_2Easing->IsFinished(0)) {
 				// 上下キーで選択中のテキストを切り替え
 				if (input->PushKey(DIK_W)) {
 					preSelectedText_ = selectedText_;
@@ -186,6 +186,7 @@ void SelectScene::Update(float deltaTime, float unscaledDeltaTime) {
 
 				// 強調テキストのイージング
 				if (isInput) {
+					// 切り換え前の選択
 					if (preSelectedText_ == Tutorial) {
 						tutorialText_2Easing->Play(1);
 					} else if (preSelectedText_ == Stage1) {
@@ -193,6 +194,8 @@ void SelectScene::Update(float deltaTime, float unscaledDeltaTime) {
 					} else if (preSelectedText_ == Title) {
 						titleText_2Easing->Play(1);
 					}
+
+					// 切り換え後の選択
 					if (selectedText_ == Tutorial) {
 						tutorialText_2Easing->Play(0);
 					} else if (selectedText_ == Stage1) {

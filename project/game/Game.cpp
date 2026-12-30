@@ -76,7 +76,7 @@ void Game::Initialize() {
 
 	// サウンド
 	SoundManager::GetInstance()->Initialize();
-	SoundManager::GetInstance()->Load("bgm", "game.mp3");
+	SoundManager::GetInstance()->Load("bgm", "game.mp3",SoundType::BGM);
 
 	// ポストエフェクト
 	PostEffect::GetInstance()->Initialize(dxCommon, windowAPI.get(),srvManager.get());

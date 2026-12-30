@@ -8,14 +8,22 @@ std::unique_ptr <SoundManager> SoundManager::instance = nullptr;
 
 void SoundManager::Initialize() {
 	//XAudio2の初期化
-	IXAudio2MasteringVoice* masterVoice = nullptr;
 	HRESULT result;
 	// XAudioエンジンのインスタンスを生成
 	result = XAudio2Create(xAudio2.GetAddressOf(), 0, XAUDIO2_DEFAULT_PROCESSOR);
 	assert(SUCCEEDED(result));
 	// マスターボイスを生成
-	result = xAudio2->CreateMasteringVoice(&masterVoice);
+	result = xAudio2->CreateMasteringVoice(&masterVoice_);
 	assert(SUCCEEDED(result));
+
+	// BGM用・SE用のサブミックスボイスを生成
+	XAUDIO2_VOICE_DETAILS details;
+	masterVoice_->GetVoiceDetails(&details);
+	result = xAudio2->CreateSubmixVoice(&bgmSubmixVoice_, details.InputChannels, details.InputSampleRate);
+	assert(SUCCEEDED(result));
+	result = xAudio2->CreateSubmixVoice(&seSubmixVoice_, details.InputChannels, details.InputSampleRate);
+	assert(SUCCEEDED(result));
+
 	// Windows Media Foundationの初期化(ローカルファイル版)
 	result = MFStartup(MF_VERSION, MFSTARTUP_NOSOCKET);
 	assert(SUCCEEDED(result));
@@ -87,12 +95,13 @@ SoundData SoundManager::SoundLoadFile(const std::string& filename) {
 
 }
 
-void SoundManager::Load(const std::string& name, const std::string& filename) {
+void SoundManager::Load(const std::string& name, const std::string& filename, SoundType type) {
 	if (sounds_.count(name)) {
 		return; // すでにロード済み
 	}
 
-	SoundData data = SoundLoadFile(filename); // ← さっきの関数
+	SoundData data = SoundLoadFile(filename);
+	data.type = type;
 	sounds_.emplace(name, std::move(data));
 }
 
@@ -101,15 +110,27 @@ void SoundManager::Play(const std::string& name, bool loop) {
 
 	SoundData& data = sounds_.at(name);
 
-	// すでに再生中なら止める（BGM向け）
+	// すでに再生中なら止めて破棄する
 	if (data.voice) {
 		data.voice->Stop();
 		data.voice->FlushSourceBuffers();
+		data.voice->DestroyVoice();
+		data.voice = nullptr;
 	}
 
+	// タイプに応じて出力先のサブミックスボイスを決定
+	IXAudio2SubmixVoice* targetSubmix = (data.type == SoundType::BGM) ? bgmSubmixVoice_ : seSubmixVoice_;
+	XAUDIO2_SEND_DESCRIPTOR sendDesc = { 0, targetSubmix };
+	XAUDIO2_VOICE_SENDS sendList = { 1, &sendDesc };
+
+	// 第6引数に sendList を渡して出力先を紐づける
 	HRESULT result = xAudio2->CreateSourceVoice(
 		&data.voice,
-		&data.wfex
+		&data.wfex,
+		0,
+		XAUDIO2_DEFAULT_FREQ_RATIO,
+		nullptr,
+		&sendList
 	);
 	assert(SUCCEEDED(result));
 
@@ -133,6 +154,30 @@ void SoundManager::Stop(const std::string& name) {
 	}
 }
 
+void SoundManager::SetVolume(SoundType type, float volume) {
+	if (type == SoundType::BGM) {
+		bgmVolume_ = volume;
+		if (bgmSubmixVoice_) {
+			bgmSubmixVoice_->SetVolume(bgmVolume_);
+		}
+	} else {
+		seVolume_ = volume;
+		if (seSubmixVoice_) {
+			seSubmixVoice_->SetVolume(seVolume_);
+		}
+	}
+}
+
+float SoundManager::GetVolume(SoundType type) const {
+	return (type == SoundType::BGM) ? bgmVolume_ : seVolume_;
+}
+
+void SoundManager::SetMasterVolume(float volume) {
+	if (masterVoice_) {
+		masterVoice_->SetVolume(volume);
+	}
+}
+
 SoundManager* SoundManager::GetInstance() {
 	if (instance == nullptr) {
 		instance = std::make_unique <SoundManager>();
@@ -142,12 +187,31 @@ SoundManager* SoundManager::GetInstance() {
 
 
 void SoundManager::Finalize() {
-	// 後始末
-	HRESULT result;
-	// Windows Media Foundationの終了
-	result = MFShutdown();
+	// ソースボイスを解放
+	for (auto& [name, data] : sounds_) {
+		if (data.voice) {
+			data.voice->DestroyVoice();
+			data.voice = nullptr;
+		}
+	}
+	sounds_.clear();
+
+	// サブミックスボイス → マスターボイスの順で解放
+	if (bgmSubmixVoice_) {
+		bgmSubmixVoice_->DestroyVoice();
+		bgmSubmixVoice_ = nullptr;
+	}
+	if (seSubmixVoice_) {
+		seSubmixVoice_->DestroyVoice();
+		seSubmixVoice_ = nullptr;
+	}
+	if (masterVoice_) {
+		masterVoice_->DestroyVoice();
+		masterVoice_ = nullptr;
+	}
+
+	HRESULT result = MFShutdown();
 	assert(SUCCEEDED(result));
 
-	// 音声データ解放
 	xAudio2.Reset();
 }

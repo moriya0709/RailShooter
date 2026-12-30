@@ -144,6 +144,8 @@ void Level::LoadJson(const std::string fileName) {
 				if (spriteRenderer.contains("radial_gauge") && spriteRenderer["radial_gauge"].is_object()) {
 					const auto& gauge = spriteRenderer["radial_gauge"];
 					newData.radialGauge.enabled = gauge.value("enabled", false);
+					newData.radialGauge.shape = gauge.value("shape", "circular") == "bar" ? GaugeShape::Bar : GaugeShape::Circular;
+					newData.radialGauge.barThickness = std::clamp(gauge.value("bar_thickness", newData.radialGauge.barThickness), 0.01f, 1.0f);
 					newData.radialGauge.progress = std::clamp(gauge.value("progress", 1.0f), 0.0f, 1.0f);
 					newData.radialGauge.innerRadius = std::clamp(gauge.value("inner_radius", 0.7f), 0.0f, 0.99f);
 					newData.radialGauge.startDegrees = gauge.value("start_degrees", 0.0f);
@@ -568,6 +570,8 @@ void Level::SaveJson(const std::string fileName) {
 			newObjJson["sprite_renderer"]["size"] = { obj.spriteSize.x, obj.spriteSize.y };
 			newObjJson["sprite_renderer"]["radial_gauge"] = {
 				{ "enabled", obj.radialGauge.enabled }, { "progress", obj.radialGauge.progress },
+				{ "shape", obj.radialGauge.shape == GaugeShape::Bar ? "bar" : "circular" },
+				{ "bar_thickness", obj.radialGauge.barThickness },
 				{ "inner_radius", obj.radialGauge.innerRadius }, { "start_degrees", obj.radialGauge.startDegrees },
 				{ "sweep_degrees", obj.radialGauge.sweepDegrees }, { "clockwise", obj.radialGauge.clockwise }
 			};

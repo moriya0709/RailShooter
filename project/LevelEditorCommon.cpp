@@ -40,13 +40,22 @@ namespace LevelEditorCommon {
 void DrawRadialGaugeInspector(SpriteRendererComponent& sprite, ObjectData* objectData) {
 #ifdef USE_IMGUI
 	RadialGaugeData gauge = sprite.GetRadialGauge();
-	bool changed = ImGui::Checkbox("Radial Gauge", &gauge.enabled);
+	bool changed = ImGui::Checkbox("Gauge", &gauge.enabled);
 	if (gauge.enabled) {
+		int shape = static_cast<int>(gauge.shape);
+		if (ImGui::Combo("Gauge Shape", &shape, "Circular\0Bar\0")) {
+			gauge.shape = static_cast<GaugeShape>(shape);
+			changed = true;
+		}
 		changed |= ImGui::SliderFloat("Gauge Progress", &gauge.progress, 0.0f, 1.0f);
-		changed |= ImGui::SliderFloat("Gauge Inner Radius", &gauge.innerRadius, 0.0f, 0.99f);
-		changed |= ImGui::DragFloat("Gauge Start (degrees)", &gauge.startDegrees, 1.0f);
-		changed |= ImGui::SliderFloat("Gauge Arc (degrees)", &gauge.sweepDegrees, 0.0f, 360.0f);
-		changed |= ImGui::Checkbox("Gauge Clockwise", &gauge.clockwise);
+		if (gauge.shape == GaugeShape::Bar) {
+			changed |= ImGui::SliderFloat("Bar Thickness", &gauge.barThickness, 0.01f, 1.0f);
+		} else {
+			changed |= ImGui::SliderFloat("Gauge Inner Radius", &gauge.innerRadius, 0.0f, 0.99f);
+			changed |= ImGui::DragFloat("Gauge Start (degrees)", &gauge.startDegrees, 1.0f);
+			changed |= ImGui::SliderFloat("Gauge Arc (degrees)", &gauge.sweepDegrees, 0.0f, 360.0f);
+			changed |= ImGui::Checkbox("Gauge Clockwise", &gauge.clockwise);
+		}
 		ImGui::TextDisabled("Uses sprite Color; texture is ignored while enabled.");
 	}
 	if (changed) {

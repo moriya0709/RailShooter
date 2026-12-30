@@ -33,6 +33,14 @@ void EasingComponent::Configure(const std::vector<EasingData>& data) {
 	}
 }
 
+void EasingComponent::OnDisable() {
+	for (size_t i = 0; i < settings_.size(); ++i) {
+		progress_[i] = 0.0f;
+		playing_[i] = false;
+		activeSettings_[i] = false;
+	}
+}
+
 void EasingComponent::SetDeltaTime(float gameDeltaTime, float unscaledDeltaTime) {
 	gameDeltaTime_ = (std::max)(0.0f, gameDeltaTime);
 	unscaledDeltaTime_ = (std::max)(0.0f, unscaledDeltaTime);
@@ -59,8 +67,12 @@ bool EasingComponent::Play(size_t index) {
 	if (index >= settings_.size()) {
 		return false;
 	}
-	// 複数設定を開始→終了の順に使う場合、前回の後続設定が終了値を
-	// 上書きしないよう、選択した設定より後ろを待機状態へ戻す。
+
+	// すでに再生中ならリスタートしない
+	if (IsPlaying(index)) {
+		return true;
+	}
+
 	for (size_t laterIndex = index + 1; laterIndex < settings_.size(); ++laterIndex) {
 		progress_[laterIndex] = 0.0f;
 		playing_[laterIndex] = false;
@@ -95,12 +107,10 @@ bool EasingComponent::IsPlaying(size_t index) const {
 	return index < playing_.size() && playing_[index] && HasAnimatedProperty(settings_[index]);
 }
 
-bool EasingComponent::IsFinished() const {
+bool EasingComponent::IsFinished(size_t index) const {
 	if (settings_.empty()) return true;
-	for (size_t index = 0; index < settings_.size(); ++index) {
-		if (activeSettings_[index] && HasAnimatedProperty(settings_[index]) &&
-			(settings_[index].loop || progress_[index] < 1.0f)) return false;
-	}
+	if (activeSettings_[index] && HasAnimatedProperty(settings_[index]) &&
+		(settings_[index].loop || progress_[index] < 1.0f)) return false;
 	return true;
 }
 

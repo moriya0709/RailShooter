@@ -203,8 +203,10 @@ private:
 	bool isUltEnabled_ = true; // リミッター解除を受け付けるか
 
 
-	const float MouseSensitivity = 0.1f; // マウス感度
-	const float PadSensitivity = 2.0f; // ゲームパッド感度
+	float MouseSensitivity = 0.1f; // マウス感度
+	float PadSensitivity = 2.0f; // ゲームパッド感度
+	bool isOneHand = false; // 片手モード
+	bool isBlindfold = false; // 目隠しモード
 
 
 	// 強化状態

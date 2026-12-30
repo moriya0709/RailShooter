@@ -19,6 +19,7 @@
     <ClCompile Include="ButtonComponent.cpp" />
     <ClCompile Include="CameraComponent.cpp" />
     <ClCompile Include="EnemyBoss.cpp" />
+    <ClCompile Include="GameObject.cpp" />
     <ClCompile Include="MachineGun.cpp" />
     <ClCompile Include="MachineGunBullet.cpp" />
     <ClCompile Include="MissileEnemy.cpp" />

@@ -407,15 +407,34 @@ private:
 	bool isUltActive = false; // リミッター解除したか
 	const float restartDistance[5] = { 12.0f,24.0f,36.0f,48.0f,60.0f };
 
+	// ポーズ
+	bool isPause = false;
+	bool isPauseEnd = false;
+	enum PauseState {
+		None,
+		Retry,
+		System,
+		Select,
+		Title,
+		Sensitivity,
+		Bgm,
+		Se
+	};
+	PauseState pauseState = Retry;
+	PauseState prePauseState_ = None;
+	bool isInput = false;
+	float easingTimeDifference = 0.0f;
+	bool isInputEnabled = false;
+	bool isSystem = false;
+	float MouseSensitivity = 0.1f; // マウス感度
+	float PadSensitivity = 2.0f; // ゲームパッド感度
+	float bgmVolume = 1.0f;
+	float seVolume = 1.0f;
+	Vector3 preCgColorFilter = { 1.0f,1.0f,1.0f };
+
 	// レベルデータからオブジェクト生成、配置
 	void CreateLevel();
 	void ResetEnemySpawning();
-	// レールカメラのプリセットを作成する
-	void CreateRailPresetFromGroup(const std::string& groupName, const std::string& presetName);
-	// プリセットの接続・生成ロジック
-	void AppendRailPreset(const RailPresetData& preset);
-	// プリセットの順番をレールカメラグループに反映する
-	void RebuildRailGroupFromSequence(const std::string& groupName);
 
 	// レベルに含まれていなくてもエラーにならないよう
 	void ActiveSwicth(GameObject* object,bool isActive);

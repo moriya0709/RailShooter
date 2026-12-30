@@ -539,7 +539,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 			deathTextObject9->SetActive(true);
 			auto* deathText9 = deathTextObject9 ? deathTextObject9->GetComponent<EasingComponent>() : nullptr;
 
-			if (deathText9->IsFinished()) {
+			if (deathText9->IsFinished(0)) {
 				deathTextObject1->SetActive(true);
 			}
 
@@ -724,7 +724,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 				}
 				window->Update();
 			}
-			if (!easing || easing->IsFinished()) ++nextErrorWindow_;
+			if (!easing || easing->IsFinished(0)) ++nextErrorWindow_;
 		}
 	} else {
 		if (wasUltActive_) {
@@ -889,7 +889,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 			}
 
 			if (!comboEasing || !comboValueEasing || !killScoreEasing || !ratingEasing || !ratingScoreEasing ||
-				(isScoreEasing_ && comboEasing->IsFinished() && comboValueEasing->IsFinished() && killScoreEasing->IsFinished() && ratingEasing->IsFinished() && ratingScoreEasing->IsFinished())) {
+				(isScoreEasing_ && comboEasing->IsFinished(1) && comboValueEasing->IsFinished(1) && killScoreEasing->IsFinished(1) && ratingEasing->IsFinished(1) && ratingScoreEasing->IsFinished(1))) {
 				isScoreAction = false;
 				isScoreEasing_ = false;
 				comboObject->SetActive(false);
@@ -932,7 +932,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 				}
 
 				if (!comboEasing || !comboValueEasing || !killScoreEasing ||
-					(isScoreEasing_ && comboEasing->IsFinished() && comboValueEasing->IsFinished() && killScoreEasing->IsFinished()) && ratingEasing->IsFinished() && ratingScoreEasing->IsFinished()) {
+					(isScoreEasing_ && comboEasing->IsFinished(1) && comboValueEasing->IsFinished(1) && killScoreEasing->IsFinished(1)) && ratingEasing->IsFinished(1) && ratingScoreEasing->IsFinished(1)) {
 					isScoreAction = false;
 					isScoreEasing_ = false;
 					comboObject->SetActive(false);
@@ -1055,7 +1055,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 		auto* missileMissionText = GameObject::FindByName("MissileMissionText");
 		auto* avoidMissionText = GameObject::FindByName("AvoidMissionText");
 		auto* ultMissionText = GameObject::FindByName("UltMissionText");
-		
+
 		auto* cameraIconMouse = GameObject::FindByName("CameraIconMouse");
 		auto* shotIconMouse = GameObject::FindByName("ShotIconMouse");
 		auto* missileIconMouse = GameObject::FindByName("MissileIconMouse");
@@ -1443,6 +1443,338 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 						SceneManager::GetInstance()->ChangeScene("SELECT");
 					}
 				}
+			}
+		}
+	}
+
+	// ポーズ
+	auto* menuObject = GameObject::FindByName("MenuText");
+	auto* retryText_1 = GameObject::FindByName("RetryText_1");
+	auto* systemText_1 = GameObject::FindByName("SystemText_1");
+	auto* selectText_1 = GameObject::FindByName("SelectText_1");
+	auto* titleText_1 = GameObject::FindByName("TitleText_1");
+	auto* sensitivityText_1 = GameObject::FindByName("SensitivityText_1");
+	auto* bgmText_1 = GameObject::FindByName("BgmText_1");
+	auto* seText_1 = GameObject::FindByName("SeText_1");
+	auto* retryText_2 = GameObject::FindByName("RetryText_2");
+	auto* systemText_2 = GameObject::FindByName("SystemText_2");
+	auto* selectText_2 = GameObject::FindByName("SelectText_2");
+	auto* titleText_2 = GameObject::FindByName("TitleText_2");
+	auto* sensitivityText_2 = GameObject::FindByName("SensitivityText_2");
+	auto* bgmText_2 = GameObject::FindByName("BgmText_2");
+	auto* seText_2 = GameObject::FindByName("SeText_2");
+
+	auto* menuEasing = menuObject->GetComponent<EasingComponent>();
+	auto* retryEasing_1 = retryText_1->GetComponent<EasingComponent>();
+	auto* systemEasing_1 = systemText_1->GetComponent<EasingComponent>();
+	auto* selectEasing_1 = selectText_1->GetComponent<EasingComponent>();
+	auto* titleEasing_1 = titleText_1->GetComponent<EasingComponent>();
+	auto* sensitivityEasing_1 = sensitivityText_1->GetComponent<EasingComponent>();
+	auto* bgmEasing_1 = bgmText_1->GetComponent<EasingComponent>();
+	auto* seEasing_1 = seText_1->GetComponent<EasingComponent>();
+	auto* retryEasing_2 = retryText_2->GetComponent<EasingComponent>();
+	auto* systemEasing_2 = systemText_2->GetComponent<EasingComponent>();
+	auto* selectEasing_2 = selectText_2->GetComponent<EasingComponent>();
+	auto* titleEasing_2 = titleText_2->GetComponent<EasingComponent>();
+	auto* sensitivityEasing_2 = sensitivityText_2->GetComponent<EasingComponent>();
+	auto* bgmEasing_2 = bgmText_2->GetComponent<EasingComponent>();
+	auto* seEasing_2 = seText_2->GetComponent<EasingComponent>();
+	
+	if (input->TriggerKey(DIK_ESCAPE)) {
+		if (!isPauseEnd) {
+			if (!isPause) {
+				isPause = true;
+				easingTimeDifference = 0.0f;
+				pauseState = Retry;
+				isInputEnabled = false;
+				preCgColorFilter = cgColorFilter;
+				SceneManager::GetInstance()->SetTimeScale(0.0f);
+
+				ActiveSwicth(menuObject, true);
+				menuEasing->Play(0);
+
+			} else if(isInputEnabled){
+				if (!isSystem) {
+					if (retryEasing_2->IsFinished(0) && systemEasing_2->IsFinished(0) && selectEasing_2->IsFinished(0) && titleEasing_2->IsFinished(0)) {
+						isPauseEnd = true;
+						easingTimeDifference = 0.0f;
+
+						if (pauseState == Retry) {
+							retryEasing_2->Play(1);
+						} else if (pauseState == System) {
+							systemEasing_2->Play(1);
+						} else if (pauseState == Select) {
+							selectEasing_2->Play(1);
+						} else if (pauseState == Title) {
+							titleEasing_2->Play(1);
+						}
+					}
+				} else {
+					if (retryEasing_2->IsFinished(0) && systemEasing_2->IsFinished(0) && selectEasing_2->IsFinished(0) && titleEasing_2->IsFinished(0) &&
+						sensitivityEasing_2->IsFinished(0) && bgmEasing_2->IsFinished(0) && seEasing_2->IsFinished(0)) {
+						isPauseEnd = true;
+						easingTimeDifference = 0.0f;
+
+						if (pauseState == Sensitivity) {
+							sensitivityEasing_2->Play(1);
+						} else if (pauseState == Bgm) {
+							bgmEasing_2->Play(1);
+						} else if (pauseState == Se) {
+							seEasing_2->Play(1);
+						}
+					}
+				}
+
+			}
+		}
+	}
+
+	if (isPause) {
+		cgColorFilter = { 0.2f,0.2f,0.2f };
+		if (isInputEnabled) {
+			if (retryEasing_2->IsFinished(0) && systemEasing_2->IsFinished(0) && selectEasing_2->IsFinished(0) && titleEasing_2->IsFinished(0) &&
+				sensitivityEasing_2->IsFinished(0) && bgmEasing_2->IsFinished(0) && seEasing_2->IsFinished(0)) {
+				if (input->TriggerKey(DIK_W)) {
+					prePauseState_ = pauseState;
+					if (pauseState == Retry) {
+						pauseState = Title;
+					} else if (pauseState == System) {
+						pauseState = Retry;
+					} else if (pauseState == Select) {
+						pauseState = System;
+					} else if (pauseState == Title) {
+						pauseState = Select;
+					} else if (pauseState == Sensitivity) {
+						pauseState = Se;
+					} else if (pauseState == Bgm) {
+						pauseState = Sensitivity;
+					} else if (pauseState == Se) {
+						pauseState = Bgm;
+					}
+
+					isInput = true;
+				} else if (input->TriggerKey(DIK_S)) {
+					prePauseState_ = pauseState;
+					if (pauseState == Retry) {
+						pauseState = System;
+					} else if (pauseState == System) {
+						pauseState = Select;
+					} else if (pauseState == Select) {
+						pauseState = Title;
+					} else if (pauseState == Title) {
+						pauseState = Retry;
+					} else if (pauseState == Sensitivity) {
+						pauseState = Bgm;
+					} else if (pauseState == Bgm) {
+						pauseState = Se;
+					} else if (pauseState == Se) {
+						pauseState = Sensitivity;
+					}
+
+					isInput = true;
+				} else if (input->TriggerKey(DIK_A)) {
+					if (pauseState == Sensitivity) {
+						if (input->GetInputState() == Keyboard) {
+							MouseSensitivity -= 0.01f;
+						} else if (input->GetInputState() == Pad) {
+							PadSensitivity -= 0.1f;
+						}
+					} else if (pauseState == Bgm) {
+						bgmVolume -= 0.1f;
+					} else if (pauseState == Se) {
+						seVolume -= 0.1f;
+					}
+
+				} else if (input->TriggerKey(DIK_D)) {
+					if (pauseState == Sensitivity) {
+						if (input->GetInputState() == Keyboard) {
+							MouseSensitivity += 0.01f;
+						} else if (input->GetInputState() == Pad) {
+							PadSensitivity += 0.1f;
+						}
+					} else if (pauseState == Bgm) {
+						bgmVolume += 0.1f;
+					} else if (pauseState == Se) {
+						seVolume += 0.1f;
+					}
+
+				}
+
+				if (input->TriggerKey(DIK_SPACE)) {
+					if (pauseState == Retry) {
+						if (stage == StageId::Tutorial) {
+							SceneManager::GetInstance()->ChangeScene("GAMEPLAY_TUTORIAL");
+						} else if (stage == StageId::Stage1) {
+							SceneManager::GetInstance()->ChangeScene("GAMEPLAY_STAGE1");
+						}
+					} else if (pauseState == System) {
+						prePauseState_ = pauseState;
+						pauseState = Sensitivity;
+						isInput = true;
+						isInputEnabled = false;
+						isSystem = true;
+						easingTimeDifference = 0.0f;
+					} else if (pauseState == Select) {
+						SceneManager::GetInstance()->ChangeScene("SELECT");
+					} else if (pauseState == Title) {
+						SceneManager::GetInstance()->ChangeScene("TITLE");
+					}
+				}
+
+				// 強調テキストのイージング
+				if (isInput) {
+					// 切り換え前の選択
+					if (prePauseState_ == Retry) {
+						retryEasing_2->Play(1);
+					} else if (prePauseState_ == System) {
+						systemEasing_2->Play(1);
+					} else if (prePauseState_ == Select) {
+						selectEasing_2->Play(1);
+					} else if (prePauseState_ == Title) {
+						titleEasing_2->Play(1);
+					} else if (prePauseState_ == Sensitivity) {
+						sensitivityEasing_2->Play(1);
+					} else if (prePauseState_ == Bgm) {
+						bgmEasing_2->Play(1);
+					} else if (prePauseState_ == Se) {
+						seEasing_2->Play(1);
+					}
+
+					// 切り換え後の選択
+					if (pauseState == Retry) {
+						retryEasing_2->Play(0);
+					} else if (pauseState == System) {
+						systemEasing_2->Play(0);
+					} else if (pauseState == Select) {
+						selectEasing_2->Play(0);
+					} else if (pauseState == Title) {
+						titleEasing_2->Play(0);
+					} else if (pauseState == Sensitivity) {
+						sensitivityEasing_2->Play(0);
+					} else if (pauseState == Bgm) {
+						bgmEasing_2->Play(0);
+					} else if (pauseState == Se) {
+						seEasing_2->Play(0);
+					}
+
+					isInput = false;
+				}
+			}
+
+
+		} else {
+			if (menuEasing->IsFinished(0)) {
+				if (!isSystem) {
+					if (easingTimeDifference <= 0.0f) {
+						ActiveSwicth(retryText_1, true);
+						retryEasing_1->Play(0);
+					} else if (easingTimeDifference <= 0.1f) {
+						ActiveSwicth(systemText_1, true);
+						systemEasing_1->Play(0);
+					} else if (easingTimeDifference <= 0.2f) {
+						ActiveSwicth(selectText_1, true);
+						selectEasing_1->Play(0);
+					} else if (easingTimeDifference <= 0.3f) {
+						ActiveSwicth(titleText_1, true);
+						titleEasing_1->Play(0);
+					} else {
+						if (titleEasing_1->IsFinished(0)) {
+							isInputEnabled = true;
+
+							ActiveSwicth(retryText_2, true);
+							ActiveSwicth(systemText_2, true);
+							ActiveSwicth(selectText_2, true);
+							ActiveSwicth(titleText_2, true);
+							retryEasing_2->Play(0);
+						}
+					}
+
+				} else {
+					if (easingTimeDifference <= 0.0f) {
+						ActiveSwicth(sensitivityText_1, true);
+						sensitivityEasing_1->Play(0);
+					} else if (easingTimeDifference <= 0.1f) {
+						ActiveSwicth(bgmText_1, true);
+						bgmEasing_1->Play(0);
+					} else if (easingTimeDifference <= 0.2f) {
+						ActiveSwicth(seText_1, true);
+						seEasing_1->Play(0);
+					} else {
+						if (seEasing_1->IsFinished(0)) {
+							isInputEnabled = true;
+
+							ActiveSwicth(sensitivityText_2, true);
+							ActiveSwicth(bgmText_2, true);
+							ActiveSwicth(seText_2, true);
+							sensitivityEasing_2->Play(0);
+						}
+					}
+				}
+
+				easingTimeDifference += 1.0f / 60.0f;
+
+			}
+		}
+
+		if (isPauseEnd) {
+			if (retryEasing_2->IsFinished(1) && systemEasing_2->IsFinished(1) && selectEasing_2->IsFinished(1) && titleEasing_2->IsFinished(1) &&
+				sensitivityEasing_2->IsFinished(1) && bgmEasing_2->IsFinished(1) && seEasing_2->IsFinished(1)) {
+
+				if (!isSystem) {
+					ActiveSwicth(retryText_2, false);
+					ActiveSwicth(systemText_2, false);
+					ActiveSwicth(selectText_2, false);
+					ActiveSwicth(titleText_2, false);
+
+					if (easingTimeDifference <= 0.0f) {
+						retryEasing_1->Play(1);
+					} else if (easingTimeDifference <= 0.1f) {
+						systemEasing_1->Play(1);
+					} else if (easingTimeDifference <= 0.2f) {
+						selectEasing_1->Play(1);
+					} else if (easingTimeDifference <= 0.3f) {
+						titleEasing_1->Play(1);
+					} else if (easingTimeDifference <= 0.4f) {
+						menuEasing->Play(1);
+					} else {
+						if (menuEasing->IsFinished(1)) {
+							isPause = false;
+							isPauseEnd = false;
+							cgColorFilter = preCgColorFilter;
+
+							ActiveSwicth(retryText_1, false);
+							ActiveSwicth(systemText_1, false);
+							ActiveSwicth(selectText_1, false);
+							ActiveSwicth(titleText_1, false);
+							SceneManager::GetInstance()->SetTimeScale(1.0f);
+						}
+					}
+
+				} else {
+					ActiveSwicth(sensitivityText_2, false);
+					ActiveSwicth(bgmText_2, false);
+					ActiveSwicth(seText_2, false);
+
+					if (easingTimeDifference <= 0.0f) {
+						sensitivityEasing_1->Play(1);
+					} else if (easingTimeDifference <= 0.1f) {
+						bgmEasing_1->Play(1);
+					} else if (easingTimeDifference <= 0.2f) {
+						seEasing_1->Play(1);
+					} else {
+						if (titleEasing_1->IsFinished(1)) {
+							isPauseEnd = false;
+							isSystem = false;
+							systemEasing_2->Play(0);
+							pauseState = System;
+							ActiveSwicth(sensitivityText_1, false);
+							ActiveSwicth(bgmText_1, false);
+							ActiveSwicth(seText_1, false);
+						}
+					}
+				}
+
+				easingTimeDifference += 1.0f / 60.0f;
 			}
 		}
 	}
@@ -1939,25 +2271,25 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 	#pragma endregion
 
 		// Gizmo
-		ImGuiFunction::GetInstance()->GizmoUpdate(*level, levelObjects,spawnerPreviewObjects,pathPreviewObjects,true);
+		ImGuiFunction::GetInstance()->GizmoUpdate(*level, levelObjects, spawnerPreviewObjects, pathPreviewObjects, true);
 		ImGui::End();
 	}
 
 	// --- レールプリセットウィンドウ ---
-	ImGuiFunction::GetInstance()->RailPresets(*level, levelObjects,*railCamera,activeRailGroupName_,isDebugCamera);
+	ImGuiFunction::GetInstance()->RailPresets(*level, levelObjects, *railCamera, activeRailGroupName_, isDebugCamera);
 
 	// --- Unity 風 Hierarchy ウィンドウ ---
-	ImGuiFunction::GetInstance()->Hierarchy(*level, levelObjects,*railCamera, activeRailGroupName_,cameraObject);
+	ImGuiFunction::GetInstance()->Hierarchy(*level, levelObjects, *railCamera, activeRailGroupName_, cameraObject);
 
 	// --- アセットブラウザ ウィンドウ ---
 	ImGuiFunction::GetInstance()->Asset(*level, levelObjects);
 
 	// --- インスペクター ウィンドウ ---
-	ImGuiFunction::GetInstance()->Inspector(*level, levelObjects,*railCamera,camera,cameraObject);
+	ImGuiFunction::GetInstance()->Inspector(*level, levelObjects, *railCamera, camera, cameraObject);
 
 	if (!ImGuiFunction::GetInstance()->ShouldDrawDockableWindow("Settings")) {
 		// Settings が別タブでも、Game 上のギズモは常に操作できるようにする。
-		ImGuiFunction::GetInstance()->GizmoUpdate(*level, levelObjects, spawnerPreviewObjects, pathPreviewObjects,false);
+		ImGuiFunction::GetInstance()->GizmoUpdate(*level, levelObjects, spawnerPreviewObjects, pathPreviewObjects, false);
 	}
 	ImGuiFunction::GetInstance()->UpdateDockingGuide();
 
@@ -2218,235 +2550,6 @@ void GamePlayScene::ResetEnemySpawning() {
 		}
 	}
 	enemies.clear();
-}
-
-void GamePlayScene::CreateRailPresetFromGroup(const std::string& groupName, const std::string& presetName) {
-#ifdef USE_IMGUI
-	RailPresetData preset;
-	preset.presetName = presetName;
-
-	// グループに属するレールポイントを抽出
-	std::vector<Transform> groupTransforms;
-	for (size_t i = 0; i < levelObjects.size(); ++i) {
-		if (level->GetLevelData()->objects[i].groupName == groupName) {
-			if (levelObjects[i]->GetComponent<RailPointComponent>()) {
-				groupTransforms.push_back(levelObjects[i]->GetTransformComponent()->GetTransform());
-			}
-		}
-	}
-
-	if (groupTransforms.empty()) return;
-
-	// 始点のワールド行列とその逆行列を計算
-	Matrix4x4 startMat = MakeRotateMatrix(groupTransforms[0].rotate) * MakeTranslateMatrix(groupTransforms[0].translate);
-	Matrix4x4 invStartMat = Inverse(startMat);
-
-	// 始点を基準としたローカル座標に変換して保存
-	Vector3 previousLocalRotation{};
-	for (const auto& worldTransform : groupTransforms) {
-		Matrix4x4 worldMat = MakeRotateMatrix(worldTransform.rotate) * MakeTranslateMatrix(worldTransform.translate);
-		Matrix4x4 localMat = worldMat * invStartMat;
-
-		Transform localTransform;
-		// ※ localMatから translate と rotate を抽出する処理（ImGuizmo::DecomposeMatrixToComponents 等を使用）
-		float translation[3], rotation[3], scale[3];
-		ImGuizmo::DecomposeMatrixToComponents(&localMat.m[0][0], translation, rotation, scale);
-
-		localTransform.translate = { translation[0], translation[1], translation[2] };
-		localTransform.rotate = RailRotationFromMatrix(localMat, previousLocalRotation);
-		previousLocalRotation = localTransform.rotate;
-		localTransform.scale = { 1.0f, 1.0f, 1.0f };
-		preset.localTransforms.push_back(localTransform);
-	}
-
-	level->GetRailPresets().push_back(preset);
-
-#endif
-}
-
-void GamePlayScene::AppendRailPreset(const RailPresetData& preset) {
-#ifdef USE_IMGUI
-	if (preset.localTransforms.empty()) return;
-
-	Transform baseTransform;
-	baseTransform.translate = { 0,0,0 };
-	baseTransform.rotate = { 0,0,0 };
-	baseTransform.scale = { 1,1,1 };
-
-	// アクティブなレールグループの終端ポイントを検索
-	for (auto it = levelObjects.rbegin(); it != levelObjects.rend(); ++it) {
-		auto* obj = it->get();
-		// インデックス取得用（LevelDataとの同期のため）
-		int64_t idx = std::distance(levelObjects.begin(), it.base()) - 1;
-		if (level->GetLevelData()->objects[idx].groupName == activeRailGroupName_ &&
-			obj->GetComponent<RailPointComponent>()) {
-			baseTransform = obj->GetTransformComponent()->GetTransform();
-			break;
-		}
-	}
-
-	Matrix4x4 baseMat = MakeRotateMatrix(baseTransform.rotate) * MakeTranslateMatrix(baseTransform.translate);
-
-	// プリセットの始点は baseTransform と重なるため、インデックス1から生成する
-	Vector3 previousRotation = baseTransform.rotate;
-	for (size_t i = 1; i < preset.localTransforms.size(); ++i) {
-		Matrix4x4 localMat = MakeRotateMatrix(preset.localTransforms[i].rotate) * MakeTranslateMatrix(preset.localTransforms[i].translate);
-		Matrix4x4 newWorldMat = localMat * baseMat;
-
-		float translation[3], rotation[3], scale[3];
-		ImGuizmo::DecomposeMatrixToComponents(&newWorldMat.m[0][0], translation, rotation, scale);
-
-		// 新しいGameObjectの生成（GamePlaySceneの「Add Rail Point」相当の処理）
-		const std::string objectName = "RailPoint_" + preset.presetName + "_" + std::to_string(levelObjects.size() + 1);
-		auto newObject = std::make_unique<GameObject>(objectName);
-		auto transformComp = newObject->AddComponent<TransformComponent>();
-
-		transformComp->SetTranslate({ translation[0], translation[1], translation[2] });
-		previousRotation = RailRotationFromMatrix(newWorldMat, previousRotation);
-		transformComp->SetRotate(previousRotation);
-		transformComp->SetScale({ 1.0f, 1.0f, 1.0f });
-
-		auto modelRenderer = newObject->AddComponent<ModelRendererComponent>();
-		modelRenderer->SetModel("rail.obj");
-		newObject->AddComponent<RailPointComponent>();
-		newObject->Initialize();
-
-		// LevelDataへの登録
-		ObjectData newObjectData;
-		newObjectData.type = "RAIL";
-		newObjectData.name = objectName;
-		newObjectData.file_name = "rail.obj";
-		newObjectData.groupName = activeRailGroupName_;
-		newObjectData.transform = transformComp->GetTransform();
-		newObjectData.components = { "ModelRenderer", "RailPoint" };
-
-		level->GetLevelData()->objects.push_back(newObjectData);
-		levelObjects.push_back(std::move(newObject));
-	}
-#endif
-
-}
-
-void GamePlayScene::RebuildRailGroupFromSequence(const std::string& groupName) {
-#ifdef USE_IMGUI	
-	if (groupName.empty()) return;
-
-	// 1. 指定グループの RailPoint をすべて収集し、インデックスを記録[cite: 10]
-	std::vector<int> groupPointIndices;
-	for (size_t i = 0; i < level->GetLevelData()->objects.size(); ++i) { //[cite: 10]
-		auto& objData = level->GetLevelData()->objects[i]; //[cite: 10]
-		if (objData.groupName == groupName &&
-			std::find(objData.components.begin(), objData.components.end(), "RailPoint") != objData.components.end()) { //[cite: 10]
-			groupPointIndices.push_back(static_cast<int>(i)); //[cite: 10]
-		}
-	}
-
-	if (groupPointIndices.empty()) return; // 基準となる開始ポイントがない場合は何もしない[cite: 10]
-
-	// 2. 最初のポイント(基準点)の Transform を保存[cite: 10]
-	Transform baseStartTransform = level->GetLevelData()->objects[groupPointIndices[0]].transform; //[cite: 10]
-
-	// 3. 基準点(0番目) 以外の古いポイントを後ろから削除（インデックスずれ防止）[cite: 10]
-	for (int i = static_cast<int>(groupPointIndices.size()) - 1; i >= 1; --i) { //[cite: 10]
-		int deleteIdx = groupPointIndices[i]; //[cite: 10]
-		if (selectedObject == levelObjects[deleteIdx].get()) { //[cite: 10]
-			selectedObject = nullptr; // 削除対象を選択中なら解除[cite: 10]
-		}
-		level->GetLevelData()->objects.erase(level->GetLevelData()->objects.begin() + deleteIdx); //[cite: 10]
-		levelObjects.erase(levelObjects.begin() + deleteIdx); //[cite: 10]
-	}
-
-	// 4. シーケンスに従ってプリセットを再生成
-	RailCameraGroupData& railSettings = GetOrCreateRailCameraGroup(*level->GetLevelData(), groupName);
-	Transform currentEndTransform = baseStartTransform;
-	size_t currentEndIndex = static_cast<size_t>(groupPointIndices[0]);
-
-	constexpr float deg2rad = 3.14159265f / 180.0f;
-
-	// 一番最初のプリセットかどうかを判定するフラグ
-	bool isFirstPreset = true;
-
-	for (auto& item : railSettings.presetSequence) {
-		const RailPresetData* targetPreset = nullptr;
-		for (const auto& p : level->GetRailPresets()) {
-			if (p.presetName == item.presetName) {
-				targetPreset = &p;
-				break;
-			}
-		}
-		if (!targetPreset || targetPreset->localTransforms.empty()) continue;
-
-		// 追加回転角（度数法→ラジアン）を加算した基準姿勢を作成
-		if (isFirstPreset) {
-			// 始点の姿勢は既に実際の回転なので、再構築時に加算し直さない。
-			item.localRotate = { 0.0f, 0.0f, 0.0f };
-		}
-		Vector3 sectionRotate = {
-			currentEndTransform.rotate.x + item.localRotate.x * deg2rad,
-			currentEndTransform.rotate.y + item.localRotate.y * deg2rad,
-			currentEndTransform.rotate.z + item.localRotate.z * deg2rad
-		};
-
-		// ★追加: 一番最初のプリセットの場合、グループの基準点（0番目の制御点）の回転もこれに合わせて上書きする
-		if (isFirstPreset) {
-			level->GetLevelData()->objects[groupPointIndices[0]].transform.rotate = sectionRotate;
-			if (auto* transformComp = levelObjects[groupPointIndices[0]]->GetComponent<TransformComponent>()) {
-				transformComp->SetRotate(sectionRotate);
-			}
-			isFirstPreset = false;
-		} else {
-			// 接続点は前の区間の終点と共有する。
-			level->GetLevelData()->objects[currentEndIndex].transform.rotate = sectionRotate;
-			levelObjects[currentEndIndex]->GetTransformComponent()->SetRotate(sectionRotate);
-		}
-
-		Matrix4x4 baseMat = MakeRotateMatrix(sectionRotate) * MakeTranslateMatrix(currentEndTransform.translate);
-
-		// インデックス1以降のポイントをワールド座標に変換して追加
-		Vector3 previousRotation = sectionRotate;
-		for (size_t i = 1; i < targetPreset->localTransforms.size(); ++i) {
-			Matrix4x4 localMat = MakeRotateMatrix(targetPreset->localTransforms[i].rotate) * MakeTranslateMatrix(targetPreset->localTransforms[i].translate);
-			Matrix4x4 newWorldMat = localMat * baseMat;
-
-			float translation[3], rotation[3], scale[3];
-			ImGuizmo::DecomposeMatrixToComponents(&newWorldMat.m[0][0], translation, rotation, scale);
-
-			Transform newTrans;
-			newTrans.translate = { translation[0], translation[1], translation[2] };
-			newTrans.rotate = RailRotationFromMatrix(newWorldMat, previousRotation);
-			previousRotation = newTrans.rotate;
-			newTrans.scale = { 1.0f, 1.0f, 1.0f };
-
-			// 新規 GameObject の生成
-			const std::string objectName = "RailPoint_" + targetPreset->presetName + "_" + std::to_string(levelObjects.size() + 1);
-			auto newObject = std::make_unique<GameObject>(objectName);
-			auto transformComp = newObject->AddComponent<TransformComponent>();
-			transformComp->SetTransform(newTrans);
-
-			auto modelRenderer = newObject->AddComponent<ModelRendererComponent>();
-			modelRenderer->SetModel("rail.obj");
-			newObject->AddComponent<RailPointComponent>();
-			newObject->Initialize();
-
-			// LevelData に登録
-			ObjectData newObjectData;
-			newObjectData.type = "RAIL";
-			newObjectData.name = objectName;
-			newObjectData.file_name = "rail.obj";
-			newObjectData.groupName = groupName;
-			newObjectData.transform = newTrans;
-			newObjectData.components = { "ModelRenderer", "RailPoint" };
-
-			level->GetLevelData()->objects.push_back(newObjectData);
-			levelObjects.push_back(std::move(newObject));
-			currentEndIndex = levelObjects.size() - 1;
-
-			// 繋いだ最後のポイントを、次のプリセットの基準点として更新
-			currentEndTransform = newTrans;
-		}
-		if (targetPreset->localTransforms.size() == 1) currentEndTransform.rotate = sectionRotate;
-	}
-#endif
 }
 
 void GamePlayScene::CreateLevel() {

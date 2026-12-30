@@ -347,7 +347,9 @@ struct TrailComponentData {
 	bool localOffsetFollowsOwnerRotation = true;
 };
 
-// Procedural circular / arc gauge on a sprite. Angles are clockwise from top.
+enum class GaugeShape { Circular, Bar };
+
+// Sprite gauge. Circular angles are clockwise from the top.
 struct RadialGaugeData {
 	bool enabled = false;
 	float progress = 1.0f;
@@ -355,6 +357,8 @@ struct RadialGaugeData {
 	float startDegrees = 0.0f;
 	float sweepDegrees = 360.0f;
 	bool clockwise = true;
+	GaugeShape shape = GaugeShape::Circular;
+	float barThickness = 0.1f; // Fraction of the sprite height.
 };
 
 struct ObjectData {

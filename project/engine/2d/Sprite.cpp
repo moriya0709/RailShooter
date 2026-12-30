@@ -191,8 +191,10 @@ void Sprite::DrawPostEffectMask() {
 void Sprite::SetRadialGauge(const RadialGaugeData& gauge) {
 	if (!materialData) return;
 	// Sprite shaders use the otherwise unused model-only material fields.
-	materialData->fresnelColor = { gauge.enabled ? 1.0f : 0.0f, gauge.progress,
-		gauge.innerRadius, gauge.startDegrees };
+	const bool isBar = gauge.shape == GaugeShape::Bar;
+	const float mode = !gauge.enabled ? 0.0f : (isBar ? 2.0f : 1.0f);
+	materialData->fresnelColor = { mode, gauge.progress,
+		isBar ? gauge.barThickness : gauge.innerRadius, gauge.startDegrees };
 	materialData->fresnelPower = gauge.sweepDegrees;
 	materialData->pad2.x = gauge.clockwise ? 1.0f : -1.0f;
 }

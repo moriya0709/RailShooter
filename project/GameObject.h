@@ -50,7 +50,7 @@ public:
 		return results;
 	}
 
-	void SetActive(bool active) { activeSelf_ = active; }
+	void SetActive(bool active);
 	bool GetActive() const { return activeSelf_; }
 	bool IsActive() const { return activeSelf_; }
 	// true のとき、このオブジェクトの可視ピクセルだけにポストエフェクトを適用する。

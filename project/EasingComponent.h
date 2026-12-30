@@ -14,6 +14,9 @@ public:
 	// ObjectRailMovement より後に Transform を反映する。
 	int GetUpdateOrder() const override { return -50; }
 
+	// 無効化時の処理
+	void OnDisable() override;
+
 	// useGameTime 設定に従い、ゲーム時間または実時間を進行時間に使用する。
 	void SetDeltaTime(float gameDeltaTime, float unscaledDeltaTime);
 	void Restart();
@@ -26,7 +29,7 @@ public:
 	bool IsPlaying() const;
 	bool IsPlaying(size_t index) const;
 	// ループ以外のイージングが終端まで到達しているか。手動Pauseとは区別できる。
-	bool IsFinished() const;
+	bool IsFinished(size_t index) const;
 	float GetProgress() const;
 	float GetProgress(size_t index) const;
 

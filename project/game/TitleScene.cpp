@@ -24,6 +24,8 @@
 #include "SkyBox.h"
 #include "LineCommon.h"
 #include "ModelManager.h"
+#include "Input.h"
+#include "KeyConfig.h"
 #include <cstring>
 #include <cctype>
 #include <filesystem>
@@ -87,6 +89,7 @@ void TitleScene::Initialize() {
 void TitleScene::Update(float deltaTime, [[maybe_unused]] float unscaledDeltaTime) {
 	// 入力取得
 	auto input = Input::GetInstance();
+	auto keyConfig = KeyConfig::GetInstance();
 	// カメラ更新
 	CameraManager::GetInstance()->Update();
 
@@ -158,7 +161,7 @@ void TitleScene::Update(float deltaTime, [[maybe_unused]] float unscaledDeltaTim
 				keyText->SetColor(color);
 			}
 
-			if (!isStartLogo && input->TriggerKey(DIK_SPACE) || input->TriggerPadButton(0,0)) {
+			if (!isStartLogo && keyConfig->Trigger(InputAction::Decide)) {
 				isTransition = true;
 				if (auto* transition = GameObject::FindByName("transition"); transition && !transition->IsActive()) {
 					logoAnimation->SetActive(false);
@@ -287,25 +290,6 @@ void TitleScene::Update(float deltaTime, [[maybe_unused]] float unscaledDeltaTim
 			enemy->SetDeltaTime(deltaTime);
 		}
 		object->Update();
-	}
-
-	// ENTERキーを押したら
-	//if (input->TriggerKey(DIK_RETURN)) {
-	//	// ゲームプレイシーン(次シーン)を生成
-	//	SceneManager::GetInstance()->ChangeScene("TITLE");
-	//}
-
-	// 数字の０キーが押されていたら
-	if (input->TriggerKey(DIK_0)) {
-		OutputDebugStringA("Hit 0\n"); // 出力ウィンドウに「Hit ０」と表示
-
-		// エフェクト有効化(色反転)
-		PostEffect::GetInstance()->SetInversion(true);
-	}
-
-	// * 3Dオブジェクト* //
-	for (int i = 0; i < 2; i++) {
-		object[i]->Update();
 	}
 
 	// --- 撃破された敵の削除 ---

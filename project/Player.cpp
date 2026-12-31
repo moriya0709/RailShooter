@@ -1,5 +1,6 @@
 ﻿#include "Player.h"
 #include "Input.h"
+#include "KeyConfig.h"
 #include "PlayerBulletNormal.h"
 #include "PlayerBulletMissile.h"
 #include "PostEffect.h"
@@ -403,6 +404,7 @@ OBB Player::GetOBB() {
 
 void Player::Move() {
 	auto* input = Input::GetInstance();
+	auto keyConfig = KeyConfig::GetInstance();
 
 	playerInput.axisX = 0.0f;
 	playerInput.axisY = 0.0f;
@@ -411,7 +413,7 @@ void Player::Move() {
 
 	// 回避
 	if (avoidState_ == AvoidNone) {
-		if (input->PushKey(DIK_A) || input->TriggerPadButton(0,4)) {
+		if (keyConfig->Trigger(InputAction::AvoidLeft)) {
 			avoidState_ = AvoidLeft;
 			avoidTimer_ = 0.0f;
 			avoidRollTimer_ = 0.0f;
@@ -419,7 +421,7 @@ void Player::Move() {
 			avoidTargetX_ = std::clamp(playerPositionOffset.x - avoidDistance_, -maxAvoidOffsetX_, maxAvoidOffsetX_);
 			avoidStartRoll_ = avoidRollOffset_;
 			avoidTargetRoll_ = avoidRollAmount_;  // 左回避：反時計回り（+）
-		} else if (input->PushKey(DIK_D) || input->TriggerPadButton(0, 5)) {
+		} else if (keyConfig->Trigger(InputAction::AvoidRight)) {
 			avoidState_ = AvoidRight;
 			avoidTimer_ = 0.0f;
 			avoidRollTimer_ = 0.0f;
@@ -448,7 +450,7 @@ void Player::Move() {
 
 	// 弾の生成(通常)
 	if (isShotEnabled_) {
-		if (input->IsMouseButtonPressed(0) || input->IsXboxRTPressed(0)) {
+		if (keyConfig->Push(InputAction::Shot)) {
 			if (bulletCoolTime <= 0.0f) {
 				Camera* camera = CameraManager::GetInstance()->GetActiveCamera();
 				Matrix4x4 cameraWorld = camera->GetWorldMatrix();
@@ -490,7 +492,7 @@ void Player::Move() {
 	
 	// 弾の生成(ミサイル)
 	if (isMissileEnabled_) {
-		if (input->IsMouseButtonTrigger(1) || input->IsXboxLTTrigger(0)) {
+		if (keyConfig->Push(InputAction::Missile)) {
 			if (lockOnTimer >= requiredLockOnTime_ && lockedTarget != nullptr) {
 				remainingMissiles = 6;
 				missileBurstTimer = 0.0f;
@@ -504,7 +506,7 @@ void Player::Move() {
 
 	// 強化状態の発動
 	if (isUltEnabled_) {
-		if (input->TriggerMouseSimultaneous(0, 1) || input->TriggerLTRTSimultaneous(0)) {
+		if (keyConfig->Trigger(InputAction::Ultimate)) {
 			if (ultPoint >= ultPointMax) {
 				if (!isUltActive_) {
 					isUltActive_ = true;

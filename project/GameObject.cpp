@@ -7,8 +7,10 @@ void GameObject::SetActive(bool active) {
 
     activeSelf_ = active;
 
-    if (!activeSelf_) {
-        for (auto& component : components_) {
+    for (auto& component : components_) {
+        if (activeSelf_) {
+            component->OnEnable();
+        } else {
             component->OnDisable();
         }
     }

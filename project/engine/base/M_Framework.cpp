@@ -57,6 +57,10 @@ void M_Framework::Initialize() {
 	input = Input::GetInstance();
 	input->Initialize(windowAPI.get());
 
+	// キーコンフィグ初期化
+	keyConfig = KeyConfig::GetInstance();
+	keyConfig->Initialize();
+
 #pragma endregion
 }
 
@@ -68,6 +72,7 @@ void M_Framework::Update() {
 
 	// 入力の更新
 	input->Update();
+	keyConfig->Update();
 
 	windowAPI->Update();
 }

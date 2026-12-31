@@ -14,7 +14,8 @@ public:
 	// ObjectRailMovement より後に Transform を反映する。
 	int GetUpdateOrder() const override { return -50; }
 
-	// 無効化時の処理
+	// 再有効化時は playOnStart の設定だけを先頭から再生する。
+	void OnEnable() override;
 	void OnDisable() override;
 
 	// useGameTime 設定に従い、ゲーム時間または実時間を進行時間に使用する。
@@ -30,6 +31,8 @@ public:
 	bool IsPlaying(size_t index) const;
 	// ループ以外のイージングが終端まで到達しているか。手動Pauseとは区別できる。
 	bool IsFinished(size_t index) const;
+	// ループしない設定が終端に到達した更新から、次の Update まで true。
+	bool IsJustFinished(size_t index = 0) const;
 	float GetProgress() const;
 	float GetProgress(size_t index) const;
 
@@ -50,6 +53,7 @@ private:
 	float unscaledDeltaTime_ = 1.0f / 60.0f;
 	std::vector<float> progress_;
 	std::vector<bool> playing_;
+	std::vector<bool> justFinished_;
 	// 手動再生用。false の設定は現在の Transform / Color へ適用しない。
 	std::vector<bool> activeSettings_;
 };

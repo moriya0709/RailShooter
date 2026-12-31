@@ -7,6 +7,7 @@
 #include "WindowAPI.h"
 #include "DirectXCommon.h"
 #include "Input.h"
+#include "KeyConfig.h"
 #include "AbstractSceneFactory.h"
 
 class M_Framework {
@@ -37,6 +38,7 @@ public:
 	DirectXCommon* dxCommon = nullptr;
 	// 入力
 	Input* input = nullptr;
+	KeyConfig* keyConfig = nullptr;
 
 private:
 	bool endRequest_ = false;

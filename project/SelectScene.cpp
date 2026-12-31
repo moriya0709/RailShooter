@@ -24,6 +24,8 @@
 #include "SkyBox.h"
 #include "LineCommon.h"
 #include "ModelManager.h"
+#include "Input.h"
+#include "KeyConfig.h"
 #include <cstring>
 #include <cctype>
 #include <filesystem>
@@ -87,6 +89,7 @@ void SelectScene::Initialize() {
 void SelectScene::Update(float deltaTime, float unscaledDeltaTime) {
 	// 入力取得
 	auto input = Input::GetInstance();
+	auto keyConfig = KeyConfig::GetInstance();
 	// カメラ更新
 	CameraManager::GetInstance()->Update();
 
@@ -106,9 +109,6 @@ void SelectScene::Update(float deltaTime, float unscaledDeltaTime) {
 		auto* rail = modelAnimation->GetComponent<ObjectRailMovementComponent>();
 		if (rail && !rail->IsPlaying()) {
 
-			ActiveSwicth(tutorialText_1, true);
-			ActiveSwicth(stage1Text_1, true);
-			ActiveSwicth(titleText_1, true);
 			auto* tutorialText_1Easing = tutorialText_1->GetComponent<EasingComponent>();
 			auto* stage1Text_1Easing = stage1Text_1->GetComponent<EasingComponent>();
 			auto* titleText_1Easing = titleText_1->GetComponent<EasingComponent>();
@@ -144,7 +144,7 @@ void SelectScene::Update(float deltaTime, float unscaledDeltaTime) {
 					}
 
 					if (isTransisonEasing) {
-						if (tutorialText_1Easing->IsFinished(1)) {
+						if (tutorialText_1Easing->IsJustFinished(1)) {
 							ActiveSwicth(tutorialText_1, false);
 							ActiveSwicth(stage1Text_1, false);
 							ActiveSwicth(titleText_1, false);
@@ -152,17 +152,23 @@ void SelectScene::Update(float deltaTime, float unscaledDeltaTime) {
 					}
 				}
 			} else {
-				if (tutorialText_1Easing->IsFinished(0)) {
+				ActiveSwicth(tutorialText_1, true);
+				ActiveSwicth(stage1Text_1, true);
+				ActiveSwicth(titleText_1, true);
+
+				if (tutorialText_1Easing->IsJustFinished(0)) {
 					ActiveSwicth(tutorialText_2, true);
 					ActiveSwicth(stage1Text_2, true);
 					ActiveSwicth(titleText_2, true);
+					tutorialText_2Easing->Play(0);
 				}
 			}
 
 			// 演出が終了してから操作可能に
-			if (tutorialText_2Easing->IsFinished(0) && stage1Text_2Easing->IsFinished(0) && titleText_2Easing->IsFinished(0)) {
+			if (!isTransition && tutorialText_2->IsActive() &&
+				tutorialText_2Easing->IsFinished(0) && stage1Text_2Easing->IsFinished(0) && titleText_2Easing->IsFinished(0)) {
 				// 上下キーで選択中のテキストを切り替え
-				if (input->PushKey(DIK_W)) {
+				if (keyConfig->Push(InputAction::Up)) {
 					preSelectedText_ = selectedText_;
 					if (selectedText_ == Tutorial) {
 						selectedText_ = Title;
@@ -172,7 +178,7 @@ void SelectScene::Update(float deltaTime, float unscaledDeltaTime) {
 						selectedText_ = Stage1;
 					}
 					isInput = true;
-				} else if (input->PushKey(DIK_S)) {
+				} else if (keyConfig->Push(InputAction::Down)) {
 					preSelectedText_ = selectedText_;
 					if (selectedText_ == Tutorial) {
 						selectedText_ = Stage1;
@@ -208,7 +214,7 @@ void SelectScene::Update(float deltaTime, float unscaledDeltaTime) {
 
 				// トランジション開始
 				if (auto* transition = GameObject::FindByName("transition"); transition && !transition->IsActive()) {
-					if (input->TriggerKey(DIK_SPACE) || input->TriggerPadButton(0, 0)) {
+					if (keyConfig->Trigger(InputAction::Decide)) {
 						isTransition = true;
 						// ロゴのモデルを非表示にする
 						modelAnimation->SetActive(false);

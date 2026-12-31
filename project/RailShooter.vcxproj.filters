@@ -302,6 +302,7 @@
     <ClCompile Include="MissileEnemyBullet.cpp" />
     <ClCompile Include="ButtonComponent.cpp" />
     <ClCompile Include="GameObject.cpp" />
+    <ClCompile Include="KeyConfig.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="externals\imgui\imconfig.h">
@@ -520,6 +521,7 @@
     <ClInclude Include="MissileEnemy.h" />
     <ClInclude Include="MissileEnemyBullet.h" />
     <ClInclude Include="ButtonComponent.h" />
+    <ClInclude Include="KeyConfig.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Resource\shaders\Object3d.hlsli">

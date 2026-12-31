@@ -30,6 +30,8 @@
 #include "EnemyBoss.h"
 #include "WindowAPI.h"
 #include "HitStopManager.h"
+#include "Input.h"
+#include "KeyConfig.h"
 #include <algorithm>
 #include <cstring>
 #include <cctype>
@@ -287,6 +289,7 @@ void GamePlayScene::Initialize() {
 void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 	// 入力取得
 	auto input = Input::GetInstance();
+	auto keyConfig = KeyConfig::GetInstance();
 	// カメラ更新
 	CameraManager::GetInstance()->Update();
 	// スコア更新
@@ -544,7 +547,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 			}
 
 			if (grayscaleProgress >= 1.0f) {
-				if (input->TriggerKey(DIK_SPACE)) {
+				if (keyConfig->Trigger(InputAction::Decide)) {
 					isMonitorOff = true;
 				}
 
@@ -1480,7 +1483,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 	auto* bgmEasing_2 = bgmText_2->GetComponent<EasingComponent>();
 	auto* seEasing_2 = seText_2->GetComponent<EasingComponent>();
 	
-	if (input->TriggerKey(DIK_ESCAPE)) {
+	if (keyConfig->Trigger(InputAction::Pause)) {
 		if (!isPauseEnd) {
 			if (!isPause) {
 				isPause = true;
@@ -1534,7 +1537,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 		if (isInputEnabled) {
 			if (retryEasing_2->IsFinished(0) && systemEasing_2->IsFinished(0) && selectEasing_2->IsFinished(0) && titleEasing_2->IsFinished(0) &&
 				sensitivityEasing_2->IsFinished(0) && bgmEasing_2->IsFinished(0) && seEasing_2->IsFinished(0)) {
-				if (input->TriggerKey(DIK_W)) {
+				if (keyConfig->Trigger(InputAction::Up)) {
 					prePauseState_ = pauseState;
 					if (pauseState == Retry) {
 						pauseState = Title;
@@ -1553,7 +1556,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 					}
 
 					isInput = true;
-				} else if (input->TriggerKey(DIK_S)) {
+				} else if (keyConfig->Trigger(InputAction::Down)) {
 					prePauseState_ = pauseState;
 					if (pauseState == Retry) {
 						pauseState = System;
@@ -1572,7 +1575,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 					}
 
 					isInput = true;
-				} else if (input->TriggerKey(DIK_A)) {
+				} else if (keyConfig->Trigger(InputAction::Right)) {
 					if (pauseState == Sensitivity) {
 						if (input->GetInputState() == Keyboard) {
 							MouseSensitivity -= 0.01f;
@@ -1585,7 +1588,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 						seVolume -= 0.1f;
 					}
 
-				} else if (input->TriggerKey(DIK_D)) {
+				} else if (keyConfig->Trigger(InputAction::Left)) {
 					if (pauseState == Sensitivity) {
 						if (input->GetInputState() == Keyboard) {
 							MouseSensitivity += 0.01f;
@@ -1600,7 +1603,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 
 				}
 
-				if (input->TriggerKey(DIK_SPACE)) {
+				if (keyConfig->Trigger(InputAction::Decide)) {
 					if (pauseState == Retry) {
 						if (stage == StageId::Tutorial) {
 							SceneManager::GetInstance()->ChangeScene("GAMEPLAY_TUTORIAL");

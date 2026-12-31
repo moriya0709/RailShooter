@@ -20,6 +20,7 @@
     <ClCompile Include="CameraComponent.cpp" />
     <ClCompile Include="EnemyBoss.cpp" />
     <ClCompile Include="GameObject.cpp" />
+    <ClCompile Include="KeyConfig.cpp" />
     <ClCompile Include="MachineGun.cpp" />
     <ClCompile Include="MachineGunBullet.cpp" />
     <ClCompile Include="MissileEnemy.cpp" />
@@ -405,6 +406,7 @@
     <ClInclude Include="engine\audio\SoundManager.h" />
     <ClInclude Include="engine\2d\Sprite.h" />
     <ClInclude Include="ImGuiFunction.h" />
+    <ClInclude Include="KeyConfig.h" />
     <ClInclude Include="LevelEditorCommon.h" />
     <ClInclude Include="LevelObjectFactory.h" />
     <ClInclude Include="MachineGun.h" />

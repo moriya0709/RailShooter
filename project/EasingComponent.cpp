@@ -33,10 +33,19 @@ void EasingComponent::Configure(const std::vector<EasingData>& data) {
 	}
 }
 
+void EasingComponent::OnEnable() {
+	for (size_t index = 0; index < settings_.size(); ++index) {
+		if (settings_[index].playOnStart) {
+			Restart(index);
+		}
+	}
+}
+
 void EasingComponent::OnDisable() {
 	for (size_t i = 0; i < settings_.size(); ++i) {
 		progress_[i] = 0.0f;
 		playing_[i] = false;
+		justFinished_[i] = false;
 		activeSettings_[i] = false;
 	}
 }
@@ -48,6 +57,7 @@ void EasingComponent::SetDeltaTime(float gameDeltaTime, float unscaledDeltaTime)
 
 void EasingComponent::Restart() {
 	progress_.assign(settings_.size(), 0.0f);
+	justFinished_.assign(settings_.size(), false);
 	playing_.resize(settings_.size());
 	activeSettings_.resize(settings_.size());
 	for (size_t index = 0; index < settings_.size(); ++index) {
@@ -59,6 +69,7 @@ void EasingComponent::Restart() {
 void EasingComponent::Restart(size_t index) {
 	if (index >= settings_.size()) return;
 	progress_[index] = 0.0f;
+	justFinished_[index] = false;
 	playing_[index] = HasAnimatedProperty(settings_[index]);
 	activeSettings_[index] = HasAnimatedProperty(settings_[index]);
 }
@@ -75,6 +86,7 @@ bool EasingComponent::Play(size_t index) {
 
 	for (size_t laterIndex = index + 1; laterIndex < settings_.size(); ++laterIndex) {
 		progress_[laterIndex] = 0.0f;
+		justFinished_[laterIndex] = false;
 		playing_[laterIndex] = false;
 		activeSettings_[laterIndex] = false;
 	}
@@ -114,6 +126,10 @@ bool EasingComponent::IsFinished(size_t index) const {
 	return true;
 }
 
+bool EasingComponent::IsJustFinished(size_t index) const {
+	return index < justFinished_.size() && justFinished_[index];
+}
+
 float EasingComponent::GetProgress() const {
 	return progress_.empty() ? 0.0f : progress_.front();
 }
@@ -131,6 +147,7 @@ bool EasingComponent::SetSettings(size_t index, const EasingData& data) {
 void EasingComponent::AddSettings(const EasingData& data) {
 	settings_.push_back(data);
 	progress_.push_back(0.0f);
+	justFinished_.push_back(false);
 	playing_.push_back(data.playOnStart && HasAnimatedProperty(data));
 	activeSettings_.push_back(data.playOnStart && HasAnimatedProperty(data));
 }
@@ -139,12 +156,14 @@ bool EasingComponent::RemoveSettings(size_t index) {
 	if (index >= settings_.size() || settings_.size() <= 1) return false;
 	settings_.erase(settings_.begin() + index);
 	progress_.erase(progress_.begin() + index);
+	justFinished_.erase(justFinished_.begin() + index);
 	playing_.erase(playing_.begin() + index);
 	activeSettings_.erase(activeSettings_.begin() + index);
 	return true;
 }
 
 void EasingComponent::Update() {
+	std::fill(justFinished_.begin(), justFinished_.end(), false);
 	if (!owner_) {
 		return;
 	}
@@ -152,9 +171,9 @@ void EasingComponent::Update() {
 	for (size_t index = 0; index < settings_.size(); ++index) {
 		const EasingData& settings = settings_[index];
 		if (!activeSettings_[index] || !HasAnimatedProperty(settings)) continue;
-		bool finishedThisFrame = false;
 		const float duration = (std::max)(settings.duration, 0.0001f);
 		if (playing_[index]) {
+			const float previousProgress = progress_[index];
 			const float deltaTime = settings.useGameTime ? gameDeltaTime_ : unscaledDeltaTime_;
 			progress_[index] += deltaTime / duration;
 			if (progress_[index] >= 1.0f) {
@@ -163,18 +182,14 @@ void EasingComponent::Update() {
 				} else {
 					progress_[index] = 1.0f;
 					playing_[index] = false;
-					finishedThisFrame = true;
+					justFinished_[index] = previousProgress < 1.0f;
+					activeSettings_[index] = false;
 				}
 			}
 		}
 
-		// 同じプロパティを複数設定した場合は、リストの後ろの設定が優先される。
+		// 完了した設定もこの更新では終端値を反映する。後ろの設定が優先される。
 		Apply(settings, EvaluateBezier(progress_[index], settings.controlPoint1, settings.controlPoint2));
-		// 完了フレームでは終端値を一度だけ反映し、以降は他のシステムが
-		// Transform / Color を自由に更新できるようにする。
-		if (finishedThisFrame) {
-			activeSettings_[index] = false;
-		}
 	}
 }
 

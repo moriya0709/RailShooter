@@ -11,6 +11,7 @@
 #include <D3d12.h>
 
 #include "Calc.h"
+#include "SoundSettings.h"
 #include <utility>
 
 // 座標変換行列データ
@@ -446,6 +447,7 @@ struct ObjectData {
 	ParticleComponentData particle;
 	// TrailComponent 専用。1 オブジェクトに複数の設定を持てる。
 	std::vector<TrailComponentData> trails;
+	SoundComponentData sound;
 
 	// スポナー専用。カメラがこの距離まで近づくと出現タイマーを開始する。
 	float spawnDistance = 20.0f;

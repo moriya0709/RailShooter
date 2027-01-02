@@ -339,6 +339,18 @@ void Level::LoadJson(const std::string fileName) {
 			if (!newData.particles.empty()) {
 				newData.particle = newData.particles.front();
 			}
+			if (object.contains("sound") && object["sound"].is_object()) {
+				const auto& sound = object["sound"];
+				newData.sound.file = sound.value("file", std::string{});
+				newData.sound.type = sound.value("type", "SE") == "BGM" ? SoundType::BGM : SoundType::SE;
+				newData.sound.volume = std::clamp(sound.value("volume", 1.0f), 0.0f, 1.0f);
+				newData.sound.pan = std::clamp(sound.value("pan", 0.0f), -1.0f, 1.0f);
+				constexpr int limit = SoundComponentData::kPitchLimit;
+				newData.sound.pitchSemitones = std::clamp(sound.value("pitch_semitones", 0), -limit, limit);
+				newData.sound.loop = sound.value("loop", false);
+				newData.sound.loopIntervalSeconds = (std::max)(0.0f, sound.value("loop_interval_seconds", 0.0f));
+				newData.sound.playOnStart = sound.value("play_on_start", false);
+			}
 			if (object.contains("trails") && object["trails"].is_array()) {
 				for (const auto& trail : object["trails"]) {
 					if (!trail.is_object()) continue;
@@ -692,6 +704,18 @@ void Level::SaveJson(const std::string fileName) {
 				if (!trail.presetPath.empty()) serialized["preset"] = trail.presetPath;
 				trails.push_back(std::move(serialized));
 			}
+		}
+		if (std::find(obj.components.begin(), obj.components.end(), "Sound") != obj.components.end()) {
+			newObjJson["sound"] = {
+				{ "file", obj.sound.file },
+				{ "type", obj.sound.type == SoundType::BGM ? "BGM" : "SE" },
+				{ "volume", obj.sound.volume },
+				{ "pan", obj.sound.pan },
+				{ "pitch_semitones", obj.sound.pitchSemitones },
+				{ "loop", obj.sound.loop },
+				{ "loop_interval_seconds", obj.sound.loopIntervalSeconds },
+				{ "play_on_start", obj.sound.playOnStart }
+			};
 		}
 		if (!obj.components.empty()) {
 			newObjJson["components"] = obj.components;

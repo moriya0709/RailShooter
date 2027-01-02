@@ -19,6 +19,8 @@
 #include "EasingComponent.h"
 #include "ParticleComponent.h"
 #include "TrailComponent.h"
+#include "SoundComponent.h"
+#include "StringUtility.h"
 #include "ButtonComponent.h"
 #include "SpriteRendererComponent.h"
 #include "TextRendererComponent.h"
@@ -33,6 +35,8 @@
 #include <algorithm>
 #include <array>
 #include <cstring>
+#include <filesystem>
+#include <cwctype>
 #include <fstream>
 #include <sstream>
 #include <unordered_map>
@@ -144,6 +148,102 @@ void ImGuiFunction::ClearSceneSelection() {
 }
 
 #ifdef USE_IMGUI
+
+namespace {
+const std::vector<std::string>& SoundFiles(bool refresh = false) {
+	static std::vector<std::string> files;
+	static bool loaded = false;
+	if (loaded && !refresh) return files;
+	loaded = true;
+	files.clear();
+	const std::filesystem::path root = "Resource/Sounds";
+	std::error_code error;
+	for (std::filesystem::recursive_directory_iterator it(root, error), end;
+		!error && it != end; it.increment(error)) {
+		if (!it->is_regular_file(error)) continue;
+		auto ext = it->path().extension().wstring();
+		std::transform(ext.begin(), ext.end(), ext.begin(), [](wchar_t c) { return static_cast<wchar_t>(std::towlower(c)); });
+		if (ext == L".wav" || ext == L".mp3" || ext == L".aac" || ext == L".m4a" || ext == L".wma") {
+			files.push_back(StringUtility::ConvertString(it->path().lexically_relative(root).generic_wstring()));
+		}
+	}
+	std::sort(files.begin(), files.end());
+	return files;
+}
+
+void DrawSoundInspector(SoundComponent& sound, ObjectData& data) {
+	ImGui::PushID(&sound);
+	auto settings = sound.GetSettings();
+	bool changed = false;
+	if (ImGui::BeginCombo("Clip", settings.file.empty() ? "None (drop sound here)" : settings.file.c_str())) {
+		if (ImGui::Selectable("None", settings.file.empty())) {
+			settings.file.clear();
+			changed = true;
+		}
+		for (const auto& file : SoundFiles()) {
+			if (ImGui::Selectable(file.c_str(), settings.file == file)) {
+				settings.file = file;
+				changed = true;
+			}
+		}
+		ImGui::EndCombo();
+	}
+	if (ImGui::BeginDragDropTarget()) {
+		if (const auto* payload = ImGui::AcceptDragDropPayload("DND_SOUND_FILE")) {
+			settings.file = static_cast<const char*>(payload->Data);
+			changed = true;
+		}
+		ImGui::EndDragDropTarget();
+	}
+	int type = settings.type == SoundType::BGM ? 1 : 0;
+	if (ImGui::Combo("Type", &type, "SE\0BGM\0")) {
+		settings.type = type == 1 ? SoundType::BGM : SoundType::SE;
+		changed = true;
+	}
+	changed |= ImGui::SliderFloat("Volume", &settings.volume, 0.0f, 1.0f, "%.2f", ImGuiSliderFlags_AlwaysClamp);
+	constexpr int pitchLimit = SoundComponentData::kPitchLimit;
+	changed |= ImGui::SliderInt("Pitch", &settings.pitchSemitones, -pitchLimit, pitchLimit, "%+d semitones", ImGuiSliderFlags_AlwaysClamp);
+	if (ImGui::IsItemHovered()) ImGui::SetTooltip("12 semitones = 1 octave. Pitch also changes playback speed.");
+	ImGui::SameLine();
+	if (ImGui::SmallButton("Reset##Pitch")) {
+		settings.pitchSemitones = 0;
+		changed = true;
+	}
+	changed |= ImGui::SliderFloat("Pan", &settings.pan, -1.0f, 1.0f, "%+.2f", ImGuiSliderFlags_AlwaysClamp);
+	if (ImGui::IsItemHovered()) ImGui::SetTooltip("-1 = left only, 0 = original mix, +1 = right only");
+	if (ImGui::Button("Left only")) { settings.pan = -1.0f; changed = true; }
+	ImGui::SameLine();
+	if (ImGui::Button("Center")) { settings.pan = 0.0f; changed = true; }
+	ImGui::SameLine();
+	if (ImGui::Button("Right only")) { settings.pan = 1.0f; changed = true; }
+	changed |= ImGui::Checkbox("Loop", &settings.loop);
+	ImGui::SameLine();
+	changed |= ImGui::Checkbox("Play On Start", &settings.playOnStart);
+	if (settings.loop) {
+		ImGui::SetNextItemWidth(ImGui::GetContentRegionAvail().x * 0.52f);
+		changed |= ImGui::InputFloat("Loop Interval (s)", &settings.loopIntervalSeconds, 0.1f, 1.0f, "%.3f");
+		if (ImGui::IsItemHovered()) ImGui::SetTooltip("Wait after the clip ends. 0 = continuous loop.");
+	}
+	if (changed) {
+		sound.Configure(settings);
+		data.sound = sound.GetSettings();
+	}
+	ImGui::BeginDisabled(settings.file.empty() || !sound.IsEnabled() || !sound.GetGameObject()->IsActive());
+	const bool running = sound.IsPlaying() || sound.IsWaitingForLoop();
+	if (ImGui::Button(running ? "Restart" : "Play")) sound.Play();
+	ImGui::EndDisabled();
+	ImGui::SameLine();
+	ImGui::BeginDisabled(!running);
+	if (ImGui::Button("Stop")) sound.Stop();
+	ImGui::EndDisabled();
+	if (sound.IsWaitingForLoop()) {
+		ImGui::SameLine();
+		ImGui::TextDisabled("Waiting for loop");
+	}
+	if (sound.HasPlaybackError()) ImGui::TextWrapped("Playback failed. Check the file and audio device.");
+	ImGui::PopID();
+}
+}
 
 SceneEditorLayout ImGuiFunction::BeginSceneEditor(Level& level,
 	std::vector<std::unique_ptr<GameObject>>& levelObjects, const char* defaultLevelName) {
@@ -1127,6 +1227,7 @@ void ImGuiFunction::Hierarchy(
 		auto drawHierarchyObject = [&](size_t index) {
 			auto* object = levelObjects[index].get();
 			const bool isEmpty = !object->GetComponent<ModelRendererComponent>() &&
+				!object->GetComponent<SoundComponent>() &&
 				!object->GetComponent<SpriteRendererComponent>() &&
 				!object->GetComponent<TextRendererComponent>() &&
 				!object->GetComponent<RailPointComponent>() &&
@@ -1388,6 +1489,9 @@ void ImGuiFunction::Hierarchy(
 			if (sourceObject->GetComponent<TrailComponent>()) {
 				copyObject->AddComponent<TrailComponent>()->Configure(copyData.trails);
 			}
+			if (sourceObject->GetComponent<SoundComponent>()) {
+				copyObject->AddComponent<SoundComponent>(copyData.sound);
+			}
 			if (sourceObject->GetComponent<EnemySpawnerComponent>()) {
 				auto* spawner = copyObject->AddComponent<EnemySpawnerComponent>();
 				spawner->Configure(copyData.spawnDataList, copyData.spawnDistance, &railCamera);
@@ -1443,6 +1547,20 @@ void ImGuiFunction::Asset(Level& level,std::vector<std::unique_ptr<GameObject>>&
 				}
 			} catch (const std::filesystem::filesystem_error&) {
 				OutputDebugStringA("[Asset Browser] Resource directory could not be enumerated.\n");
+			}
+		}
+
+		if (ImGui::CollapsingHeader("Sounds", ImGuiTreeNodeFlags_DefaultOpen)) {
+			const auto& files = SoundFiles(ImGui::SmallButton("Refresh Sounds"));
+			ImGui::TextDisabled("Resource/Sounds");
+			ImGui::TextWrapped("Drag to the viewport or a Sound clip.");
+			for (const auto& file : files) {
+				ImGui::Selectable(file.c_str());
+				if (ImGui::BeginDragDropSource()) {
+					ImGui::SetDragDropPayload("DND_SOUND_FILE", file.c_str(), file.size() + 1);
+					ImGui::TextUnformatted(file.c_str());
+					ImGui::EndDragDropSource();
+				}
 			}
 		}
 
@@ -1541,6 +1659,20 @@ void ImGuiFunction::Asset(Level& level,std::vector<std::unique_ptr<GameObject>>&
 				level.GetLevelData()->objects.push_back(newObjectData);
 
 				OutputDebugStringA(("★★★ Spawned: " + droppedFileName + "\n").c_str());
+			}
+			if (const auto* payload = ImGui::AcceptDragDropPayload("DND_SOUND_FILE")) {
+				ObjectData data{};
+				data.type = "EMPTY";
+				data.sound.file = static_cast<const char*>(payload->Data);
+				data.name = "Sound_" + std::to_string(levelObjects.size() + 1);
+				data.components = { "Sound" };
+				auto object = std::make_unique<GameObject>(data.name);
+				data.transform = object->GetTransformComponent()->GetTransform();
+				object->AddComponent<SoundComponent>(data.sound);
+				object->Initialize();
+				selectedObject = object.get();
+				levelObjects.push_back(std::move(object));
+				level.GetLevelData()->objects.push_back(std::move(data));
 			}
 			ImGui::EndDragDropTarget();
 		}
@@ -2002,6 +2134,11 @@ void ImGuiFunction::Inspector(
 					}
 				}
 			}
+			if (auto* sound = selectedObject->GetComponent<SoundComponent>(); sound && selectedIndex >= 0 &&
+				static_cast<size_t>(selectedIndex) < level.GetLevelData()->objects.size() &&
+				ImGui::CollapsingHeader("Sound", ImGuiTreeNodeFlags_DefaultOpen)) {
+				DrawSoundInspector(*sound, level.GetLevelData()->objects[selectedIndex]);
+			}
 			if (auto* trail = selectedObject->GetComponent<TrailComponent>()) {
 				if (ImGui::CollapsingHeader("Trail", ImGuiTreeNodeFlags_DefaultOpen)) {
 					if (DrawTrailComponentInspector(*trail) && selectedIndex != -1) {
@@ -2446,6 +2583,10 @@ void ImGuiFunction::Inspector(
 					objectData.particle = objectData.particles.front();
 					selectedObject->AddComponent<ParticleComponent>()->Configure(objectData.particles);
 					addSerializedComponent("Particle");
+				}
+				if (!selectedObject->GetComponent<SoundComponent>() && ImGui::Button("Sound")) {
+					selectedObject->AddComponent<SoundComponent>(objectData.sound);
+					addSerializedComponent("Sound");
 				}
 				if (!selectedObject->GetComponent<TrailComponent>() && ImGui::Button("Trail")) {
 					objectData.trails = { TrailComponentData{} };

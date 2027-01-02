@@ -16,6 +16,7 @@
 #include "EasingComponent.h"
 #include "ParticleComponent.h"
 #include "TrailComponent.h"
+#include "SoundComponent.h"
 #include "EnemySpawnerComponent.h"
 #include "ButtonComponent.h"
 #include "FighterJet.h"
@@ -292,6 +293,11 @@ void DrawComponentRemovalInspector(GameObject& object, ObjectData& objectData) {
 	if (object.GetComponent<ParticleComponent>() && ImGui::Button("Remove Particle")) {
 		object.RemoveComponent<ParticleComponent>();
 		removeSerializedComponent("Particle");
+	}
+	if (object.GetComponent<SoundComponent>() && ImGui::Button("Remove Sound")) {
+		object.RemoveComponent<SoundComponent>();
+		removeSerializedComponent("Sound");
+		objectData.sound = {};
 	}
 	if (object.GetComponent<TrailComponent>() && ImGui::Button("Remove Trail")) {
 		object.RemoveComponent<TrailComponent>();

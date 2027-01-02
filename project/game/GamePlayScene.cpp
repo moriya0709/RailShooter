@@ -12,6 +12,7 @@
 #include "EasingComponent.h"
 #include "ParticleComponent.h"
 #include "TrailComponent.h"
+#include "SoundComponent.h"
 #include "ButtonComponent.h"
 #include "FighterJet.h"
 #include "MachineGun.h"
@@ -2852,7 +2853,10 @@ void GamePlayScene::CreateLevel() {
 				objectData.particles.empty() ? std::vector<ParticleComponentData>{ objectData.particle } : objectData.particles);
 		}
 		};
-	auto configureTrail = [](GameObject& gameObject, const ObjectData& objectData) {
+	auto configureEffects = [](GameObject& gameObject, const ObjectData& objectData) {
+		if (std::find(objectData.components.begin(), objectData.components.end(), "Sound") != objectData.components.end()) {
+			gameObject.AddComponent<SoundComponent>(objectData.sound);
+		}
 		if (std::find(objectData.components.begin(), objectData.components.end(), "Trail") != objectData.components.end()) {
 			gameObject.AddComponent<TrailComponent>()->Configure(objectData.trails);
 		}
@@ -2908,7 +2912,7 @@ void GamePlayScene::CreateLevel() {
 			// 4. アタッチされたコンポーネントを一括初期化
 			configureEasing(*gameObject, objectData);
 			configureParticle(*gameObject, objectData);
-			configureTrail(*gameObject, objectData);
+			configureEffects(*gameObject, objectData);
 			gameObject->SetActive(objectData.active);
 			gameObject->SetEnablePostEffect(objectData.enablePostEffect);
 			gameObject->Initialize();
@@ -2954,7 +2958,7 @@ void GamePlayScene::CreateLevel() {
 
 			configureEasing(*gameObject, objectData);
 			configureParticle(*gameObject, objectData);
-			configureTrail(*gameObject, objectData);
+			configureEffects(*gameObject, objectData);
 			gameObject->SetActive(objectData.active);
 			gameObject->SetEnablePostEffect(objectData.enablePostEffect);
 			gameObject->Initialize();
@@ -2994,7 +2998,7 @@ void GamePlayScene::CreateLevel() {
 
 			configureEasing(*gameObject, objectData);
 			configureParticle(*gameObject, objectData);
-			configureTrail(*gameObject, objectData);
+			configureEffects(*gameObject, objectData);
 			gameObject->SetActive(objectData.active);
 			gameObject->SetEnablePostEffect(objectData.enablePostEffect);
 			gameObject->Initialize();
@@ -3109,7 +3113,7 @@ void GamePlayScene::CreateLevel() {
 
 			configureEasing(*gameObject, objectData);
 			configureParticle(*gameObject, objectData);
-			configureTrail(*gameObject, objectData);
+			configureEffects(*gameObject, objectData);
 			gameObject->SetActive(objectData.active);
 			gameObject->SetEnablePostEffect(objectData.enablePostEffect);
 			gameObject->Initialize();

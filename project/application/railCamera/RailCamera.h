@@ -123,8 +123,6 @@ private:
 
     // DirectXCommonのポインタ
     DirectXCommon* dxCommon_ = nullptr;
-    // WindowAPIのポインタ
-    std::unique_ptr <WindowAPI> windowAPI_ = nullptr;
 
     void DrawRailLine();
 

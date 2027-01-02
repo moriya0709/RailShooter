@@ -51,8 +51,9 @@ public:
 	}
 
 	void SetActive(bool active);
-	bool GetActive() const { return activeSelf_; }
-	bool IsActive() const { return activeSelf_; }
+	void SetGroupActive(bool active);
+	bool IsActive() const { return activeSelf_ && groupActive_; }
+	bool IsGroupActive() const { return groupActive_; }
 	// true のとき、このオブジェクトの可視ピクセルだけにポストエフェクトを適用する。
 	void SetEnablePostEffect(bool enabled) { enablePostEffect_ = enabled; }
 	bool IsPostEffectEnabled() const { return enablePostEffect_; }
@@ -75,7 +76,7 @@ public:
 	}
 
 	void Update() {
-		if (!activeSelf_) {
+		if (!IsActive()) {
 			return;
 		}
 		Initialize();
@@ -97,7 +98,7 @@ public:
 	}
 
 	void Draw() {
-		if (!activeSelf_) {
+		if (!IsActive()) {
 			return;
 		}
 		Initialize();
@@ -112,7 +113,7 @@ public:
 	}
 
 	void DrawShadow() {
-		if (!activeSelf_) {
+		if (!IsActive()) {
 			return;
 		}
 		Initialize();
@@ -126,7 +127,7 @@ public:
 
 	// 通常シーンを描いた後、深度テストを使って可視部分だけをマスクへ描く。
 	void DrawPostEffectMask() {
-		if (!activeSelf_ || !enablePostEffect_) {
+		if (!IsActive() || !enablePostEffect_) {
 			return;
 		}
 		Initialize();
@@ -226,9 +227,13 @@ private:
 
 	std::string name_;
 	bool activeSelf_ = true;
+	bool groupActive_ = true;
 	bool enablePostEffect_ = true;
 	bool started_ = false;
 	TransformComponent* transform_ = nullptr;
 	std::vector<std::unique_ptr<Component>> components_;
 	std::unordered_map<std::type_index, Component*> componentMap_;
+
+	// アクティブ状態が変化した時
+	void NotifyActiveChanged(bool wasActive);
 };

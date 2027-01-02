@@ -103,6 +103,13 @@ void Input::Update() {
 
 	mouseScreenX = pos.x;
 	mouseScreenY = pos.y;
+#ifndef USE_IMGUI
+	// エディタがない場合はクライアント領域全体がゲーム画面。
+	RECT client{};
+	if (GetClientRect(windowAPI_->GetHwnd(), &client)) {
+		SetGameViewport({}, { static_cast<float>(client.right), static_cast<float>(client.bottom) });
+	}
+#endif
 
 	// マウスボタン
 	// 前フレームの状態を保存

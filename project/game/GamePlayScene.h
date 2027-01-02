@@ -417,10 +417,13 @@ private:
 		Title,
 		Sensitivity,
 		Bgm,
-		Se
+		Se,
+		OneHand,
+		Blindfold
 	};
 	PauseState pauseState = Retry;
 	PauseState prePauseState_ = None;
+	PauseState draggedGauge_ = None;
 	bool isInput = false;
 	float easingTimeDifference = 0.0f;
 	bool isInputEnabled = false;
@@ -430,6 +433,8 @@ private:
 	float bgmVolume = 1.0f;
 	float seVolume = 1.0f;
 	Vector3 preCgColorFilter = { 1.0f,1.0f,1.0f };
+	bool isOneHand = false; // 片手モード
+	bool isBlindfold = false; // 目隠しモード
 
 	// レベルデータからオブジェクト生成、配置
 	void CreateLevel();
@@ -437,6 +442,8 @@ private:
 
 	// レベルに含まれていなくてもエラーにならないよう
 	void ActiveSwicth(GameObject* object,bool isActive);
+	// グループ名でまとめてアクティブ状態を切り替える
+	void SetGroupActive(const std::string& groupName, bool active);
 	// HUD非表示
 	void HudInactive();
 

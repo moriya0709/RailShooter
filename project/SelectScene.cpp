@@ -863,6 +863,12 @@ void SelectScene::CreateLevel() {
 		levelObjects, camera, cameraObject);
 }
 
+void SelectScene::ActiveSwicth(GameObject* object, bool isActive) {
+	if (object) {
+		object->SetActive(isActive);
+	}
+}
+
 #ifdef USE_IMGUI
 
 void SelectScene::GizmoUpdate(bool showEditorControls) {
@@ -1181,12 +1187,6 @@ void SelectScene::GizmoUpdate(bool showEditorControls) {
 		// 何も選択していない時もプレビューを消去
 		spawnerPreviewObjects.clear();
 		pathPreviewObjects.clear();
-	}
-}
-
-void SelectScene::ActiveSwicth(GameObject* object, bool isActive) {
-	if (object) {
-		object->SetActive(isActive);
 	}
 }
 

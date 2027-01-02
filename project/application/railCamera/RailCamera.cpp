@@ -3,11 +3,11 @@
 #include "DirectXCommon.h"
 #include "GameObject.h"
 #include "LineCommon.h"
+#include "WindowAPI.h"
 
 void RailCamera::Initialize() {
 	// 引数で受け取ってメンバ変数に記録する
 	dxCommon_ = DirectXCommon::GetInstance();
-	windowAPI_ = std::make_unique <WindowAPI>();
 
 	// カメラ初期化
 	camera = std::make_unique <Camera>();
@@ -286,8 +286,8 @@ void RailCamera::UpdateGizmo() {
 
 	// ウィンドウ全体をギズモの描画範囲に
 	ImGuizmo::SetRect(0, 0,
-		(float)windowAPI_->kClientWidth,
-		(float)windowAPI_->kClientHeight);
+		static_cast<float>(WindowAPI::kClientWidth),
+		static_cast<float>(WindowAPI::kClientHeight));
 
 	// ★ UNIVERSAL（位置・回転を同時に扱うギズモ）に変更
 	// 移動だけにする場合は ImGuizmo::TRANSLATE 、回転だけなら ImGuizmo::ROTATE
@@ -323,8 +323,8 @@ void RailCamera::SelectPointByMouse() {
 #ifdef USE_IMGUI 
 	// マウス座標をレイに変換してsphereとの当たり判定
 	ImVec2 mousePos = ImGui::GetMousePos();
-	float mx = mousePos.x / windowAPI_->kClientWidth * 2.0f - 1.0f;
-	float my = -(mousePos.y / windowAPI_->kClientHeight * 2.0f - 1.0f);
+	float mx = mousePos.x / WindowAPI::kClientWidth * 2.0f - 1.0f;
+	float my = -(mousePos.y / WindowAPI::kClientHeight * 2.0f - 1.0f);
 
 	Matrix4x4 invVP = Inverse(camera->GetViewProjectionMatrix());
 

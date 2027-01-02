@@ -136,6 +136,13 @@ void ImGuiFunction::SaveDockLayout() const {
 	output << '\n';
 }
 
+void ImGuiFunction::ClearSceneSelection() {
+	selectedObject = nullptr;
+#ifdef USE_IMGUI
+	selectedTextMeshVertex_ = -1;
+#endif
+}
+
 #ifdef USE_IMGUI
 
 SceneEditorLayout ImGuiFunction::BeginSceneEditor(Level& level,
@@ -509,13 +516,6 @@ void ImGuiFunction::SnapWindowToDockTarget(const char* windowName, DockGuideTarg
 
 	ImGui::SetWindowPos(windowName, position, ImGuiCond_Always);
 	ImGui::SetWindowSize(windowName, size, ImGuiCond_Always);
-}
-
-void ImGuiFunction::ClearSceneSelection() {
-	selectedObject = nullptr;
-#ifdef USE_IMGUI
-	selectedTextMeshVertex_ = -1;
-#endif
 }
 
 void ImGuiFunction::GizmoUpdate(

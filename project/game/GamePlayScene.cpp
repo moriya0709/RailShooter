@@ -284,6 +284,11 @@ void GamePlayScene::Initialize() {
 	scoreManager->LoadJSON("score");
 	scoreManager->Initialize();
 
+	// 片手モード
+	isOneHand = player->IsOneHand();
+	// 目隠しモード
+	isBlindfold = player->IsBlindfold();
+
 }
 
 void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
@@ -1459,6 +1464,16 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 	auto* sensitivityText_1 = GameObject::FindByName("SensitivityText_1");
 	auto* bgmText_1 = GameObject::FindByName("BgmText_1");
 	auto* seText_1 = GameObject::FindByName("SeText_1");
+	auto* oneHandText_1 = GameObject::FindByName("OneHandText_1");
+	auto* oneHandOnText_1 = GameObject::FindByName("OneHandOnText_1");
+	auto* oneHandOffText_1 = GameObject::FindByName("OneHandOffText_1");
+	auto* blindfoldText_1 = GameObject::FindByName("BlindfoldText_1");
+	auto* blindfoldOnText_1 = GameObject::FindByName("BlindfoldOnText_1");
+	auto* blindfoldOffText_1 = GameObject::FindByName("BlindfoldOffText_1");
+	auto* sensitivityGauge_1 = GameObject::FindByName("SensitivityGauge_1");
+	auto* bgmGauge_1 = GameObject::FindByName("BgmGauge_1");
+	auto* seGauge_1 = GameObject::FindByName("SeGauge_1");
+
 	auto* retryText_2 = GameObject::FindByName("RetryText_2");
 	auto* systemText_2 = GameObject::FindByName("SystemText_2");
 	auto* selectText_2 = GameObject::FindByName("SelectText_2");
@@ -1466,6 +1481,15 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 	auto* sensitivityText_2 = GameObject::FindByName("SensitivityText_2");
 	auto* bgmText_2 = GameObject::FindByName("BgmText_2");
 	auto* seText_2 = GameObject::FindByName("SeText_2");
+	auto* oneHandText_2 = GameObject::FindByName("OneHandText_2");
+	auto* oneHandOnText_2 = GameObject::FindByName("OneHandOnText_2");
+	auto* oneHandOffText_2 = GameObject::FindByName("OneHandOffText_2");
+	auto* blindfoldText_2 = GameObject::FindByName("BlindfoldText_2");
+	auto* blindfoldOnText_2 = GameObject::FindByName("BlindfoldOnText_2");
+	auto* blindfoldOffText_2 = GameObject::FindByName("BlindfoldOffText_2");
+	auto* sensitivityGauge_2 = GameObject::FindByName("SensitivityGauge_2");
+	auto* bgmGauge_2 = GameObject::FindByName("BgmGauge_2");
+	auto* seGauge_2 = GameObject::FindByName("SeGauge_2");
 
 	auto* menuEasing = menuObject->GetComponent<EasingComponent>();
 	auto* retryEasing_1 = retryText_1->GetComponent<EasingComponent>();
@@ -1475,6 +1499,16 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 	auto* sensitivityEasing_1 = sensitivityText_1->GetComponent<EasingComponent>();
 	auto* bgmEasing_1 = bgmText_1->GetComponent<EasingComponent>();
 	auto* seEasing_1 = seText_1->GetComponent<EasingComponent>();
+	auto* oneHandEasing_1 = oneHandText_1->GetComponent<EasingComponent>();
+	auto* oneHandOnEasing_1 = oneHandOnText_1->GetComponent<EasingComponent>();
+	auto* oneHandOffEasing_1 = oneHandOffText_1->GetComponent<EasingComponent>();
+	auto* blindfoldEasing_1 = blindfoldText_1->GetComponent<EasingComponent>();
+	auto* blindfoldOnEasing_1 = blindfoldOnText_1->GetComponent<EasingComponent>();
+	auto* blindfoldOffEasing_1 = blindfoldOffText_1->GetComponent<EasingComponent>();
+	auto* sensitivityGaugeEasing_1 = sensitivityGauge_1->GetComponent<EasingComponent>();
+	auto* bgmGaugeEasing_1 = bgmGauge_1->GetComponent<EasingComponent>();
+	auto* seGaugeEasing_1 = seGauge_1->GetComponent<EasingComponent>();
+
 	auto* retryEasing_2 = retryText_2->GetComponent<EasingComponent>();
 	auto* systemEasing_2 = systemText_2->GetComponent<EasingComponent>();
 	auto* selectEasing_2 = selectText_2->GetComponent<EasingComponent>();
@@ -1482,7 +1516,16 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 	auto* sensitivityEasing_2 = sensitivityText_2->GetComponent<EasingComponent>();
 	auto* bgmEasing_2 = bgmText_2->GetComponent<EasingComponent>();
 	auto* seEasing_2 = seText_2->GetComponent<EasingComponent>();
-	
+	auto* oneHandEasing_2 = oneHandText_2->GetComponent<EasingComponent>();
+	auto* oneHandOnEasing_2 = oneHandOnText_2->GetComponent<EasingComponent>();
+	auto* oneHandOffEasing_2 = oneHandOffText_2->GetComponent<EasingComponent>();
+	auto* blindfoldEasing_2 = blindfoldText_2->GetComponent<EasingComponent>();
+	auto* blindfoldOnEasing_2 = blindfoldOnText_2->GetComponent<EasingComponent>();
+	auto* blindfoldOffEasing_2 = blindfoldOffText_2->GetComponent<EasingComponent>();
+	auto* sensitivityGaugeEasing_2 = sensitivityGauge_2->GetComponent<EasingComponent>();
+	auto* bgmGaugeEasing_2 = bgmGauge_2->GetComponent<EasingComponent>();
+	auto* seGaugeEasing_2 = seGauge_2->GetComponent<EasingComponent>();
+
 	if (keyConfig->Trigger(InputAction::Pause)) {
 		if (!isPauseEnd) {
 			if (!isPause) {
@@ -1496,7 +1539,13 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 				ActiveSwicth(menuObject, true);
 				menuEasing->Play(0);
 
-			} else if(isInputEnabled){
+				// 視認性のため一部HUD非表示
+				SetGroupActive("PlayerHUD", false);
+				if (stage == StageId::Tutorial) {
+					SetGroupActive("TutorialText", false);
+				}
+
+			} else if (isInputEnabled) {
 				if (!isSystem) {
 					if (retryEasing_2->IsFinished(0) && systemEasing_2->IsFinished(0) && selectEasing_2->IsFinished(0) && titleEasing_2->IsFinished(0)) {
 						isPauseEnd = true;
@@ -1514,9 +1563,11 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 					}
 				} else {
 					if (retryEasing_2->IsFinished(0) && systemEasing_2->IsFinished(0) && selectEasing_2->IsFinished(0) && titleEasing_2->IsFinished(0) &&
-						sensitivityEasing_2->IsFinished(0) && bgmEasing_2->IsFinished(0) && seEasing_2->IsFinished(0)) {
+						sensitivityEasing_2->IsFinished(0) && bgmEasing_2->IsFinished(0) && seEasing_2->IsFinished(0) && oneHandEasing_2->IsFinished(0) && blindfoldEasing_2->IsFinished(0) &&
+						oneHandOnEasing_2->IsFinished(0) && oneHandOffEasing_2->IsFinished(0) && blindfoldOnEasing_2->IsFinished(0) && blindfoldOffEasing_2->IsFinished(0)) {
 						isPauseEnd = true;
 						easingTimeDifference = 0.0f;
+						player->SetBlindfold(isBlindfold);
 
 						if (pauseState == Sensitivity) {
 							sensitivityEasing_2->Play(1);
@@ -1524,6 +1575,22 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 							bgmEasing_2->Play(1);
 						} else if (pauseState == Se) {
 							seEasing_2->Play(1);
+						} else if (pauseState == OneHand) {
+							oneHandEasing_2->Play(1);
+						} else if (pauseState == Blindfold) {
+							blindfoldEasing_2->Play(1);
+						}
+
+						if (isOneHand) {
+							oneHandOnEasing_2->Play(1);
+						} else {
+							oneHandOffEasing_2->Play(1);
+						}
+
+						if (isBlindfold) {
+							blindfoldOnEasing_2->Play(1);
+						} else {
+							blindfoldOffEasing_2->Play(1);
 						}
 					}
 				}
@@ -1536,7 +1603,8 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 		cgColorFilter = { 0.2f,0.2f,0.2f };
 		if (isInputEnabled) {
 			if (retryEasing_2->IsFinished(0) && systemEasing_2->IsFinished(0) && selectEasing_2->IsFinished(0) && titleEasing_2->IsFinished(0) &&
-				sensitivityEasing_2->IsFinished(0) && bgmEasing_2->IsFinished(0) && seEasing_2->IsFinished(0)) {
+				sensitivityEasing_2->IsFinished(0) && bgmEasing_2->IsFinished(0) && seEasing_2->IsFinished(0) && oneHandEasing_2->IsFinished(0) && blindfoldEasing_2->IsFinished(0) &&
+				oneHandOnEasing_2->IsFinished(0) && oneHandOffEasing_2->IsFinished(0) && blindfoldOnEasing_2->IsFinished(0) && blindfoldOffEasing_2->IsFinished(0)) {
 				if (keyConfig->Trigger(InputAction::Up)) {
 					prePauseState_ = pauseState;
 					if (pauseState == Retry) {
@@ -1548,11 +1616,15 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 					} else if (pauseState == Title) {
 						pauseState = Select;
 					} else if (pauseState == Sensitivity) {
-						pauseState = Se;
+						pauseState = OneHand;
 					} else if (pauseState == Bgm) {
 						pauseState = Sensitivity;
 					} else if (pauseState == Se) {
 						pauseState = Bgm;
+					} else if (pauseState == OneHand) {
+						pauseState = Se;
+					} else if (pauseState == Blindfold) {
+						pauseState = OneHand;
 					}
 
 					isInput = true;
@@ -1571,6 +1643,10 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 					} else if (pauseState == Bgm) {
 						pauseState = Se;
 					} else if (pauseState == Se) {
+						pauseState = OneHand;
+					} else if (pauseState == OneHand) {
+						pauseState = Blindfold;
+					} else if (pauseState == Blindfold) {
 						pauseState = Sensitivity;
 					}
 
@@ -1578,27 +1654,67 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 				} else if (keyConfig->Trigger(InputAction::Right)) {
 					if (pauseState == Sensitivity) {
 						if (input->GetInputState() == Keyboard) {
-							MouseSensitivity -= 0.01f;
+							if (MouseSensitivity > 0.0f) {
+								MouseSensitivity -= 0.01f;
+							}
 						} else if (input->GetInputState() == Pad) {
-							PadSensitivity -= 0.1f;
+							if (PadSensitivity > 0.0f) {
+								PadSensitivity -= 0.1f;
+							}
 						}
 					} else if (pauseState == Bgm) {
-						bgmVolume -= 0.1f;
+						if (bgmVolume > 0.0f) {
+							bgmVolume -= 0.01f;
+						}
 					} else if (pauseState == Se) {
-						seVolume -= 0.1f;
+						if (seVolume > 0.0f) {
+							seVolume -= 0.01f;
+						}
+					} else if (pauseState == OneHand) {
+						if (!isOneHand) {
+							isOneHand = true;
+							oneHandOnEasing_2->Play(0);
+							oneHandOffEasing_2->Play(1);
+						}
+					} else if (pauseState == Blindfold) {
+						if (!isBlindfold) {
+							isBlindfold = true;
+							blindfoldOnEasing_2->Play(0);
+							blindfoldOffEasing_2->Play(1);
+						}
 					}
 
 				} else if (keyConfig->Trigger(InputAction::Left)) {
 					if (pauseState == Sensitivity) {
 						if (input->GetInputState() == Keyboard) {
-							MouseSensitivity += 0.01f;
+							if (MouseSensitivity < 1.0f) {
+								MouseSensitivity += 0.01f;
+							}
 						} else if (input->GetInputState() == Pad) {
-							PadSensitivity += 0.1f;
+							if (PadSensitivity < 10.0f) {
+								PadSensitivity += 0.1f;
+							}
 						}
 					} else if (pauseState == Bgm) {
-						bgmVolume += 0.1f;
+						if (bgmVolume < 1.0f) {
+							bgmVolume += 0.01f;
+						}
 					} else if (pauseState == Se) {
-						seVolume += 0.1f;
+						if (seVolume < 1.0f) {
+							seVolume += 0.01f;
+						}
+					} else if (pauseState == OneHand) {
+						if (isOneHand) {
+							isOneHand = false;
+							oneHandOnEasing_2->Play(1);
+							oneHandOffEasing_2->Play(0);
+						}
+					} else if (pauseState == Blindfold) {
+						if (isBlindfold) {
+							isBlindfold = false;
+							blindfoldOnEasing_2->Play(1);
+							blindfoldOffEasing_2->Play(0);
+						}
 					}
 
 				}
@@ -1641,6 +1757,10 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 						bgmEasing_2->Play(1);
 					} else if (prePauseState_ == Se) {
 						seEasing_2->Play(1);
+					} else if (prePauseState_ == OneHand) {
+						oneHandEasing_2->Play(1);
+					} else if (prePauseState_ == Blindfold) {
+						blindfoldEasing_2->Play(1);
 					}
 
 					// 切り換え後の選択
@@ -1658,6 +1778,10 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 						bgmEasing_2->Play(0);
 					} else if (pauseState == Se) {
 						seEasing_2->Play(0);
+					} else if (pauseState == OneHand) {
+						oneHandEasing_2->Play(0);
+					} else if (pauseState == Blindfold) {
+						blindfoldEasing_2->Play(0);
 					}
 
 					isInput = false;
@@ -1702,14 +1826,65 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 					} else if (easingTimeDifference <= 0.2f) {
 						ActiveSwicth(seText_1, true);
 						seEasing_1->Play(0);
+					} else if (easingTimeDifference <= 0.3f) {
+						ActiveSwicth(oneHandText_1, true);
+						oneHandEasing_1->Play(0);
+					} else if (easingTimeDifference <= 0.4f) {
+						ActiveSwicth(blindfoldText_1, true);
+						blindfoldEasing_1->Play(0);
+					} else if (easingTimeDifference <= 0.5f) {
+						ActiveSwicth(sensitivityGauge_1, true);
+						ActiveSwicth(sensitivityGauge_2, true);
+						sensitivityGaugeEasing_1->Play(0);
+						sensitivityGaugeEasing_2->Play(0);
+					} else if (easingTimeDifference <= 0.6f) {
+						ActiveSwicth(bgmGauge_1, true);
+						ActiveSwicth(bgmGauge_2, true);
+						bgmGaugeEasing_1->Play(0);
+						bgmGaugeEasing_2->Play(0);
+					} else if (easingTimeDifference <= 0.7f) {
+						ActiveSwicth(seGauge_1, true);
+						ActiveSwicth(seGauge_2, true);
+						seGaugeEasing_1->Play(0);
+						seGaugeEasing_2->Play(0);
+					} else if (easingTimeDifference <= 0.8f) {
+						ActiveSwicth(oneHandOnText_1, true);
+						oneHandOnEasing_1->Play(0);
+					} else if (easingTimeDifference <= 0.9f) {
+						ActiveSwicth(oneHandOffText_1, true);
+						oneHandOffEasing_1->Play(0);
+					} else if (easingTimeDifference <= 1.0f) {
+						ActiveSwicth(blindfoldOnText_1, true);
+						blindfoldOnEasing_1->Play(0);
+					} else if (easingTimeDifference <= 1.1f) {
+						ActiveSwicth(blindfoldOffText_1, true);
+						blindfoldOffEasing_1->Play(0);
 					} else {
-						if (seEasing_1->IsFinished(0)) {
+						if (blindfoldOffEasing_1->IsFinished(0)) {
 							isInputEnabled = true;
 
 							ActiveSwicth(sensitivityText_2, true);
 							ActiveSwicth(bgmText_2, true);
 							ActiveSwicth(seText_2, true);
+							ActiveSwicth(oneHandText_2, true);
+							ActiveSwicth(oneHandOnText_2, true);
+							ActiveSwicth(oneHandOffText_2, true);
+							ActiveSwicth(blindfoldText_2, true);
+							ActiveSwicth(blindfoldOnText_2, true);
+							ActiveSwicth(blindfoldOffText_2, true);
 							sensitivityEasing_2->Play(0);
+
+							if (isOneHand) {
+								oneHandOnEasing_2->Play(0);
+							} else {
+								oneHandOffEasing_2->Play(0);
+							}
+
+							if (isBlindfold) {
+								blindfoldOnEasing_2->Play(0);
+							} else {
+								blindfoldOffEasing_2->Play(0);
+							}
 						}
 					}
 				}
@@ -1721,7 +1896,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 
 		if (isPauseEnd) {
 			if (retryEasing_2->IsFinished(1) && systemEasing_2->IsFinished(1) && selectEasing_2->IsFinished(1) && titleEasing_2->IsFinished(1) &&
-				sensitivityEasing_2->IsFinished(1) && bgmEasing_2->IsFinished(1) && seEasing_2->IsFinished(1)) {
+				sensitivityEasing_2->IsFinished(1) && bgmEasing_2->IsFinished(1) && seEasing_2->IsFinished(1) && oneHandEasing_2->IsFinished(1) && blindfoldEasing_2->IsFinished(1)) {
 
 				if (!isSystem) {
 					ActiveSwicth(retryText_2, false);
@@ -1750,6 +1925,12 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 							ActiveSwicth(selectText_1, false);
 							ActiveSwicth(titleText_1, false);
 							SceneManager::GetInstance()->SetTimeScale(1.0f);
+
+							// HUD再表示
+							SetGroupActive("PlayerHUD", true);
+							if (stage == StageId::Tutorial) {
+								SetGroupActive("TutorialText", true);
+							}
 						}
 					}
 
@@ -1757,6 +1938,12 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 					ActiveSwicth(sensitivityText_2, false);
 					ActiveSwicth(bgmText_2, false);
 					ActiveSwicth(seText_2, false);
+					ActiveSwicth(oneHandText_2, false);
+					ActiveSwicth(oneHandOnText_2, false);
+					ActiveSwicth(oneHandOffText_2, false);
+					ActiveSwicth(blindfoldText_2, false);
+					ActiveSwicth(blindfoldOnText_2, false);
+					ActiveSwicth(blindfoldOffText_2, false);
 
 					if (easingTimeDifference <= 0.0f) {
 						sensitivityEasing_1->Play(1);
@@ -1764,8 +1951,29 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 						bgmEasing_1->Play(1);
 					} else if (easingTimeDifference <= 0.2f) {
 						seEasing_1->Play(1);
+					} else if (easingTimeDifference <= 0.3f) {
+						oneHandEasing_1->Play(1);
+					} else if (easingTimeDifference <= 0.4f) {
+						blindfoldEasing_1->Play(1);
+					} else if (easingTimeDifference <= 0.5f) {
+						sensitivityGaugeEasing_1->Play(1);
+						sensitivityGaugeEasing_2->Play(1);
+					} else if (easingTimeDifference <= 0.6f) {
+						bgmGaugeEasing_1->Play(1);
+						bgmGaugeEasing_2->Play(1);
+					} else if (easingTimeDifference <= 0.7f) {
+						seGaugeEasing_1->Play(1);
+						seGaugeEasing_2->Play(1);
+					} else if (easingTimeDifference <= 0.8f) {
+						oneHandOnEasing_1->Play(1);
+					} else if (easingTimeDifference <= 0.9f) {
+						oneHandOffEasing_1->Play(1);
+					} else if (easingTimeDifference <= 1.0f) {
+						blindfoldOnEasing_1->Play(1);
+					} else if (easingTimeDifference <= 1.1f) {
+						blindfoldOffEasing_1->Play(1);
 					} else {
-						if (titleEasing_1->IsFinished(1)) {
+						if (blindfoldOffEasing_1->IsFinished(1)) {
 							isPauseEnd = false;
 							isSystem = false;
 							systemEasing_2->Play(0);
@@ -1773,11 +1981,87 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 							ActiveSwicth(sensitivityText_1, false);
 							ActiveSwicth(bgmText_1, false);
 							ActiveSwicth(seText_1, false);
+							ActiveSwicth(oneHandText_1, false);
+							ActiveSwicth(oneHandOnText_1, false);
+							ActiveSwicth(oneHandOffText_1, false);
+							ActiveSwicth(blindfoldText_1, false);
+							ActiveSwicth(blindfoldOnText_1, false);
+							ActiveSwicth(blindfoldOffText_1, false);
+							ActiveSwicth(sensitivityGauge_1, false);
+							ActiveSwicth(sensitivityGauge_2, false);
+							ActiveSwicth(bgmGauge_1, false);
+							ActiveSwicth(bgmGauge_2, false);
+							ActiveSwicth(seGauge_1, false);
+							ActiveSwicth(seGauge_2, false);
 						}
 					}
 				}
 
 				easingTimeDifference += 1.0f / 60.0f;
+			}
+		}
+
+		// 押したゲージだけを、左ボタンを離すまで追跡する。
+		if (!isSystem || !isInputEnabled || isPauseEnd || !input->IsMouseButtonPressed(0)) {
+			draggedGauge_ = None;
+		} else {
+			Vector2 mouse{};
+			const bool pressed = input->IsMouseButtonTrigger(0);
+			if (pressed) draggedGauge_ = None;
+			if (input->TryGetMouseGameScreen(mouse)) {
+				const auto dragGauge = [&](GameObject* gauge, PauseState target, float& value) {
+					if (!gauge || !gauge->IsActive()) return;
+					auto* button = gauge->GetComponent<ButtonComponent>();
+					if (!button || !button->IsEnabled() || button->GetSize().x <= 0.0f) return;
+					if (auto* rect = gauge->GetComponent<RectTransformComponent>()) {
+						button->SetPosition(rect->GetPosition());
+					}
+					if (pressed && draggedGauge_ == None && button->Contains(mouse)) {
+						draggedGauge_ = target;
+					}
+					if (draggedGauge_ == target) {
+						value = std::round(button->GetHorizontalRatio(mouse) * 100.0f) / 100.0f;
+					}
+					};
+				dragGauge(sensitivityGauge_1, Sensitivity, MouseSensitivity);
+				dragGauge(bgmGauge_1, Bgm, bgmVolume);
+				dragGauge(seGauge_1, Se, seVolume);
+			}
+		}
+
+		// パラメーター更新
+		if (auto* sprite = sensitivityGauge_1->GetComponent<SpriteRendererComponent>()) {
+			if (input->GetInputState() == Keyboard) {
+				sprite->SetRadialGaugeProgress(MouseSensitivity);
+
+				if (auto* text = sensitivityGauge_1->GetComponent<TextRendererComponent>()) {
+					const auto percent = std::lround(sprite->GetRadialGauge().progress * 100.0f);
+					text->SetText(std::to_string(percent) + "%");
+				}
+			}
+			if (input->GetInputState() == Pad) {
+				sprite->SetRadialGaugeProgress(PadSensitivity * 0.1f);
+
+				if (auto* text = sensitivityGauge_1->GetComponent<TextRendererComponent>()) {
+					const auto percent = std::lround(sprite->GetRadialGauge().progress * 100.0f);
+					text->SetText(std::to_string(percent) + "%");
+				}
+			}
+		}
+		if (auto* sprite = bgmGauge_1->GetComponent<SpriteRendererComponent>()) {
+			sprite->SetRadialGaugeProgress(bgmVolume);
+
+			if (auto* text = bgmGauge_1->GetComponent<TextRendererComponent>()) {
+				const auto percent = std::lround(sprite->GetRadialGauge().progress * 100.0f);
+				text->SetText(std::to_string(percent) + "%");
+			}
+		}
+		if (auto* sprite = seGauge_1->GetComponent<SpriteRendererComponent>()) {
+			sprite->SetRadialGaugeProgress(seVolume);
+
+			if (auto* text = seGauge_1->GetComponent<TextRendererComponent>()) {
+				const auto percent = std::lround(sprite->GetRadialGauge().progress * 100.0f);
+				text->SetText(std::to_string(percent) + "%");
 			}
 		}
 	}
@@ -2740,11 +3024,17 @@ void GamePlayScene::CreateLevel() {
 				renderer->SetTextureOverride(objectData.modelTextureOverride);
 				hideEditorOnlyModelInRelease(*renderer, objectData);
 			}
-			if (hasComponent("RectTransform")) {
+			if (hasComponent("RectTransform") || hasComponent("Button")) {
 				auto* rectTransform = gameObject->AddComponent<RectTransformComponent>();
 				rectTransform->SetPosition(objectData.rectPosition);
 				rectTransform->SetRotation(objectData.rectRotation);
 				rectTransform->SetScale(objectData.rectScale);
+			}
+			if (hasComponent("Button")) {
+				auto* button = gameObject->AddComponent<ButtonComponent>();
+				button->SetPosition(objectData.rectPosition);
+				button->SetSize(objectData.buttonSize);
+				button->SetRotation(objectData.buttonRotation);
 			}
 			if (hasComponent("Collider")) {
 				auto* collider = gameObject->AddComponent<ColliderComponent>();
@@ -2829,20 +3119,25 @@ void GamePlayScene::CreateLevel() {
 
 }
 
-#ifdef USE_IMGUI
-
-
-
-#else
-
-void GamePlayScene::GizmoUpdate([[maybe_unused]] bool showEditorControls) {}
-
-#endif
-
 // ゲーム進行中にも使うため、エディタ専用の USE_IMGUI ブロック外で定義する。
 void GamePlayScene::ActiveSwicth(GameObject* object, bool isActive) {
 	if (object) {
 		object->SetActive(isActive);
+	}
+}
+
+void GamePlayScene::SetGroupActive(const std::string& groupName, bool active) {
+	if (!level || !level->GetLevelData()) {
+		return;
+	}
+
+	const auto& objects = level->GetLevelData()->objects;
+
+	for (size_t i = 0;i < levelObjects.size() && i < objects.size(); ++i) {
+
+		if (objects[i].groupName == groupName && levelObjects[i]) {
+			levelObjects[i]->SetGroupActive(active);
+		}
 	}
 }
 

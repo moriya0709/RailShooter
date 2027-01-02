@@ -38,21 +38,22 @@ void ButtonComponent::DrawDebugRange(const Vector2& gameViewPosition, const Vect
 }
 #endif
 
+Vector2 ButtonComponent::ToLocalPoint(const Vector2& point) const {
+	const float dx = point.x - position_.x;
+	const float dy = point.y - position_.y;
+	const float cosine = std::cos(rotation_);
+	const float sine = std::sin(rotation_);
+	return { dx * cosine + dy * sine, -dx * sine + dy * cosine };
+}
+
 bool ButtonComponent::Contains(const Vector2& point) const {
-    // マウスを中心基準にする
-    const float dx = point.x - position_.x;
-    const float dy = point.y - position_.y;
+	const Vector2 local = ToLocalPoint(point);
+	return std::abs(local.x) <= size_.x * 0.5f && std::abs(local.y) <= size_.y * 0.5f;
+}
 
-    // ボタンの回転を打ち消す（逆回転）
-    const float rad = -rotation_;
-    const float localX = dx * std::cos(rad) - dy * std::sin(rad);
-    const float localY = dx * std::sin(rad) + dy * std::cos(rad);
-
-    const float halfWidth = size_.x * 0.5f;
-    const float halfHeight = size_.y * 0.5f;
-
-    return std::abs(localX) <= halfWidth &&
-        std::abs(localY) <= halfHeight;
+float ButtonComponent::GetHorizontalRatio(const Vector2& point) const {
+	if (size_.x <= 0.0f) return 0.0f;
+	return (std::clamp)(0.5f + ToLocalPoint(point).x / size_.x, 0.0f, 1.0f);
 }
 
 bool ButtonComponent::Contains(float x, float y) const {

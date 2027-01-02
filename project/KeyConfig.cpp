@@ -15,7 +15,6 @@ KeyConfig* KeyConfig::GetInstance() {
 void KeyConfig::Initialize() {
 	input_ = Input::GetInstance();
 	ResetDefault();
-	Load();
 }
 
 void KeyConfig::ResetDefault() {

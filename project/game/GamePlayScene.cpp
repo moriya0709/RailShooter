@@ -1567,6 +1567,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 						oneHandOnEasing_2->IsFinished(0) && oneHandOffEasing_2->IsFinished(0) && blindfoldOnEasing_2->IsFinished(0) && blindfoldOffEasing_2->IsFinished(0)) {
 						isPauseEnd = true;
 						easingTimeDifference = 0.0f;
+						player->SetOneHand(isOneHand);
 						player->SetBlindfold(isBlindfold);
 
 						if (pauseState == Sensitivity) {
@@ -1616,7 +1617,7 @@ void GamePlayScene::Update(float deltaTime, float unscaledDeltaTime) {
 					} else if (pauseState == Title) {
 						pauseState = Select;
 					} else if (pauseState == Sensitivity) {
-						pauseState = OneHand;
+						pauseState = Blindfold;
 					} else if (pauseState == Bgm) {
 						pauseState = Sensitivity;
 					} else if (pauseState == Se) {

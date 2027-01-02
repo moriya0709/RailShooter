@@ -58,6 +58,12 @@ void Player::Initialize() {
 
 	currentState = Normal;
 	hp_ = kHpMax_;
+
+	if (isOneHand_) {
+		KeyConfig::GetInstance()->OneHandResetDefault();
+	} else {
+		KeyConfig::GetInstance()->ResetDefault();
+	}
 }
 
 void Player::Update() {
@@ -372,6 +378,15 @@ void Player::RemoveBulletTarget(const Enemy* enemy) {
 	}
 }
 
+void Player::SetOneHand(bool isOneHand) {
+	isOneHand_ = isOneHand;
+	if (isOneHand_) {
+		KeyConfig::GetInstance()->OneHandResetDefault();
+	} else {
+		KeyConfig::GetInstance()->ResetDefault();
+	}
+}
+
 void Player::OnCollision(int damage) {
 	hitTimer_ = 0.2f;
 
@@ -413,22 +428,42 @@ void Player::Move() {
 
 	// 回避
 	if (avoidState_ == AvoidNone) {
-		if (keyConfig->Trigger(InputAction::AvoidLeft)) {
-			avoidState_ = AvoidLeft;
-			avoidTimer_ = 0.0f;
-			avoidRollTimer_ = 0.0f;
-			avoidStartX_ = playerPositionOffset.x;
-			avoidTargetX_ = std::clamp(playerPositionOffset.x - avoidDistance_, -maxAvoidOffsetX_, maxAvoidOffsetX_);
-			avoidStartRoll_ = avoidRollOffset_;
-			avoidTargetRoll_ = avoidRollAmount_;  // 左回避：反時計回り（+）
-		} else if (keyConfig->Trigger(InputAction::AvoidRight)) {
-			avoidState_ = AvoidRight;
-			avoidTimer_ = 0.0f;
-			avoidRollTimer_ = 0.0f;
-			avoidStartX_ = playerPositionOffset.x;
-			avoidTargetX_ = std::clamp(playerPositionOffset.x + avoidDistance_, -maxAvoidOffsetX_, maxAvoidOffsetX_);
-			avoidStartRoll_ = avoidRollOffset_;
-			avoidTargetRoll_ = -avoidRollAmount_; // 右回避：時計回り（-）
+		if (!isOneHand_) {
+			if (keyConfig->Trigger(InputAction::AvoidLeft)) {
+				avoidState_ = AvoidLeft;
+				avoidTimer_ = 0.0f;
+				avoidRollTimer_ = 0.0f;
+				avoidStartX_ = playerPositionOffset.x;
+				avoidTargetX_ = std::clamp(playerPositionOffset.x - avoidDistance_, -maxAvoidOffsetX_, maxAvoidOffsetX_);
+				avoidStartRoll_ = avoidRollOffset_;
+				avoidTargetRoll_ = avoidRollAmount_;  // 左回避：反時計回り（+）
+			} else if (keyConfig->Trigger(InputAction::AvoidRight)) {
+				avoidState_ = AvoidRight;
+				avoidTimer_ = 0.0f;
+				avoidRollTimer_ = 0.0f;
+				avoidStartX_ = playerPositionOffset.x;
+				avoidTargetX_ = std::clamp(playerPositionOffset.x + avoidDistance_, -maxAvoidOffsetX_, maxAvoidOffsetX_);
+				avoidStartRoll_ = avoidRollOffset_;
+				avoidTargetRoll_ = -avoidRollAmount_; // 右回避：時計回り（-）
+			}
+		} else {
+			if (keyConfig->DoubleTrigger(InputAction::AvoidLeft)) {
+				avoidState_ = AvoidLeft;
+				avoidTimer_ = 0.0f;
+				avoidRollTimer_ = 0.0f;
+				avoidStartX_ = playerPositionOffset.x;
+				avoidTargetX_ = std::clamp(playerPositionOffset.x - avoidDistance_, -maxAvoidOffsetX_, maxAvoidOffsetX_);
+				avoidStartRoll_ = avoidRollOffset_;
+				avoidTargetRoll_ = avoidRollAmount_;  // 左回避：反時計回り（+）
+			} else if (keyConfig->DoubleTrigger(InputAction::AvoidRight)) {
+				avoidState_ = AvoidRight;
+				avoidTimer_ = 0.0f;
+				avoidRollTimer_ = 0.0f;
+				avoidStartX_ = playerPositionOffset.x;
+				avoidTargetX_ = std::clamp(playerPositionOffset.x + avoidDistance_, -maxAvoidOffsetX_, maxAvoidOffsetX_);
+				avoidStartRoll_ = avoidRollOffset_;
+				avoidTargetRoll_ = -avoidRollAmount_; // 右回避：時計回り（-）
+			}
 		}
 	}
 

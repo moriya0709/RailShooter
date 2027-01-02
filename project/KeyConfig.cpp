@@ -20,18 +20,37 @@ void KeyConfig::Initialize() {
 void KeyConfig::ResetDefault() {
 	using Device = InputDevice;
 	bindings_ = {
-		{InputAction::Shot,      {{Device::Mouse, 0}, {Device::XboxRT}}},
-		{InputAction::Missile,   {{Device::Mouse, 1}, {Device::XboxLT}}},
-		{InputAction::AvoidLeft, {{Device::Keyboard, DIK_A}, {Device::GamePad, 4}}},
-		{InputAction::AvoidRight,{{Device::Keyboard, DIK_D}, {Device::GamePad, 5}}},
+		{InputAction::Shot,      {{{Device::Mouse, 0}}, {{Device::XboxRT}}}},
+		{InputAction::Missile,   {{{Device::Mouse, 1}}, {{Device::XboxLT}}}},
+		{InputAction::AvoidLeft, {{{Device::Keyboard, DIK_A}}, {{Device::GamePad, 4}}}},
+		{InputAction::AvoidRight,{{{Device::Keyboard, DIK_D}}, {{Device::GamePad, 5}}}},
 		{InputAction::Ultimate,  {}}, // 単独の割り当てがなければ射撃とミサイルの同時押し
-		{InputAction::Pause,     {{Device::Keyboard, DIK_ESCAPE}, {Device::GamePad, 7}}},
-		{InputAction::Decide,    {{Device::Keyboard, DIK_SPACE}, {Device::GamePad, 0}}},
-		{InputAction::Cancel,    {{Device::Keyboard, DIK_BACK}, {Device::GamePad, 1}}},
-		{InputAction::Up,    {{Device::Keyboard, DIK_W}}},
-		{InputAction::Down,    {{Device::Keyboard, DIK_S}}},
-		{InputAction::Right,    {{Device::Keyboard, DIK_A}}},
-		{InputAction::Left,    {{Device::Keyboard, DIK_D}}},
+		{InputAction::Pause,     {{{Device::Keyboard, DIK_ESCAPE}}, {{Device::GamePad, 7}}}},
+		{InputAction::Decide,    {{{Device::Keyboard, DIK_SPACE},{ Device::Keyboard, DIK_RETURN } },{{Device::GamePad, 0}}}},
+		{InputAction::Cancel,    {{{Device::Keyboard, DIK_BACK}}, {{Device::GamePad, 1}}}},
+		{InputAction::Up,    {{{Device::Keyboard, DIK_W}}}},
+		{InputAction::Down,    {{{Device::Keyboard, DIK_S}}}},
+		{InputAction::Right,    {{{Device::Keyboard, DIK_A}}}},
+		{InputAction::Left,    {{{Device::Keyboard, DIK_D}}}},
+	};
+	ResetInputState();
+}
+
+void KeyConfig::OneHandResetDefault() {
+	using Device = InputDevice;
+	bindings_ = {
+		{ InputAction::Shot,{ { { Device::Mouse, 0 } },{ { Device::XboxRT },{ Device::XboxLT } } } },
+		{ InputAction::Missile,{ { { Device::Mouse, 1 } },{ { Device::GamePad, 4 },{ Device::GamePad, 5 } } } },
+		{ InputAction::AvoidLeft,{ { { Device::Mouse, 0 } },{ { Device::XboxRT },{ Device::XboxLT } } } },
+		{ InputAction::AvoidRight,{ { { Device::Mouse, 1 } },{ { Device::GamePad, 4 },{ Device::GamePad, 5 } } } },
+		{ InputAction::Ultimate,{} }, // 単独の割り当てがなければ射撃とミサイルの同時押し
+		{ InputAction::Pause,{ { { Device::Keyboard, DIK_ESCAPE } },{ { Device::GamePad, 7 } } } },
+		{ InputAction::Decide,{ { { Device::Keyboard, DIK_SPACE },{ Device::Keyboard, DIK_RETURN } },{ { Device::GamePad, 0 } } } },
+		{ InputAction::Cancel,{ { { Device::Keyboard, DIK_BACK } },{ { Device::GamePad, 1 } } } },
+		{ InputAction::Up,{ { { Device::Keyboard, DIK_W } } } },
+		{ InputAction::Down,{ { { Device::Keyboard, DIK_S } } } },
+		{ InputAction::Right,{ { { Device::Keyboard, DIK_A } } } },
+		{ InputAction::Left,{ { { Device::Keyboard, DIK_D } } } },
 	};
 	ResetInputState();
 }
@@ -41,6 +60,19 @@ void KeyConfig::ResetInputState() {
 	waitForDecideRelease_ = false;
 	isRebinding_ = false;
 	ignoreUntilRelease_ = {};
+}
+
+bool KeyConfig::TapState::Update(bool down) {
+	constexpr int doubleTapWindow = 15; // 60fpsで0.25秒
+	const bool pressed = down && !wasDown;
+	wasDown = down;
+	if (pressed) {
+		const bool doubleTap = framesLeft > 0;
+		framesLeft = doubleTap ? 0 : doubleTapWindow;
+		return doubleTap;
+	}
+	if (framesLeft > 0) --framesLeft;
+	return false;
 }
 
 void KeyConfig::Update() {
@@ -57,17 +89,29 @@ void KeyConfig::Update() {
 	for (const auto& [action, binding] : bindings_) {
 		auto& state = states_[Index(action)];
 		state.wasPressed = state.Pressed();
+		state.doubleTriggered = false;
 		for (int slot = 0; slot < 2; ++slot) {
-			const auto key = slot == 0 ? binding.keyboardMouse : binding.gamePad;
+			const auto& keys = slot == 0 ? binding.keyboardMouse : binding.gamePad;
+			auto& taps = state.taps[slot];
 			int& frames = state.heldFrames[slot];
-			bool down = key != ignoreUntilRelease_ && IsPressed(key);
+			bool down = false;
 
 			// 同一デバイス側の射撃・ミサイルが揃った瞬間から、片方を離すまで有効。
-			if (action == InputAction::Ultimate && key.device == InputDevice::None) {
+			if (action == InputAction::Ultimate && keys.empty()) {
 				const int shot = states_[Index(InputAction::Shot)].heldFrames[slot];
 				const int missile = states_[Index(InputAction::Missile)].heldFrames[slot];
 				down = shot > 0 && missile > 0 &&
 					(frames > 0 || (shot <= graceFrames + 1 && missile <= graceFrames + 1));
+				taps.resize(1);
+				state.doubleTriggered |= taps[0].Update(down);
+			} else {
+				// どれかが押されていれば動作は有効。2回押しの履歴は全ボタンを毎回更新する。
+				taps.resize(keys.size());
+				for (size_t i = 0; i < keys.size(); ++i) {
+					const bool pressed = keys[i] != ignoreUntilRelease_ && IsPressed(keys[i]);
+					down |= pressed;
+					state.doubleTriggered |= taps[i].Update(pressed);
+				}
 			}
 			frames = down ? (std::min)(frames + 1, graceFrames + 2) : 0;
 		}
@@ -82,6 +126,10 @@ bool KeyConfig::Trigger(InputAction action) {
 	return Push(action) && !states_[Index(action)].wasPressed;
 }
 
+bool KeyConfig::DoubleTrigger(InputAction action) const {
+	return Index(action) < states_.size() && states_[Index(action)].doubleTriggered;
+}
+
 bool KeyConfig::Release(InputAction action) {
 	return Index(action) < states_.size() && states_[Index(action)].wasPressed && !Push(action);
 }
@@ -94,36 +142,59 @@ void KeyConfig::SetGamePad(InputAction action, InputBinding binding) {
 	SetBinding(action, binding, true);
 }
 
-void KeyConfig::SetBinding(InputAction action, InputBinding binding, bool gamePad) {
+void KeyConfig::AddKeyboardMouse(InputAction action, InputBinding binding) {
+	SetBinding(action, binding, false, true);
+}
+
+void KeyConfig::AddGamePad(InputAction action, InputBinding binding) {
+	SetBinding(action, binding, true, true);
+}
+
+void KeyConfig::SetBinding(InputAction action, InputBinding binding, bool gamePad, bool append) {
 	if (Index(action) >= states_.size() || !IsValidBinding(binding, gamePad)) return;
 	auto& target = gamePad ? bindings_[action].gamePad : bindings_[action].keyboardMouse;
-	if (target == binding) return;
-
-	// 使用中のキーなら、同じデバイス側の割り当てだけを交換する。
-	if (binding.device != InputDevice::None) {
-		for (auto& [otherAction, other] : bindings_) {
-			auto& current = gamePad ? other.gamePad : other.keyboardMouse;
-			if (current == binding) {
-				current = target;
+	const bool assigned = std::find(target.begin(), target.end(), binding) != target.end();
+	if (append) {
+		if (assigned || binding.device == InputDevice::None) return;
+		target.push_back(binding);
+	} else if (binding.device == InputDevice::None) {
+		target.clear();
+	} else {
+		if (assigned && target.size() == 1) return;
+		// 置き換え時は従来どおり、使用中のキーを変更前の先頭キーと交換する。
+		if (!assigned) {
+			for (auto& [otherAction, other] : bindings_) {
+				auto& keys = gamePad ? other.gamePad : other.keyboardMouse;
+				auto it = std::find(keys.begin(), keys.end(), binding);
+				if (it == keys.end()) continue;
+				if (target.empty() || std::find(keys.begin(), keys.end(), target.front()) != keys.end()) {
+					keys.erase(it);
+				} else {
+					*it = target.front();
+				}
 				states_[Index(otherAction)] = {};
 				break;
 			}
 		}
+		target.assign(1, binding);
 	}
-	target = binding;
 	states_[Index(action)] = {};
 }
 
-void KeyConfig::StartRebind(InputAction action, bool isGamePad) {
+bool KeyConfig::IsDecidePressed() const {
+	const auto& decide = bindings_.at(InputAction::Decide);
+	const auto pressed = [this](InputBinding key) { return IsPressed(key); };
+	return std::any_of(decide.keyboardMouse.begin(), decide.keyboardMouse.end(), pressed) ||
+		std::any_of(decide.gamePad.begin(), decide.gamePad.end(), pressed);
+}
+
+void KeyConfig::StartRebind(InputAction action, bool isGamePad, bool append) {
 	if (!input_ || Index(action) >= states_.size()) return;
 	ResetInputState();
-	const auto decide = bindings_.find(InputAction::Decide);
-	if (decide != bindings_.end()) {
-		waitForDecideRelease_ = IsPressed(decide->second.keyboardMouse) ||
-			IsPressed(decide->second.gamePad);
-	}
+	waitForDecideRelease_ = IsDecidePressed();
 	targetAction_ = action;
 	isGamePad_ = isGamePad;
+	appendBinding_ = append;
 	isRebinding_ = true;
 }
 
@@ -140,13 +211,12 @@ void KeyConfig::UpdateRebind() {
 
 	// 入力待ちに入る前から押されていた決定ボタンを登録しない。
 	if (waitForDecideRelease_) {
-		const auto& decide = bindings_.at(InputAction::Decide);
-		if (IsPressed(decide.keyboardMouse) || IsPressed(decide.gamePad)) return;
+		if (IsDecidePressed()) return;
 		waitForDecideRelease_ = false;
 	}
 	const auto key = FindNewInput();
 	if (key.device == InputDevice::None) return;
-	SetBinding(targetAction_, key, isGamePad_);
+	SetBinding(targetAction_, key, isGamePad_, appendBinding_);
 	ignoreUntilRelease_ = key;
 	isRebinding_ = false;
 }
@@ -154,25 +224,35 @@ void KeyConfig::UpdateRebind() {
 std::string KeyConfig::GetKeyName(InputAction action, bool isGamePad) {
 	const auto it = bindings_.find(action);
 	if (it == bindings_.end()) return "未設定";
-	const auto key = isGamePad ? it->second.gamePad : it->second.keyboardMouse;
-	if (action == InputAction::Ultimate && key.device == InputDevice::None) {
-		return GetKeyName(InputAction::Shot, isGamePad) + " + " + GetKeyName(InputAction::Missile, isGamePad);
+	const auto& keys = isGamePad ? it->second.gamePad : it->second.keyboardMouse;
+	if (action == InputAction::Ultimate && keys.empty()) {
+		auto group = [this, isGamePad](InputAction part) {
+			const auto name = GetKeyName(part, isGamePad);
+			return name.find(" / ") == std::string::npos ? name : "(" + name + ")";
+		};
+		return group(InputAction::Shot) + " + " + group(InputAction::Missile);
 	}
-	return BindingName(key);
+	std::string name;
+	for (const auto& key : keys) {
+		if (!name.empty()) name += " / ";
+		name += BindingName(key);
+	}
+	return name.empty() ? "未設定" : name;
 }
 
 void KeyConfig::Save() {
 	json data = json::object();
 	for (const auto& [action, binding] : bindings_) {
 		const auto index = Index(action);
-		if (index >= std::size(actionNames_) || !IsValidBinding(binding.keyboardMouse, false) ||
-			!IsValidBinding(binding.gamePad, true)) {
+		if (index >= std::size(actionNames_) ||
+			!std::ranges::all_of(binding.keyboardMouse, [](auto key) { return IsValidBinding(key, false); }) ||
+			!std::ranges::all_of(binding.gamePad, [](auto key) { return IsValidBinding(key, true); })) {
 			OutputDebugStringA("KeyConfig: invalid binding, save cancelled.\n");
 			return;
 		}
 		data[actionNames_[index]] = {
-			{"KeyboardMouse", WriteBinding(binding.keyboardMouse)},
-			{"GamePad", WriteBinding(binding.gamePad)}
+			{"KeyboardMouse", WriteBindings(binding.keyboardMouse)},
+			{"GamePad", WriteBindings(binding.gamePad)}
 		};
 	}
 
@@ -217,8 +297,8 @@ void KeyConfig::Load() {
 		const auto action = std::find(std::begin(actionNames_), std::end(actionNames_), name);
 		ActionBinding binding;
 		if (action == std::end(actionNames_) || !row.contains("KeyboardMouse") || !row.contains("GamePad") ||
-			!ReadBinding(row["KeyboardMouse"], false, binding.keyboardMouse) ||
-			!ReadBinding(row["GamePad"], true, binding.gamePad)) {
+			!ReadBindings(row["KeyboardMouse"], false, binding.keyboardMouse) ||
+			!ReadBindings(row["GamePad"], true, binding.gamePad)) {
 			OutputDebugStringA("KeyConfig: invalid binding in KeyConfig.json.\n");
 			return;
 		}
@@ -296,17 +376,33 @@ bool KeyConfig::IsValidBinding(const InputBinding& binding, bool gamePad) {
 	}
 }
 
-KeyConfig::json KeyConfig::WriteBinding(const InputBinding& binding) {
-	return { { "Device", deviceNames_[static_cast<size_t>(binding.device)] },{ "Code", binding.code } };
+KeyConfig::json KeyConfig::WriteBindings(const std::vector<InputBinding>& keys) {
+	auto write = [](InputBinding key) -> json {
+		return { { "Device", deviceNames_[static_cast<size_t>(key.device)] }, { "Code", key.code } };
+	};
+	// 未設定と単一入力は従来の形式を維持し、複数入力だけ配列にする。
+	if (keys.empty()) return write({});
+	if (keys.size() == 1) return write(keys.front());
+	json result = json::array();
+	for (auto key : keys) result.push_back(write(key));
+	return result;
 }
 
-bool KeyConfig::ReadBinding(const json& value, bool gamePad, InputBinding& binding) {
-	if (!value.contains("Device") || !value.contains("Code")) return false;
-	const auto& code = value["Code"];
-	if (!code.is_number_integer() || code < 0 || code > 255) return false;
+bool KeyConfig::ReadBindings(const json& value, bool gamePad, std::vector<InputBinding>& keys) {
+	auto read = [&](const json& entry) {
+		if (!entry.contains("Device") || !entry.contains("Code")) return false;
+		const auto& code = entry["Code"];
+		if (!code.is_number_integer() || code < 0 || code > 255) return false;
 
-	const auto device = std::find(std::begin(deviceNames_), std::end(deviceNames_), value["Device"]);
-	if (device == std::end(deviceNames_)) return false;
-	binding = { static_cast<InputDevice>(device - deviceNames_), code.get<int>() };
-	return IsValidBinding(binding, gamePad);
+		const auto device = std::find(std::begin(deviceNames_), std::end(deviceNames_), entry["Device"]);
+		if (device == std::end(deviceNames_)) return false;
+		const InputBinding key{ static_cast<InputDevice>(device - deviceNames_), code.get<int>() };
+		if (!IsValidBinding(key, gamePad)) return false;
+		if (key.device != InputDevice::None && std::find(keys.begin(), keys.end(), key) == keys.end()) {
+			keys.push_back(key);
+		}
+		return true;
+	};
+	if (!value.is_array()) return read(value);
+	return std::all_of(value.begin(), value.end(), read);
 }

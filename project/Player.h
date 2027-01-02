@@ -69,7 +69,7 @@ public:
 	void SetHp(int hp) { hp_ = hp; }
 	int GetMaxHp() const { return kHpMax_; }
 	bool IsOneHand() const { return isOneHand_; };
-	void SetOneHand(bool isOneHand) { isOneHand_ = isOneHand; };
+	void SetOneHand(bool isOneHand);
 	bool IsBlindfold() const { return isBlindfold_; };
 	void SetBlindfold(bool isBlindfold) { isBlindfold_ = isBlindfold; };
 
@@ -209,7 +209,7 @@ private:
 
 	float MouseSensitivity = 0.1f; // マウス感度
 	float PadSensitivity = 2.0f; // ゲームパッド感度
-	bool isOneHand_ = false; // 片手モード
+	bool isOneHand_ = true; // 片手モード
 	bool isBlindfold_ = false; // 目隠しモード
 
 

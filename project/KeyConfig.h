@@ -6,6 +6,7 @@
 #include <string>
 #include <json.hpp>
 #include <iterator>
+#include <vector>
 
 class Input;
 
@@ -41,8 +42,8 @@ struct InputBinding {
     bool operator==(const InputBinding&) const = default;
 };
 struct ActionBinding {
-    InputBinding keyboardMouse;
-    InputBinding gamePad;
+    std::vector<InputBinding> keyboardMouse;
+    std::vector<InputBinding> gamePad;
 };
 
 class KeyConfig {
@@ -56,23 +57,28 @@ public:
     // 入力判定
     bool Push(InputAction action);
     bool Trigger(InputAction action);
+    // 同じ割り当てを短時間に2回押したとき、2回目のフレームだけ true
+    bool DoubleTrigger(InputAction action) const;
     bool Release(InputAction action);
 
-    // キー変更
+    // Set は指定側の割り当てを置き換える。Add は他の動作の割り当ても残して追加する。
     void SetKeyboardMouse(
         InputAction action, InputBinding binding);
 
     void SetGamePad(
         InputAction action, InputBinding binding);
+    void AddKeyboardMouse(InputAction action, InputBinding binding);
+    void AddGamePad(InputAction action, InputBinding binding);
 
     // キー変更待ち（Esc で中断、変更の保存は Save() で行う）
-    void StartRebind(InputAction action, bool isGamePad);
+    void StartRebind(InputAction action, bool isGamePad, bool append = false);
     bool IsRebinding() const;
 
     // 設定管理
     void Save();
     void Load();
     void ResetDefault();
+    void OneHandResetDefault();
 
     // UI表示用
     std::string GetKeyName(
@@ -107,18 +113,27 @@ private:
 
     static bool IsValidBinding(const InputBinding& binding, bool gamePad);
     static std::string BindingName(InputBinding binding);
-    static json WriteBinding(const InputBinding& binding);
-    static bool ReadBinding(const json& value, bool gamePad, InputBinding& binding);
+    static json WriteBindings(const std::vector<InputBinding>& keys);
+    static bool ReadBindings(const json& value, bool gamePad, std::vector<InputBinding>& keys);
 
     // 入力判定と割り当て変更
     bool IsPressed(InputBinding binding) const;
+    bool IsDecidePressed() const;
     InputBinding FindNewInput() const;
     void ResetInputState();
-    void SetBinding(InputAction action, InputBinding binding, bool gamePad);
+    void SetBinding(InputAction action, InputBinding binding, bool gamePad, bool append = false);
     void UpdateRebind();
+
+    struct TapState {
+        bool wasDown = false;
+        int framesLeft = 0;
+        bool Update(bool down);
+    };
 
     struct ActionState {
         int heldFrames[2]{}; // キーボード・マウス、ゲームパッドの順。未入力は 0
+        std::vector<TapState> taps[2]; // 同じ動作でもボタンごとに2回押しを判定
+        bool doubleTriggered = false;
         bool wasPressed = false;
         bool Pressed() const { return heldFrames[0] > 0 || heldFrames[1] > 0; }
     };
@@ -133,4 +148,5 @@ private:
     bool isRebinding_ = false;
     InputAction targetAction_ = InputAction::Shot;
     bool isGamePad_ = false;
+    bool appendBinding_ = false;
 };

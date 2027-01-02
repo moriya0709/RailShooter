@@ -13,6 +13,7 @@
 #include "ObjectRailMovementComponent.h"
 #include "ParticleComponent.h"
 #include "TrailComponent.h"
+#include "SoundComponent.h"
 #include "RailCamera.h"
 #include "RailPointComponent.h"
 #include "RectTransformComponent.h"
@@ -221,6 +222,9 @@ void LevelObjectFactory::CreateObjects(std::vector<ObjectData>& objectDataList,
 		ConfigureEasing(*gameObject, objectData);
 		ConfigureParticle(*gameObject, objectData);
 		ConfigureTrail(*gameObject, objectData);
+		if (HasComponent(objectData, "Sound")) {
+			gameObject->AddComponent<SoundComponent>(objectData.sound);
+		}
 
 		gameObject->SetActive(objectData.active);
 		gameObject->SetEnablePostEffect(objectData.enablePostEffect);

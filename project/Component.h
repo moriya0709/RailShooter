@@ -27,7 +27,7 @@ public:
 	void SetGameObject(GameObject* owner) { owner_ = owner; }
 	GameObject* GetGameObject() const { return owner_; }
 
-	void SetEnabled(bool enabled) { enabled_ = enabled; }
+	virtual void SetEnabled(bool enabled) { enabled_ = enabled; }
 	bool IsEnabled() const { return enabled_; }
 
 protected:
